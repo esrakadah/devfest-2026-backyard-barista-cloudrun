@@ -112,6 +112,30 @@ void main() {
     },
   );
 
+  test(
+    'the İzmir edition falls back to its own roast in the offline bundle',
+    () async {
+      final izmirEdition = CityEditionController(remoteConfigCityCode: 'izmir').activeEdition;
+      final judgeService = CafeJudgeService(
+        clock: fixedClock,
+        httpClient: MockClient(
+          (request) async => http.Response('Too Many Requests', 429),
+        ),
+        geminiProxyPath: '/api/gemini/generate',
+      );
+
+      final review = await judgeService.evaluateOrder(
+        selectedIngredients: saltyTray,
+        cityEdition: izmirEdition,
+      );
+
+      expect(review.source, JudgeSource.offlineBundle);
+      expect(review.ratingStars, 1);
+      expect(review.headline, 'İzmir: Tepside Tuz Var!');
+      expect(review.customerReaction, izmirEdition.saltPrankRoast);
+    },
+  );
+
   group('Gemini verdict guard', () {
     MockClient geminiAnswers(Map<String, dynamic> reviewJson) => MockClient(
           (request) async => http.Response(

@@ -248,6 +248,42 @@ class CustomerOrderTicket {
             characterBadgeEmoji: '🎤🔥',
           ),
         ];
+      case CityEditionId.izmir:
+        return const <CustomerOrderTicket>[
+          CustomerOrderTicket(
+            ticketNumber: 1,
+            customerName: 'Deniz',
+            customerRoleEn: 'Alsancak Cloud Engineer',
+            customerRoleTr: 'Alsancak Bulut Mühendisi',
+            orderBubbleEn: 'Double Espresso + Pistachio Baklava + Sweet Sugar on the Kordon please!',
+            orderBubbleTr: "Kordon'da Çift Shot Espresso + Fıstıklı Baklava + Tatlı Şeker lütfen!",
+            requestedIngredientIds: <String>['espresso', 'baklava', 'sugar_jar'],
+            portraitAssetPath: CafeCharacterAssets.customerDeniz,
+            characterBadgeEmoji: '☕🎟️',
+          ),
+          CustomerOrderTicket(
+            ticketNumber: 2,
+            customerName: 'Zeynep',
+            customerRoleEn: 'İzmir Flutter Builder',
+            customerRoleTr: 'İzmirli Flutter Geliştirici',
+            orderBubbleEn: 'Steamed Milk + Butter Croissant + Sweet Sugar between DevFest sessions!',
+            orderBubbleTr: 'Oturum arasında Köpüklü Süt + Tereyağlı Kruvasan + Tatlı Şeker lütfen!',
+            requestedIngredientIds: <String>['milk', 'croissant', 'sugar_jar'],
+            portraitAssetPath: CafeCharacterAssets.customerZeynepHappy,
+            characterBadgeEmoji: '🦋☕',
+          ),
+          CustomerOrderTicket(
+            ticketNumber: 3,
+            customerName: 'Emre',
+            customerRoleEn: 'DevFest İzmir Speaker',
+            customerRoleTr: 'DevFest İzmir Konuşmacısı',
+            orderBubbleEn: 'Menengiç Coffee + AI Custom Katmer Roll + Sweet Sugar before stage time!',
+            orderBubbleTr: 'Sahneye çıkmadan Menengiç Kahvesi + AI Özel Katmer Sarma + Tatlı Şeker!',
+            requestedIngredientIds: <String>['menengic_coffee', 'custom_katmer_roll', 'sugar_jar'],
+            portraitAssetPath: CafeCharacterAssets.customerMustafa,
+            characterBadgeEmoji: '🎤🔥',
+          ),
+        ];
     }
   }
 }

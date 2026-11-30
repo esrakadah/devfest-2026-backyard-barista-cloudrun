@@ -176,6 +176,18 @@ void main() {
     expect(controller.allEditions.map((edition) => edition.editionId), contains(CityEditionId.konya));
   });
 
+  test('a ?remote_city=izmir URL selects the İzmir edition through Priority 2', () async {
+    final controller = CityEditionController(remoteConfigCityCode: 'gaziantep');
+    await controller.loadBundledEditions();
+    controller.syncRemoteConfigFromUri(uri: Uri.parse('https://backyard-barista.run.app/?remote_city=izmir'));
+
+    expect(controller.activeCityId, CityEditionId.izmir);
+    expect(controller.activeSourceLayer, CityConfigSourceLayer.firebaseRemoteConfig);
+    expect(controller.activeEdition.cityName, 'İzmir');
+    expect(controller.activeEdition.eventTitle, 'DevFest İzmir 2026 Edition');
+    expect(controller.allEditions.map((edition) => edition.editionId), contains(CityEditionId.izmir));
+  });
+
   testWidgets('Switching to the Konya edition in the Settings sheet updates the title and customer queue', (
     tester,
   ) async {

@@ -18,6 +18,7 @@
   - `adana` (🇹🇷 DevFest Adana, 11 Dec 2026)
   - `istanbul` (🇹🇷 DevFest Istanbul, 19 Dec 2026)
   - `konya` (🇹🇷 DevFest Konya, 21 Nov 2026)
+  - `izmir` (🇹🇷 DevFest İzmir, 5 Dec 2026)
 
 ![Backyard Barista 2x2 Desktop Counter](docs/visuals/game-counter-desktop.png)
 

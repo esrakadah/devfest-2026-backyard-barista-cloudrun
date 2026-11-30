@@ -129,6 +129,32 @@
         "customerReaction": "Ellerine sağlık! Alaaddin'e karşı bundan güzel kahve ve tatlı ikilisi olmaz, 5 Yıldız!",
         "cityBonusTip": 42
       }
+    },
+    "izmir": {
+      "salty_sabotage": {
+        "ratingStars": 1,
+        "tasteVerdict": "salty_sabotage",
+        "customerFace": "salty_disgusted",
+        "headline": "İzmir: Tepside Tuz Var!",
+        "customerReaction": "Kordon'da deniz tuzlu, tatlı tuzlu olmaz! Şeker yerine tuz atmışsın, 1 Yıldız!",
+        "cityBonusTip": 0
+      },
+      "spicy_chaos": {
+        "ratingStars": 1,
+        "tasteVerdict": "spicy_chaos",
+        "customerFace": "shocked",
+        "headline": "İzmir: Acı Sos Şoku!",
+        "customerReaction": "Saat Kulesi'nin dibinde tatlı tabağına acı sos mu dökülür? Ağzımız yandı, 1 Yıldız!",
+        "cityBonusTip": 0
+      },
+      "sweet_perfection": {
+        "ratingStars": 5,
+        "tasteVerdict": "sweet_perfection",
+        "customerFace": "happy",
+        "headline": "Kordon Ustası Onayladı!",
+        "customerReaction": "Ellerine sağlık! Kordon'da gün batımına karşı bundan güzel kahve ve tatlı ikilisi olmaz, 5 Yıldız!",
+        "cityBonusTip": 42
+      }
     }
   }
 }

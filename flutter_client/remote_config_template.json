@@ -19,9 +19,12 @@
         },
         "devfest_konya_2026": {
           "value": "konya"
+        },
+        "devfest_izmir_2026": {
+          "value": "izmir"
         }
       },
-      "description": "Active DevFest City Edition (berlin, gaziantep, adana, istanbul, konya) for Backyard Barista on Cloud Run.",
+      "description": "Active DevFest City Edition (berlin, gaziantep, adana, istanbul, konya, izmir) for Backyard Barista on Cloud Run.",
       "valueType": "STRING"
     },
     "custom_city_jokes_json": {
