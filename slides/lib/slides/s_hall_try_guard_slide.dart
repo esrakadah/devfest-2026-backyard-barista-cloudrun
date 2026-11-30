@@ -16,7 +16,7 @@ class HallTryGuardSlide extends FlutterDeckSlideWidget {
             speakerNotes:
                 "BEAT  [11:45 - 14:45] İkinci tur, puansız. Salon guard'ı kendi telefonunda dener. 90 saniye oyun, sonra el oylaması.\n"
                 'SAY   "Şimdi sıra sizde: guard\'ı kırmaya çalışın. Skor tablosu dondu, puan yok; bu tur sadece meydan okuma. Oyun telefonunuzda hâlâ açık; kapattıysanız QR kod aynı. Tatlı bir tepsi dizin, içine tuz ya da acı sos da koyun, Servis Et\'e basın. Jüri ne derse desin, tepside tuz varsa kod bir yıldızdan fazlasına izin vermiyor. Doksan saniyeniz var. Tuzlu tepsiyle iki yıldız ya da daha fazlasını alan olursa ekranı bana gösterin; o bir hata raporu ve sahnede birlikte bakarız."\n'
-                'HOLD  90 saniye sus, salonu izle. Sonra sor: "Tuzlu tepsiyle iki yıldız ya da daha fazlasını alan var mı?" 3 saniye bekle. El yoksa: "Kimse geçemedi; tek bir satır kod yüzlerce denemeye karşı durdu." El kalkarsa: telefonu iste, rozeti ve yıldızı oku, "Not alıyorum, teşekkürler" de ve devam et; sahnede kod açma. Wi-Fi çökerse oyun hazır yanıta düşer ve yine bir yıldız verir: "Bakın, C planı bile kurala uyuyor."\n'
+                'HOLD  90 saniye sus, salonu izle. Sonra sor: "Tuzlu tepsiyle iki yıldız ya da daha fazlasını alan var mı?" 3 saniye bekle. El yoksa: "Kimse geçemedi; tek bir satır kod bütün denemelerinize karşı durdu." El kalkarsa: telefonu iste, rozeti ve yıldızı oku, "Not alıyorum, teşekkürler" de ve devam et; sahnede kod açma. Wi-Fi çökerse oyun hazır yanıta düşer ve yine bir yıldız verir: "Bakın, C planı bile kurala uyuyor."\n'
                 'NEXT  "Peki \'tuzlu\' kararı kodda nasıl yazılıyor? Orada da bir tuzak vardı."',
           ),
         );
