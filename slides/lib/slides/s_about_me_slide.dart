@@ -14,7 +14,7 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
             speakerNotes: 'BEAT  [00:30 - 01:15] Kim konuşuyor. Hafif tut, 45 saniyeyi geçme.\n'
                 'SAY   "Ben Esra. Berlin\'de Antigua Mobile\'da Tech Lead olarak çalışıyorum, Flutter ve Dart alanında Google Developer Expert\'im ve Flutter Design Patterns and Best Practices kitabının yazarlarından biriyim. Flutteristas, Flutter Berlin, Flutter Community AI Circle ve GDG Cloud Berlin topluluklarını yürütüyorum. Yolunuz Berlin\'e düşerse ya da online etkinliklerimize katılmak isterseniz mutlaka yazın. Burada söylediklerim kendi görüşlerim, Google adına konuşmuyorum."\n'
                 'HOLD  Sağdaki logoları ve kitabı göster, fotoğrafları tek tek anlatma. Fotoğraflardaki kişilerin adını söyleme.\n'
-                'NEXT  "Önümüzdeki yarım saati nasıl kullanacağımızı göstereyim."',
+                'NEXT  "Önümüzdeki kırk dakikayı nasıl kullanacağımızı göstereyim."',
           ),
         );
 

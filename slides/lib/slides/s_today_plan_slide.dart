@@ -11,9 +11,9 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/today-plan',
-            title: '3. Bugün: 30 dakika, üç parça',
+            title: '3. Bugün: 40 dakika, üç parça',
             speakerNotes: 'BEAT  [01:15 - 02:00] Harita ve ana fikir. Üç kartı göster, alttaki cümleyi yavaş söyle.\n'
-                'SAY   "Yarım saatimiz üç parça. Önce oynuyoruz: birazdan telefonunuzla canlı bir oyuna gireceksiniz, ilk üçe ödül var. Sonra konuşmanın asıl kısmı: beş kural. Bu oyunun kodunu yapay zeka araçlarıyla birlikte yazdım; çalışıyor, testlerden geçiyor. Sonra aynı kodda beş hata buldum. O hatalardan üçünü ve bu oyundan çıkardığım beş kuralı göstereceğim. En sonda podyum ve ödüller. Başlıkta \'yap ve canlıya al\' yazıyor. Yapmak artık kolay; ben canlıya aldıktan sonra olanı anlatacağım."\n'
+                'SAY   "Kırk dakikamız üç parça. Önce oynuyoruz: birazdan telefonunuzla canlı bir oyuna gireceksiniz, ilk üçe ödül var. Sonra konuşmanın asıl kısmı: beş kural; arada ikinci bir tur ve Wi-Fi kapalıyken canlı bir deneme var. Bu oyunun kodunu yapay zeka araçlarıyla birlikte yazdım; çalışıyor, testlerden geçiyor. Sonra aynı kodda beş hata buldum. O hatalardan üçünü ve bu oyundan çıkardığım beş kuralı göstereceğim. En sonda podyum, ödüller ve sorularınız. Başlıkta \'yap ve canlıya al\' yazıyor. Yapmak artık kolay; ben canlıya aldıktan sonra olanı anlatacağım."\n'
                 'HOLD  Kartları okuma, üç parçayı soldan sağa göster. "Beş hata buldum" dedikten sonra 2 saniye bekle.\n'
                 'NEXT  "Koda geçmeden önce bütün salonla küçük bir oylama yapalım."',
           ),
@@ -32,7 +32,7 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return SlideFrame(
           eyebrow: 'BUGÜN NE YAPACAĞIZ',
-          title: '30 dakika, üç parça',
+          title: '40 dakika, üç parça',
           act: StoryAct.hook,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,21 +53,21 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
                     SizedBox(width: _gap),
                     Expanded(
                       child: _PartCard(
-                        badge: '2 · YAKLAŞIK 19 DK',
+                        badge: '2 · YAKLAŞIK 25 DK',
                         icon: Icons.rule,
                         title: 'Beş kural',
-                        lines: ['Bu oyunun hatalarından çıktılar.', 'Her kuralda bir yeni kelime.'],
+                        lines: ['Bu oyunun hatalarından çıktılar.', 'Arada ikinci tur ve canlı demo.'],
                         accentColor: DeckColors.googleYellow,
                       ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
                       child: _PartCard(
-                        badge: '3 · YAKLAŞIK 3 DK',
+                        badge: '3 · YAKLAŞIK 6 DK',
                         icon: Icons.emoji_events,
                         imageAssetPath: isIzmirDeck ? null : 'assets/images/konya_prizes.jpg',
-                        title: 'Podyum',
-                        lines: ['Kazananlar sahneye.', 'Kod ve slaytlar QR kodda.'],
+                        title: 'Podyum ve sorular',
+                        lines: ['Kazananlar sahneye.', 'Sonra sorularınız.'],
                         accentColor: DeckColors.googleBlue,
                       ),
                     ),

@@ -27,7 +27,7 @@ const List<String> expectedWorkshopOrder = [
   '/generate-vs-decide',
 ];
 
-/// Locked running order of the Turkish talk (`--dart-define=DECK_LANG=tr`): 24 main slides + 2 backup slides.
+/// Locked running order of the Turkish talk (`--dart-define=DECK_LANG=tr`): 26 main slides + 1 backup slide.
 const List<String> expectedTalkOrder = [
   '/title',
   '/about-me',
@@ -40,6 +40,7 @@ const List<String> expectedTalkOrder = [
   '/five-lessons',
   '/guard-rule',
   '/guard-before-after',
+  '/hall-try-guard',
   '/typed-output-rule',
   '/enum-feeds-schema',
   '/empty-reply',
@@ -47,6 +48,7 @@ const List<String> expectedTalkOrder = [
   '/forgotten-line',
   '/sealed-order',
   '/fallback-rule',
+  '/wifi-off-gemma',
   '/hall-load-test',
   '/key-rule',
   '/cost-honest',
@@ -54,12 +56,11 @@ const List<String> expectedTalkOrder = [
   '/winners-podium',
   '/bana-ulasin',
   '/demo-hiccup',
-  '/wifi-off-gemma',
 ];
 
 const List<String> expectedRunningOrder = isTurkishDeck ? expectedTalkOrder : expectedWorkshopOrder;
-const int expectedMainSlideCount = isTurkishDeck ? 24 : 16;
-const int expectedBackupSlideCount = 2;
+const int expectedMainSlideCount = isTurkishDeck ? 26 : 16;
+const int expectedBackupSlideCount = isTurkishDeck ? 1 : 2;
 
 void main() {
   group('the Backyard Barista deck manifest', () {
@@ -118,11 +119,11 @@ void main() {
       }
     });
 
-    test('the BEAT stamps of the Turkish talk run from 00:00 without a gap and end inside the 30 minute slot', () {
+    test('the BEAT stamps of the Turkish talk run from 00:00 without a gap and end inside the 40 minute slot', () {
       if (!isTurkishDeck) {
         return;
       }
-      const slotSeconds = 30 * 60;
+      const slotSeconds = 40 * 60;
       final beatStamp = RegExp(r'^BEAT  \[(\d\d):(\d\d) - (\d\d):(\d\d)\]');
       var expectedStart = 0;
       for (final slide in mainSlides) {

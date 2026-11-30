@@ -84,7 +84,7 @@ const List<PresenterSection> workshopPresenterSections = [
 ];
 
 /// Jump targets of the Turkish talk: the opening, the hall game, each of the five rules, the closing
-/// and the two backup slides.
+/// and the backup slide.
 const List<PresenterSection> talkPresenterSections = [
   PresenterSection(icon: Icons.title, label: '1. Başlık', route: '/title'),
   PresenterSection(icon: Icons.person, label: '2. Merhaba, ben Esra', route: '/about-me'),
@@ -93,20 +93,31 @@ const List<PresenterSection> talkPresenterSections = [
   PresenterSection(icon: Icons.leaderboard, label: '7. Skor tablosu', route: '/hall-leaderboard'),
   PresenterSection(icon: Icons.auto_awesome, label: '8. Bu oyun nasıl yazıldı', route: '/how-it-was-built'),
   PresenterSection(icon: Icons.verified_user, label: '10. Kural 1: kararı kod verir', route: '/guard-rule'),
-  PresenterSection(icon: Icons.list_alt, label: '12. Kural 2: kapalı liste', route: '/typed-output-rule'),
-  PresenterSection(icon: Icons.lock, label: '15. Kural 3: sealed OrderState', route: '/order-state-rule'),
-  PresenterSection(icon: Icons.timer, label: '18. Kural 4: model susarsa', route: '/fallback-rule'),
-  PresenterSection(icon: Icons.key, label: '20. Kural 5: anahtar ve maliyet', route: '/key-rule'),
-  PresenterSection(icon: Icons.layers, label: '22. Özet: beş kural', route: '/lesson-recap'),
-  PresenterSection(icon: Icons.emoji_events, label: '23. Podyum', route: '/winners-podium', highlighted: true),
-  PresenterSection(icon: Icons.celebration, label: '24. Bana ulaşın', route: '/bana-ulasin'),
+  PresenterSection(
+    icon: Icons.science,
+    label: '12. İkinci tur: jüriyi kandırın',
+    route: '/hall-try-guard',
+    highlighted: true,
+  ),
+  PresenterSection(icon: Icons.list_alt, label: '13. Kural 2: kapalı liste', route: '/typed-output-rule'),
+  PresenterSection(icon: Icons.lock, label: '16. Kural 3: sealed OrderState', route: '/order-state-rule'),
+  PresenterSection(icon: Icons.timer, label: '19. Kural 4: model susarsa', route: '/fallback-rule'),
+  PresenterSection(
+    icon: Icons.wifi_off,
+    label: '20. Canlı: Wi-Fi kapalı, Gemma',
+    route: '/wifi-off-gemma',
+    highlighted: true,
+  ),
+  PresenterSection(icon: Icons.key, label: '22. Kural 5: anahtar ve maliyet', route: '/key-rule'),
+  PresenterSection(icon: Icons.layers, label: '24. Özet: beş kural', route: '/lesson-recap'),
+  PresenterSection(icon: Icons.emoji_events, label: '25. Podyum', route: '/winners-podium', highlighted: true),
+  PresenterSection(icon: Icons.celebration, label: '26. Bana ulaşın ve sorular', route: '/bana-ulasin'),
   PresenterSection(
     icon: Icons.wifi_tethering_error,
     label: 'Demo aksadı (çevrimdışı yedek)',
     route: '/demo-hiccup',
     highlighted: true,
   ),
-  PresenterSection(icon: Icons.wifi_off, label: 'Yedek: Wi-Fi kapalı, Gemma', route: '/wifi-off-gemma'),
 ];
 
 /// The sections the presenter menu offers for the deck being built. Every route here must exist in

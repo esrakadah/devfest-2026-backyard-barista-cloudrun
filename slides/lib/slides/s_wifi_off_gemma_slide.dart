@@ -10,11 +10,12 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/wifi-off-gemma',
-            title: 'Yedek: Wi-Fi kapalı, jüri bu laptopta',
-            speakerNotes: 'BEAT  [YEDEK] B planının canlı gösterimi. Yalnızca süre kalırsa ya da sorulursa.\n'
-                'SAY   "B planını canlı görelim. Wi-Fi\'ı kapatıyorum ve aynı tuzlu tepsiyi gönderiyorum; bu kez bulut yok. Kararı bu laptoptaki Gemma 4 veriyor. Beş ile sekiz saniye sürebiliyor; on beş saniyelik sınır bunun için. O da yetişmezse paketteki hazır yanıt gelir."\n'
-                'HOLD  Yerel oyun sekmesine geç (sahneden önce açtığın sekme). Sahnede komut çalıştırma. Gemma düşünürken sus ve bekle. Bitince Stage Navigator ile kaldığın slayta dön.\n'
-                'NEXT  "Kaldığımız yerden devam edelim."',
+            title: '20. Kural 4, canlı: Wi-Fi kapalı, jüri bu laptopta',
+            speakerNotes:
+                "BEAT  [23:45 - 27:15] Kural 4, canlı: B planı. Wi-Fi kapalı, tuzlu tepsi, rozeti oku, Wi-Fi'ı geri aç.\n"
+                'SAY   "B planını canlı görelim. Wi-Fi\'ı kapatıyorum ve aynı tuzlu tepsiyi gönderiyorum; bu kez bulut yok. Kararı bu laptoptaki Gemma 4 veriyor. Beş ile sekiz saniye sürebiliyor; on beş saniyelik sınır bunun için. Rozete bakın: Yerel Gemma. Bir yıldız: guard burada da çalışıyor, çünkü guard modele değil koda bağlı. Gemma da yetişmeseydi paketteki hazır yanıt gelirdi; oyun yine susmazdı."\n'
+                'HOLD  Sahneden önce: Ollama açık, gemma4:12b-it-qat yüklü ve bir kez ısıtılmış, yerel oyun sekmesi açık. Sahnede: yerel sekmeye geç, Wi-Fi\'ı kapat, tuzlu tepsiyi servis et. Gemma düşünürken sus ve bekle; rozeti ve yıldızı göster. Sahnede komut çalıştırma. Rozet Yerel Gemma yerine hazır yanıt derse: "C planını da gördünüz; sınır doldu, oyun yine cevap verdi." Bitince Wi-Fi\'ı HEMEN geri aç: podyum skor tablosunu internetten okuyor. Sonra slayta dön.\n'
+                'NEXT  "C planını belki az önce siz test ettiniz."',
           ),
         );
 

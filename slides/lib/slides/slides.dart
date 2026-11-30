@@ -16,6 +16,7 @@ import 'package:backyard_barista_deck/slides/s_guard_rule_slide.dart';
 import 'package:backyard_barista_deck/slides/s_hall_leaderboard_slide.dart';
 import 'package:backyard_barista_deck/slides/s_hall_load_test_slide.dart';
 import 'package:backyard_barista_deck/slides/s_hall_plays_slide.dart';
+import 'package:backyard_barista_deck/slides/s_hall_try_guard_slide.dart';
 import 'package:backyard_barista_deck/slides/s_how_it_was_built_slide.dart';
 import 'package:backyard_barista_deck/slides/s_how_to_play_slide.dart';
 import 'package:backyard_barista_deck/slides/s_hybrid_asset_pipeline_slide.dart';
@@ -58,6 +59,7 @@ export 's_guard_rule_slide.dart';
 export 's_hall_leaderboard_slide.dart';
 export 's_hall_load_test_slide.dart';
 export 's_hall_plays_slide.dart';
+export 's_hall_try_guard_slide.dart';
 export 's_how_it_was_built_slide.dart';
 export 's_how_to_play_slide.dart';
 export 's_hybrid_asset_pipeline_slide.dart';
@@ -102,9 +104,10 @@ const List<FlutterDeckSlideWidget> workshopMainSlides = [
   BanaUlasinSlide(),
 ];
 
-/// The Turkish main-hall talk (`--dart-define=DECK_LANG=tr`): who is talking and the map of the half
-/// hour, then the hall plays for a place on the leaderboard, then five rules, each told as one rule slide
-/// and one or two code slides, and the podium before the closing slide.
+/// The Turkish main-hall talk (`--dart-define=DECK_LANG=tr`), 40 minutes as at DevFest İzmir: who is talking
+/// and the map of the talk, then the hall plays for a place on the leaderboard, then five rules, each told as
+/// one rule slide and one or two code slides, with a second unscored hall round after rule 1 and the Wi-Fi-off
+/// Gemma demo after rule 4, and the podium before the closing slide and the questions.
 const List<FlutterDeckSlideWidget> talkMainSlides = [
   TitleSlide(),
   AboutMeSlide(),
@@ -117,6 +120,7 @@ const List<FlutterDeckSlideWidget> talkMainSlides = [
   FiveLessonsSlide(),
   GuardRuleSlide(),
   GuardBeforeAfterSlide(),
+  HallTryGuardSlide(),
   TypedOutputRuleSlide(),
   EnumFeedsSchemaSlide(),
   EmptyReplySlide(),
@@ -124,6 +128,7 @@ const List<FlutterDeckSlideWidget> talkMainSlides = [
   ForgottenLineSlide(),
   SealedOrderSlide(),
   FallbackRuleSlide(),
+  WifiOffGemmaSlide(),
   HallLoadTestSlide(),
   KeyRuleSlide(),
   CostHonestSlide(),
@@ -134,7 +139,7 @@ const List<FlutterDeckSlideWidget> talkMainSlides = [
 
 /// Backup slides after the closing slide, reachable via PresenterMenuPlugin.
 const List<FlutterDeckSlideWidget> workshopBackupSlides = [DemoHiccupSlide(), GenerateVsDecideSlide()];
-const List<FlutterDeckSlideWidget> talkBackupSlides = [DemoHiccupSlide(), WifiOffGemmaSlide()];
+const List<FlutterDeckSlideWidget> talkBackupSlides = [DemoHiccupSlide()];
 
 /// Main presentation order of the deck being built.
 const List<FlutterDeckSlideWidget> mainSlides = isTurkishDeck ? talkMainSlides : workshopMainSlides;
