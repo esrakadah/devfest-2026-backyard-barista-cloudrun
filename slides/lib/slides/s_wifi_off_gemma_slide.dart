@@ -28,7 +28,7 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'YEDEK · B PLANI CANLI',
+          eyebrow: 'KURAL 4 · B PLANI CANLI',
           title: 'Wi-Fi kapalı: jüri bu laptopta',
           act: StoryAct.underTheHood,
           child: Row(
