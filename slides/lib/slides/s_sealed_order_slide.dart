@@ -67,7 +67,7 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
               testName: 'a verdict that arrives after Next Customer is dropped',
               outcome: 'kırmızıydı, artık yeşil',
             ),
-            advanced: 'açık kalan: cafe_counter_screen.dart hâlâ 2.670 satır ve 22 sınıf; düzelen dosya değil, durum',
+            advanced: 'açık kalan: cafe_counter_screen.dart hâlâ 2.830 satır ve 22 sınıf; düzelen dosya değil, durum',
           ),
         );
       },

@@ -68,7 +68,7 @@ class KeyRuleSlide extends FlutterDeckSlideWidget {
                 children: [
                   Expanded(child: ProofChip(label: 'TEST', text: 'Tarayıcıdan giden istekte anahtar yok.')),
                   SizedBox(width: _gap),
-                  Expanded(child: ProofChip(label: 'CI', text: 'Pakette anahtar kalıbı arar; sahtesini yakaladı.')),
+                  Expanded(child: ProofChip(label: 'CI', text: 'Pakette anahtar kalıbı arar; bulursa build kırmızı.')),
                 ],
               ),
               SizedBox(height: _gap),

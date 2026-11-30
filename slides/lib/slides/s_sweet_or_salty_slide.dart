@@ -14,7 +14,7 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
             title: isTurkishDeck ? '4. Açılış: hangisi şeker?' : '2. Cold Open: Hangisi şeker?',
             speakerNotes: isTurkishDeck
                 ? 'BEAT  [02:00 - 02:45] Salon oylaması. Teknik terim kullanmadan oyunun fikrini tek resimle ver, soruyu açık bırak.\n'
-                    'SAY   "Hızlı bir el oylaması. Ekranda birbirinin ikizi iki kavanoz var: biri şeker, biri tuz. A şeker diyenler el kaldırsın. B diyenler? Doğru cevap: A şeker, B tuz. Oyunun fikri bu kadar: tatlı siparişe gizlice tuz atılıyor ve müşteriyi kimse uyarmıyor. Peki tuzu kim yakalayacak: yapay zeka mı, kod mu? Bu soruyu aklınızda tutun; konuşmanın sonunda cevabını siz vereceksiniz."\n'
+                    'SAY   "Hızlı bir el oylaması. Ekranda birbirinin ikizi iki kavanoz var: biri şeker, biri tuz. A şeker diyenler el kaldırsın. B diyenler? Doğru cevap: A şeker, B tuz. Oyunun fikri bu kadar: tatlı siparişe gizlice tuz atılıyor ve müşteriyi kimse uyarmıyor. Peki tuzu kim yakalayacak: yapay zeka mı, kod mu? Bu soruyu aklınızda tutun; konuşmanın sonunda birlikte cevaplayacağız."\n'
                     'HOLD  Her oylamadan sonra elleri görmek için 3 saniye bekle. Cevabı söylerken sağdaki iki müşteri yüzünü göster. Soruyu cevaplama. Sonra canlı Cloud Run sekmesine geç; 3. slaytı henüz açma.\n'
                     'NEXT  "Oyunun kuralı üç adım."'
                 : 'BEAT  [02:00 - 03:30] Soğuk açılış ve salon oylaması. Oyunun tüm fikrini tek bir resimle ver; henüz hiçbir teknoloji adı söyleme.\n'
