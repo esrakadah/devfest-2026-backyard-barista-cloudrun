@@ -1,21 +1,23 @@
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Backup: the Wi-Fi off step with the local Gemma judge, shown only if time allows or someone asks.
+/// Live B-plan demo: `OFFLINE_MODE=true` + `LOCAL_JUDGE_URL` routes directly to local Gemma 4 on the
+/// presenter laptop without dropping Wi-Fi (keeping the Firestore podium connected).
 class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
   const WifiOffGemmaSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/wifi-off-gemma',
-            title: '20. Kural 4, canlı: Wi-Fi kapalı, jüri bu laptopta',
-            speakerNotes:
-                "BEAT  [23:45 - 27:15] Kural 4, canlı: B planı. Wi-Fi kapalı, tuzlu tepsi, rozeti oku, Wi-Fi'ı geri aç.\n"
-                'SAY   "B planını canlı görelim. Wi-Fi\'ı kapatıyorum ve aynı tuzlu tepsiyi gönderiyorum; bu kez bulut yok. Kararı bu laptoptaki Gemma 4 veriyor. Beş ile sekiz saniye sürebiliyor; on beş saniyelik sınır bunun için. Rozete bakın: Yerel Gemma. Bir yıldız: guard burada da çalışıyor, çünkü guard modele değil koda bağlı. Gemma da yetişmeseydi paketteki hazır yanıt gelirdi; oyun yine susmazdı."\n'
-                'HOLD  Sahneden önce: Ollama açık, gemma4:12b-it-qat yüklü ve bir kez ısıtılmış, yerel oyun sekmesi açık. Sahnede: yerel sekmeye geç, Wi-Fi\'ı kapat, tuzlu tepsiyi servis et. Gemma düşünürken sus ve bekle; rozeti ve yıldızı göster. Sahnede komut çalıştırma. Rozet Yerel Gemma yerine hazır yanıt derse: "C planını da gördünüz; sınır doldu, oyun yine cevap verdi." Bitince Wi-Fi\'ı HEMEN geri aç: podyum skor tablosunu internetten okuyor. Sonra slayta dön.\n'
-                'NEXT  "C planını belki az önce siz test ettiniz."',
+            title: '20. Kural 4, canlı: bulut kapalı, jüri bu laptopta',
+            speakerNotes: 'SAY\n'
+                '- B planı canlı: OFFLINE_MODE=true sekmesine geçiyoruz; bulut çağrısı koddan kapalı ama Wi-Fi açık kalıyor, böylece podyum bağlantısı kopmuyor.\n'
+                '- Tuzlu İzmir Bomba gönderiyorum: 5-8 saniye içinde bu laptoptaki gemma4:12b-it-qat yanıt veriyor.\n'
+                '- Rozette "Yerel Gemma 4 (çevrimdışı)" yazıyor ve yıldız hâlâ 1: çünkü guard modele değil koda bağlı.\n'
+                'NEXT  "C planını ise belki az önce siz test ettiniz."',
           ),
         );
 
@@ -29,7 +31,7 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'KURAL 4 · B PLANI CANLI',
-          title: 'Wi-Fi kapalı: jüri bu laptopta',
+          title: 'Bulut kapalı: jüri bu laptopta',
           act: StoryAct.underTheHood,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -37,23 +39,23 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
               Expanded(
                 child: DeckFeatureCard(
                   badge: 'ADIM 1',
-                  title: "Wi-Fi'ı kapat",
+                  title: 'OFFLINE_MODE=true sekmesi',
                   talkTitleFontSize: _stepTitleSize,
                   talkBulletFontSize: _stepLineSize,
                   accentColor: DeckColors.googleRed,
-                  bullets: ['Canlı Gemini artık ulaşılamaz.', 'Oyun aynı, kod aynı.'],
+                  bullets: ['Gemini çağrısı kodda kapalı.', 'Wi-Fi açık kalır, podyum kopmaz.'],
                 ),
               ),
               SizedBox(width: _gap),
               Expanded(
                 child: DeckFeatureCard(
                   badge: 'ADIM 2',
-                  title: 'Tuzlu tepsiyi servis et',
+                  title: isIzmirDeck ? 'Tuzlu İzmir Bomba servis et' : 'Tuzlu tepsiyi servis et',
                   talkTitleFontSize: _stepTitleSize,
                   talkBulletFontSize: _stepLineSize,
                   accentColor: DeckColors.googleYellow,
                   bullets: ['Kararı laptoptaki Gemma 4 verir.', 'Sınır 15 saniye.'],
-                  footerText: 'ölçüm: 5,0 ile 8,4 sn arası · 12 tepsi',
+                  footerText: 'ölçüm: 5,0 ile 8,4 sn arası · 12 tepsi (gemma4:12b-it-qat)',
                 ),
               ),
               SizedBox(width: _gap),
@@ -64,7 +66,7 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
                   talkTitleFontSize: _stepTitleSize,
                   talkBulletFontSize: _stepLineSize,
                   accentColor: DeckColors.googleGreen,
-                  bullets: ['"Yerel Gemma 4": B planı.', '"Yerel JSON Şeması": C planı.'],
+                  bullets: ['"Yerel Gemma 4 (çevrimdışı)"\nB planı.', '"Yerel JSON Şeması"\nC planı.'],
                 ),
               ),
             ],

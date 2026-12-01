@@ -1,3 +1,4 @@
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:flutter/material.dart';
 
@@ -317,7 +318,7 @@ class GuardFlowDiagram extends StatelessWidget {
               children: [
                 _CafePicture('espresso.png', size: _trayPictureSize),
                 SizedBox(width: _trayPictureGap),
-                _CafePicture('baklava.png', size: _trayPictureSize),
+                _CafePicture(isIzmirDeck ? 'izmir_bomba.png' : 'baklava.png', size: _trayPictureSize),
                 SizedBox(width: _trayPictureGap),
                 _CafePicture('salt_shaker.png', size: _trayPictureSize),
               ],

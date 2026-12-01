@@ -12,10 +12,11 @@ class TitleSlide extends FlutterDeckSlideWidget {
             route: '/title',
             title: isTurkishDeck ? "1. Cloud Run'da Backyard Barista" : '1. Backyard Barista on Cloud Run',
             speakerNotes: isTurkishDeck
-                ? 'BEAT  [00:00 - 00:30] Ana salon açılışı. Selamla, adını söyle ve konuyu tek cümleyle ver. Tanışma bir sonraki slaytta.\n'
-                    'SAY   "Merhaba ${isIzmirDeck ? "İzmir" : "Konya"}, hoş geldiniz! Ben Esra Kadah. Bugün birlikte bir oyun oynayacağız, sonra o oyunun kodunu açıp içinde bulduğum hataları ve onlardan çıkardığım beş kuralı konuşacağız."\n'
-                    'HOLD  Telefondaki kronometreyi "Merhaba" derken başlat. İlk cümleyi ekrana değil salona bakarak söyle.\n'
-                    'NEXT  "Önce kısaca kim olduğumu söyleyeyim."'
+                ? 'SAY\n'
+                    '- Merhaba ${isIzmirDeck ? "İzmir" : "Konya"}, hoş geldiniz! Ben Esra Kadah.\n'
+                    '- Bugün başlıkta "yap ve canlıya al" yazıyor ama işin sırrı orada bitmiyor: AI araçlarıyla oyunu yazdım, testler yeşildi, yine de canlıda beş gerçek hata buldum.\n'
+                    '- Birazdan telefonlarınızla birlikte oynayacağız, sonra kodu açıp o hatalardan çıkardığım beş kuralı konuşacağız.\n'
+                    'NEXT  "Önce yirmi saniye: kim konuşuyor?"'
                 : 'BEAT  [00:00 - 02:00] Enerjik Açılış ve Sözleşme. Salonu selamla, iki cümlelik GDE girişini yap ve herkesin bugün çalışan bir oyunla çıkacağını ilan et.\n'
                     'SAY   "Ben Esra Kadah, Berlin\'de Antigua Mobile\'da Tech Lead, Senior Flutter ve AI Engineer olarak çalışıyorum ve Flutter ile Dart alanında Google Developer Expert\'im. Önümüzdeki oturumda size sadece slayt göstermeyeceğim: Google AI Studio, Antigravity ve Flutter ile çok oyunculu bir AI kafe oyununu Google Cloud Run üzerinde canlıya alacağız ve gerçek rakamları konuşacağız. Söyleyeceklerim kendi görüşlerim, Google adına konuşmuyorum."\n'
                     'HOLD  İlk iki cümleyi ekrana bakmadan, doğrudan salonun gözlerinin içine bakarak söyle. "Google adına değil, sahadaki bir mühendis olarak" vurgusunu net tut.\n'
@@ -43,6 +44,9 @@ class TitleSlide extends FlutterDeckSlideWidget {
   FlutterDeckSlide build(BuildContext context) {
     return FlutterDeckSlide.blank(
       builder: (context) {
+        if (isTurkishDeck && isIzmirDeck) {
+          return const _IzmirCoverLayout();
+        }
         final textTheme = FlutterDeckTheme.of(context).textTheme;
         final content = Padding(
           padding: const EdgeInsets.fromLTRB(
@@ -275,6 +279,150 @@ class TitleSlide extends FlutterDeckSlideWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _IzmirCoverLayout extends StatelessWidget {
+  const _IzmirCoverLayout();
+
+  static const double _horizontalPadding = 88;
+  static const double _photoSize = 400;
+  static const double _photoRadius = 40;
+  static const double _badgeHeight = 96;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Wrap(
+                  spacing: 14,
+                  runSpacing: 12,
+                  children: [
+                    DeckBadge(label: 'DEVFEST İZMİR 2026', color: DeckColors.googleRed, icon: Icons.location_on),
+                    DeckBadge(label: '5 ARALIK · 40 DK', color: DeckColors.googleBlue, icon: Icons.mic),
+                  ],
+                ),
+                const SizedBox(height: 28),
+                const Text(
+                  'Backyard Barista\non Cloud Run',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 78,
+                    fontWeight: FontWeight.w800,
+                    height: 1.06,
+                    letterSpacing: -1.4,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'AI ile yazdım, testler yeşildi. 850 kişilik salonda denedim, 5 gerçek hata buldum.',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w600,
+                    color: DeckColors.googleYellow,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'AI Studio, Antigravity ve Flutter ile çok oyunculu AI kafe oyunu: üretimde işler değişince ne oluyor?',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 22,
+                    color: DeckColors.mutedText,
+                    height: 1.35,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                Container(
+                  height: 2,
+                  width: 140,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        DeckColors.googleBlue,
+                        DeckColors.googleGreen,
+                        DeckColors.googleYellow,
+                        DeckColors.googleRed,
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                const Text(
+                  'Esra Kadah',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Tech Lead, Senior Flutter & AI Engineer · Antigua Mobile Berlin · esratech.com',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: DeckColors.mutedText,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Image.asset(
+                      'assets/images/gde_2026_badge.png',
+                      height: _badgeHeight,
+                      semanticLabel: 'Google Developer Experts 2026, Dart-Flutter',
+                    ),
+                    const SizedBox(width: 16),
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        '* does not speak for Google',
+                        style: TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: DeckColors.mutedText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 56),
+          Container(
+            width: _photoSize,
+            height: _photoSize,
+            decoration: BoxDecoration(
+              color: DeckColors.surfaceElevated,
+              borderRadius: BorderRadius.circular(_photoRadius),
+              border: Border.all(color: DeckColors.outlineLight, width: 1.5),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Image.asset(
+              'assets/images/speaker_cover.png',
+              fit: BoxFit.cover,
+              semanticLabel: 'Esra Kadah',
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

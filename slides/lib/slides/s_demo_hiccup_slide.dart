@@ -11,9 +11,9 @@ class DemoHiccupSlide extends FlutterDeckSlideWidget {
             route: '/demo-hiccup',
             title: isTurkishDeck ? 'Yedek: demo aksarsa, çevrimdışı mod' : 'Backup: Demo Hiccup & Offline Mode',
             speakerNotes: isTurkishDeck
-                ? "BEAT  [YEDEK] Salon Wi-Fi'ı kesilirse cankurtaran slaytı.\n"
-                    'SAY   "Wi-Fi kısa bir çay molası verdi. Sorun değil, mimariyi tam bu an için kurduk. Hazırladığım yerel sekmeye geçiyorum: kod aynı, sadece bulut kapalı. Kararı bu laptoptaki Gemma 4 veriyor; o da yetişmezse paketteki hazır yanıtlar devreye giriyor. Oyuna kaldığımız yerden devam ediyoruz."\n'
-                    'HOLD  Sakin kal, gülümse, sahneden önce açtığın yerel çevrimdışı sekmeye geç. Sahnede komut çalıştırma. Bittiğinde canlı oyun slaytına (/hall-plays) geri dön.\n'
+                ? 'SAY\n'
+                    '- Salon Wi-Fi kısa bir mola verdi; sorun değil, mimariyi tam bu an için kurduk.\n'
+                    "- Hazır yerel sekmeye geçiyoruz: aynı kod, karar laptoptaki Gemma 4'ten veya 250 ms hazır paketten geliyor.\n"
                     'NEXT  "Kaldığımız yerden devam edelim."'
                 : 'BEAT  [BACKUP] Konferans Wi-Fi Bağlantısı Kesildiğinde Cankurtaran Slaydı.\n'
                     'SAY   "Konferans Wi-Fi ağımız şu an 300 kişinin yüklenmesiyle kısa bir mola verdi; ama mimarimizi tam da bu an için tasarladık! Şimdi uygulamayı OFFLINE_MODE=true ile çalıştırıyorum: Gemini atlanıyor, kararı bu laptoptaki Gemma 4 veriyor, o da yetişmezse paketteki mock_responses.json devreye giriyor. 4 şehrin tamamında şaka testlerimize kesintisiz devam ediyoruz."\n'

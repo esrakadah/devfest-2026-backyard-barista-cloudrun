@@ -11,12 +11,12 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/how-it-was-built',
-            title: '8. Bu oyun nasıl yazıldı',
-            speakerNotes:
-                'BEAT  [07:30 - 08:30] Dört araç tek slaytta, testin tanımı, ardından konuşmanın çerçevesi: çalışıyor, ama beş hata.\n'
-                'SAY   "Bu oyunu dört araçla yaptım. Google AI Studio: tarayıcıda isteğini yazıyorsun, çalışan uygulamayı alıyorsun. Antigravity: tek istekle birçok dosyayı değiştiren bir yapay zeka editörü. Oyun sahnesi Flame ile, raflar ve tepsi Flutter ile. Hepsi Cloud Run\'da. Cloud Run, Google Cloud\'un bir servisi: sunucu kurmuyorsunuz, tek komutla yayınlıyorsunuz, size bir https adresi veriyor. Az önce oynadığınız adres orada çalışıyor. Yapım adımları ve istek metinleri GitHub\'daki açık kaynak kodda. Sonuç: çalışan bir oyun ve testleri. Test, kodun doğru çalıştığını kontrol eden küçük bir program: geçerse yeşil, kalırsa kırmızı. Hepsi yeşildi. Sonra aynı kodda beş hata buldum. Çalışıyor olması ve testlerin yeşil olması, doğru olduğu anlamına gelmiyor."\n'
-                'HOLD  Dört kartı soldan sağa göster, okuma. Alttaki cümlede dur ve salona bak.\n'
-                'NEXT  "Bu hatalardan üçünü bugün göstereceğim; beşi de testleriyle GitHub\'da. Bu oyundan çıkardığım beş kural var."',
+            title: '9. Bu oyun nasıl yazıldı',
+            speakerNotes: 'SAY\n'
+                '- Dört araç: AI Studio prototipi çıkardı, Antigravity dosya yapısını ve testleri yazdı, Flame + Flutter sahneyi kurdu, Cloud Run yayına aldı.\n'
+                '- Tüm testler yeşildi; yine de canlıya çıkınca kodda beş gerçek hata buldum.\n'
+                "- Çalışıyor olması ve testlerin yeşil olması, prod'da doğru çalışacağı anlamına gelmiyor.\n"
+                'NEXT  "Bu beş hatadan çıkardığım beş kurala geçelim."',
           ),
         );
 
@@ -121,7 +121,7 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                   ),
                 ),
                 child: const Text(
-                  'Çalışıyor. Testler yeşil. Yine de içinde 5 hata buldum.',
+                  'Çalışıyor. Testler yeşil. Yine de 5 gerçek hata buldum.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,

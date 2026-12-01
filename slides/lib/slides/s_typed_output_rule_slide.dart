@@ -12,11 +12,10 @@ class TypedOutputRuleSlide extends FlutterDeckSlideWidget {
           configuration: const FlutterDeckSlideConfiguration(
             route: '/typed-output-rule',
             title: '13. Kural 2: serbest metin yerine kapalı liste',
-            speakerNotes:
-                'BEAT  [14:45 - 15:45] Kural 2. Yeni kelime: enum. Structured output ve şemayı da burada tanımla.\n'
-                'SAY   "İkinci kural. Yeni kelime enum: izin verilen değerlerin kapalı listesi. Oyunda modelin verebileceği üç karar var: tatlı, tuzlu, acı. Bunlar kodda düz metindi; karar metinleri 21 ayrı yerde elle yazılıydı. Bir harfi yanlış yazarsanız kimse fark etmiyor. Bir de structured output var, Türkçesi yapılandırılmış çıktı: modele serbest yazı yerine bir JSON şeması veriyoruz, yani \'cevabı şu kalıpta ver\' diyoruz; model de o kalıpta cevap dönüyor. Daha kötüsü, Gemini\'ye giden şemada bu liste hiç yoktu. Şimdi liste tek bir yerde duruyor; şema da kod da oradan okuyor."\n'
-                'HOLD  Önce üç yüz, sonra tablo: üç yeşil satır, iki kırmızı satır. "Yine geçti" sütununda dur; "21 ayrı yerde" derken sağ üstteki etiketi göster.\n'
-                'NEXT  "Kodda nasıl görünüyor?"',
+            speakerNotes: 'SAY\n'
+                '- İkinci kural: serbest String yerine kapalı enum. Eski kodda üç karar metni 21 ayrı yerde elle yazılıydı; tek harf hatası sessizce geçiyordu.\n'
+                "- Üstelik Gemini'ye giden şemada bu enum listesi hiç yoktu; structured output sadece JSON biçimini garanti eder, değeri enum ile siz kilitlersiniz.\n"
+                'NEXT  "Kodda iki şemayı tek kaynağa nasıl indirdik?"',
           ),
         );
 

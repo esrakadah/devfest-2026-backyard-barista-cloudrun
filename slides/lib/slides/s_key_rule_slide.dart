@@ -13,11 +13,11 @@ class KeyRuleSlide extends FlutterDeckSlideWidget {
           configuration: const FlutterDeckSlideConfiguration(
             route: '/key-rule',
             title: '22. Kural 5: anahtar sunucuda kalır',
-            speakerNotes:
-                'BEAT  [29:00 - 30:30] Kural 5, güvenlik. Yeni kelime: proxy. Anahtarı ve iki kanıtı göster.\n'
-                'SAY   "Beşinci kural. Gemini\'yi çağırmak için bir API anahtarı gerekiyor; anahtar, faturanızın şifresi gibi: kimde varsa sizin hesabınıza harcar. Web uygulamasının içine koyarsanız herkes tarayıcıdan okuyabilir. Yeni kelime proxy: tarayıcı ile Gemini arasındaki aracı sunucu. Telefonunuz bizim sunucuya soruyor; sarı satırda sunucu anahtarı ekleyip Gemini\'ye iletiyor. Anahtar telefonunuza hiç inmiyor. Bunu söylemek kolay, o yüzden iki kanıt var. Bir test, giden istekte anahtar olmadığını kontrol ediyor. CI, yani her değişiklikte otomatik çalışan kontrol, derlenen pakette anahtara benzeyen bir şey arıyor. Eve götüreceğiniz cümle: tarayıcıya giden her şeyi herkes okur."\n'
-                'HOLD  Önce soldaki iki şerit: YANLIŞ, sonra OYUNDA. Sonra sağdaki sarı satır, en son alttaki iki kanıt. Alttaki "İleri seviye" satırını okuma; sorulursa: proxy\'de kimlik kontrolü yok, üretimde yol App Check.\n'
-                'NEXT  "Anahtar güvende. Peki onu ne sıklıkla kullanıyoruz?"',
+            speakerNotes: 'SAY\n'
+                '- Beşinci kural: API anahtarı tarayıcıya inerse herkes okur ve sizin kotanızdan harcar.\n'
+                "- İstemci Cloud Run'daki nginx proxy'ye gider; `proxy_set_header` anahtarı sunucu tarafında ekler.\n"
+                '- İki kanıt: widget testi giden istekte anahtar olmadığını doğrular, CI ise `build/web` paketini `AIza` kalıbı için tarar. Üretimde buna App Check eklenir.\n'
+                'NEXT  "Anahtar sunucuda güvende. Peki modeli ne sıklıkla çağırıyoruz?"',
           ),
         );
 

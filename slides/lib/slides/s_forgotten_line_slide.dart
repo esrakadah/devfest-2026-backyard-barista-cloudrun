@@ -13,10 +13,11 @@ class ForgottenLineSlide extends FlutterDeckSlideWidget {
           configuration: const FlutterDeckSlideConfiguration(
             route: '/forgotten-line',
             title: '17. Kural 3, hata: unutulan satır',
-            speakerNotes: 'BEAT  [19:45 - 21:00] Kural 3, hata. Üç değişken, üç sıfırlama yeri, bir unutulan satır.\n'
-                'SAY   "Solda siparişin eski hali: üç ayrı değişken, yani kodun bilgi tuttuğu üç ayrı kutu. Jüri düşünüyor mu, kaçıncı tepsi, son karar ne. Ortadaki bir sayaç: cevap geldiğinde sayı değişmişse cevap eski tepsiye aittir, atılır. Siparişi sıfırlayan üç yer var: Temizle, şehir değiştir, Sıradaki Müşteri. Her biri üç değişkeni de hatırlamak zorunda. Bu hata daha önce bir kez düzeltildi; düzeltme iki yeri kapattı, üçüncüyü unuttu. Sarı satır, unutulan satırın olması gereken yer. Sağda oyuncunun gördüğü: boş tepsiye beş yıldız. Bunu bir testle kanıtladım: test kırmızı yandı."\n'
-                'HOLD  Soldaki üç değişkeni parmakla say, sarı satırda dur. Sonra sağdaki kart.\n'
-                'NEXT  "Çözüm, unutulan satırı eklemek değil."',
+            speakerNotes: 'SAY\n'
+                '- Solda siparişi tutan üç gevşek alan var: `_isEvaluatingOrder`, `_trayGeneration`, `_latestReview`.\n'
+                '- Temizle, şehir değiştir ve Sıradaki Müşteri her üçünü de sıfırlamak zorundaydı; önceki fix ilk ikisini düzeltti, `_advanceToNextCustomer` içinde `_trayGeneration++` unutuldu.\n'
+                '- Sağdaki senaryoyu widget testiyle kanıtlayınca test kırmızı yandı.\n'
+                'NEXT  "Çözüm unutulan satırı eklemek değil, o hatayı imkansız yapmak."',
           ),
         );
 

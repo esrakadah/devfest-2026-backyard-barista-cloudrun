@@ -11,11 +11,12 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/today-plan',
-            title: '3. Bugün: 40 dakika, üç parça',
-            speakerNotes: 'BEAT  [01:15 - 02:00] Harita ve ana fikir. Üç kartı göster, alttaki cümleyi yavaş söyle.\n'
-                'SAY   "Kırk dakikamız üç parça. Önce oynuyoruz: birazdan telefonunuzla canlı bir oyuna gireceksiniz, ilk üçe ödül var. Sonra konuşmanın asıl kısmı: beş kural; arada ikinci bir tur ve Wi-Fi kapalıyken canlı bir deneme var. Bu oyunun kodunu yapay zeka araçlarıyla birlikte yazdım; çalışıyor, testlerden geçiyor. Sonra aynı kodda beş hata buldum. O hatalardan üçünü ve bu oyundan çıkardığım beş kuralı göstereceğim. En sonda podyum, ödüller ve sorularınız. Başlıkta \'yap ve canlıya al\' yazıyor. Yapmak artık kolay; ben canlıya aldıktan sonra olanı anlatacağım."\n'
-                'HOLD  Kartları okuma, üç parçayı soldan sağa göster. "Beş hata buldum" dedikten sonra 2 saniye bekle.\n'
-                'NEXT  "Koda geçmeden önce bütün salonla küçük bir oylama yapalım."',
+            title: '4. Bugün: 40 dakika, üç parça',
+            speakerNotes: 'SAY\n'
+                '- Kırk dakikamız üç parça: önce beş dakika telefonunuzla canlı oynuyorsunuz, ilk üçe ödül var.\n'
+                '- İkinci parça yirmi üç dakika: doğrudan koda dalıp bu oyunda bulduğum beş hatayı ve beş kuralı açıyoruz; arada laptopta yerel Gemma 4 çalışacak.\n'
+                '- Son sekiz dakika podyum, ödüller ve en az altı dakika rahat soru-cevap.\n'
+                'NEXT  "Oyuna geçmeden önce salonla tek bir soru oynayalım."',
           ),
         );
 
@@ -46,28 +47,28 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
                         badge: '1 · YAKLAŞIK 5 DK',
                         icon: Icons.sports_esports,
                         title: 'Önce oynuyoruz',
-                        lines: ['Telefonunuzla canlı oyuna girin.', 'İlk üçe ödül var.'],
+                        lines: ['Telefonunuzla canlı oyuna girin.', 'İlk üçe ödül: Dash, gözlük, sticker.'],
                         accentColor: DeckColors.googleGreen,
                       ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
                       child: _PartCard(
-                        badge: '2 · YAKLAŞIK 25 DK',
+                        badge: '2 · YAKLAŞIK 23 DK',
                         icon: Icons.rule,
-                        title: 'Beş kural',
-                        lines: ['Bu oyunun hatalarından çıktılar.', 'Arada ikinci tur ve canlı demo.'],
+                        title: 'Beş kural, sıfır masal',
+                        lines: ['Gerçek hatalar, gerçek testler.', 'Arada laptopta canlı Gemma 4.'],
                         accentColor: DeckColors.googleYellow,
                       ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
                       child: _PartCard(
-                        badge: '3 · YAKLAŞIK 6 DK',
+                        badge: '3 · YAKLAŞIK 8 DK',
                         icon: Icons.emoji_events,
                         imageAssetPath: isIzmirDeck ? null : 'assets/images/konya_prizes.jpg',
                         title: 'Podyum ve sorular',
-                        lines: ['Kazananlar sahneye.', 'Sonra sorularınız.'],
+                        lines: ['Kazananlar sahneye.', 'Sonra 6+ dakika soru-cevap.'],
                         accentColor: DeckColors.googleBlue,
                       ),
                     ),

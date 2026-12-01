@@ -88,23 +88,18 @@ const List<PresenterSection> workshopPresenterSections = [
 const List<PresenterSection> talkPresenterSections = [
   PresenterSection(icon: Icons.title, label: '1. Başlık', route: '/title'),
   PresenterSection(icon: Icons.person, label: '2. Merhaba, ben Esra', route: '/about-me'),
-  PresenterSection(icon: Icons.how_to_vote, label: '4. Açılış: hangisi şeker?', route: '/sweet-or-salty'),
-  PresenterSection(icon: Icons.qr_code_2, label: '6. Salon oynuyor (QR)', route: '/hall-plays', highlighted: true),
-  PresenterSection(icon: Icons.leaderboard, label: '7. Skor tablosu', route: '/hall-leaderboard'),
-  PresenterSection(icon: Icons.auto_awesome, label: '8. Bu oyun nasıl yazıldı', route: '/how-it-was-built'),
-  PresenterSection(icon: Icons.verified_user, label: '10. Kural 1: kararı kod verir', route: '/guard-rule'),
-  PresenterSection(
-    icon: Icons.science,
-    label: '12. İkinci tur: jüriyi kandırın',
-    route: '/hall-try-guard',
-    highlighted: true,
-  ),
+  PresenterSection(icon: Icons.route, label: '3. Dört sahneden beş kural', route: '/tour-arc'),
+  PresenterSection(icon: Icons.how_to_vote, label: '5. Açılış: hangisi şeker?', route: '/sweet-or-salty'),
+  PresenterSection(icon: Icons.qr_code_2, label: '7. Salon oynuyor (QR)', route: '/hall-plays', highlighted: true),
+  PresenterSection(icon: Icons.leaderboard, label: '8. Skor tablosu', route: '/hall-leaderboard'),
+  PresenterSection(icon: Icons.auto_awesome, label: '9. Bu oyun nasıl yazıldı', route: '/how-it-was-built'),
+  PresenterSection(icon: Icons.verified_user, label: '11. Kural 1: kararı kod verir', route: '/guard-rule'),
   PresenterSection(icon: Icons.list_alt, label: '13. Kural 2: kapalı liste', route: '/typed-output-rule'),
   PresenterSection(icon: Icons.lock, label: '16. Kural 3: sealed OrderState', route: '/order-state-rule'),
   PresenterSection(icon: Icons.timer, label: '19. Kural 4: model susarsa', route: '/fallback-rule'),
   PresenterSection(
-    icon: Icons.wifi_off,
-    label: '20. Canlı: Wi-Fi kapalı, Gemma',
+    icon: Icons.laptop_mac,
+    label: '20. Canlı: Gemma 4 (bulut kapalı)',
     route: '/wifi-off-gemma',
     highlighted: true,
   ),
@@ -458,7 +453,7 @@ class _ShortcutPanel extends StatelessWidget {
       child: const Column(
         children: [
           _ShortcutRow(
-            keyLabel: '← / →',
+            keyLabel: '← / → · PgUp / PgDn',
             action: isTurkishDeck ? 'Önceki / sonraki slayt ya da adım' : 'Previous / next slide or step',
           ),
           _ShortcutRow(keyLabel: '.', action: isTurkishDeck ? 'Slayt listesi' : 'Slide navigation drawer'),

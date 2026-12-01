@@ -11,11 +11,11 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
           configuration: const FlutterDeckSlideConfiguration(
             route: '/lesson-recap',
             title: '24. Özet: beş kural, iki sütun',
-            speakerNotes:
-                'BEAT  [31:45 - 33:00] Özet. İki sütunu oku, yeniden anlatma. Açılıştaki soruyu salona geri sor.\n'
-                'SAY   "Beş kural, iki sütun. Modelin cevabı: model önerir, kararı kod verir. Serbest metin yerine kapalı liste; boş cevap başarı değildir. Uygulamanın kendisi: olmaması gereken durum yazılamasın. Model susarsa oyun susmaz. Anahtar sunucuda kalır, model boşuna çağrılmaz. Kodun hepsi, testleriyle birlikte, sağdaki QR kodda. Başta bir soru sormuştum: tuzu kim yakalayacak, yapay zeka mı, kod mu?"\n'
-                'HOLD  Sütunları oku, açıklama ekleme. Soruyu sorduktan sonra 3 saniye bekle; sessizlikse cevabı kendin söyle.\n'
-                'NEXT  "Cevap: kod."',
+            speakerNotes: 'SAY\n'
+                "- Beş kural iki sütunda: (1-2) modelin cevabına güvenme, guard ve enum ile doğrula; (3-5) hatayı sealed state ile yazılamaz yap, fallback koy, anahtarı proxy'de tut.\n"
+                '- Bütün kod ve 90+ test sağdaki QR kodda açık kaynak.\n'
+                '- Açılıştaki soruyu şimdi cevaplayalım: tuzu kim yakalayacak, yapay zeka mı, kod mu? Cevap: kod.\n'
+                'NEXT  "Şimdi söz verdiğimiz podyum."',
           ),
         );
 

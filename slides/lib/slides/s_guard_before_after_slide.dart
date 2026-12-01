@@ -12,11 +12,12 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/guard-before-after',
-            title: '11. Kural 1, kod: önce ve sonra',
-            speakerNotes: 'BEAT  [10:15 - 11:45] Kural 1, kod. Yalnızca iki sarı satır ve test adı.\n'
-                'SAY   "Solda eski hali. Sarı satıra bakın: cevap geldiyse göster. Modelin ne dediğine bakan yok. Sağda yeni hali: cevap geldiyse ve tepsideki tuzla uyuşuyorsa göster. Uyuşmuyorsa cevap çöpe gidiyor, yerine hazır yanıt geliyor. Bunu nereden biliyoruz? Alttaki test. Sağdaki sarı satırı silerseniz bu test kırmızıya dönüyor. Sonra bir şey daha buldum: kontrol sadece kelimeye bakıyordu. Model tuzlu deyip beş yıldız verirse geçiyordu; artık yıldıza da bakıyor. Eve götüreceğiniz cümle: modelin cevabı bir öneridir, karar değil."\n'
-                'HOLD  Önce soldaki sarı satır, sonra sağdaki sarı satır, en son alttaki test adı. Kodun geri kalanını okuma.\n'
-                'NEXT  "Şimdi bunu siz deneyin."',
+            title: '12. Kural 1, kod: önce ve sonra',
+            speakerNotes: 'SAY\n'
+                '- Solda model null dönmediği sürece ekrana basılıyordu; sağda _verdictMatchesPranks kontrolü uymazsa cevabı çöpe atıyor.\n'
+                '- İkinci bug ise guard\'ın içindeydi: ilk hali sadece tasteVerdict etiketine bakıyordu, yani model "tuzlu" deyip 5 yıldız verse geçiyordu; artık yıldızı da kod zorluyor.\n'
+                '- Özet: modelin cevabı bir öneridir, nihai karar değil.\n'
+                'NEXT  "Peki bu karar metinleri kodda nasıl tutuluyordu?"',
           ),
         );
 
@@ -61,6 +62,8 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
               testName: 'a Gemini verdict that misses the salt prank falls back to the offline roast',
               outcome: 'kontrolü sil: kırmızı',
             ),
+            advanced:
+                "ilk guard yalnızca tasteVerdict'e bakıyordu; 'tuzlu' deyip 5 yıldız veren cevap geçiyordu: artık yıldızı da kod zorluyor",
           ),
         );
       },

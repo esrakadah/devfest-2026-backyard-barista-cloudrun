@@ -13,11 +13,11 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
             route: '/order-state-rule',
             title: '16. Kural 3: olmaması gereken durum, yazılamasın',
             steps: _stepCount,
-            speakerNotes:
-                'BEAT  [18:30 - 19:45] Kural 3. Üçüncü görevi salona sor, sonra yeni kelime: sealed class. SAY, canlı oyunun düzeltilmiş sürüm olduğunu varsayar; değilse HOLD satırındaki cümleleri kullan.\n'
-                'SAY   "Üçüncü kural. Kim Servis Et\'e basıp hemen Sıradaki Müşteri\'ye bastı? Garip bir şey görmediniz, çünkü düzelttim. Önceki sürümde aynı hamle şunu yapıyordu: yeni müşteri gelmiş, tepsi boş, ama ekranda beş yıldızlı bir kart ve elli puan. Önceki siparişin cevabı yeni müşteriye yazılıyordu. Yeni kelime sealed class: bir şeyin alabileceği halleri tek tek sayan bir kalıp. Sipariş ya boşta, ya jüride, ya servis edildi. Dördüncü hal yok. Kod yazmanıza izin vermiyorsa, yanlışlıkla da yapamazsınız."\n'
-                'HOLD  CANLI OYUN ESKİ SÜRÜMSE üçüncü ve dördüncü cümlenin ("Garip bir şey görmediniz..." ve "Önceki sürümde...") yerine şunu söyle: "Yeterince hızlı olanlar şunu gördü: yeni müşteri gelmiş, tepsi boş, ama ekranda beş yıldızlı bir kart ve elli puan. Görmediyseniz cevap parmağınızdan hızlıydı. Bu hata şu an canlıda duruyor; düzeltmesi yazıldı, testi yeşil." El kalkmazsa: "Normal, cevap sizden hızlıydı." Bekleme, devam et. İlk açılışta beş satır nötrdür; ilk tıkta iki saçma durum kırmızı yanar, ikinci tıkta üstleri çizilir ve sağda üç OrderState hali açılır.\n'
-                'NEXT  "Hata tek bir unutulmuş satırdı."',
+            speakerNotes: 'SAY\n'
+                "- Üçüncü görevde kim Servis Et'in hemen ardından Sıradaki Müşteri'ye bastı? Bugün garip bir şey görmediniz çünkü düzelttim.\n"
+                '- Eski sürümde önceki siparişin 5 yıldızı, yeni müşterinin boş tepsisine yazılıyordu.\n'
+                '- Çözüm sealed class OrderState: sadece Boşta, Jüride ve Servis Edildi halleri var; dördüncü saçma kombinasyon derlenemiyor.\n'
+                'NEXT  "Hata tek bir unutulan satırdan çıkmıştı."',
           ),
         );
 

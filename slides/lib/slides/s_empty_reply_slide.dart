@@ -13,10 +13,11 @@ class EmptyReplySlide extends FlutterDeckSlideWidget {
           configuration: const FlutterDeckSlideConfiguration(
             route: '/empty-reply',
             title: '15. Kural 2, kod: boş cevap başarı değildir',
-            speakerNotes: 'BEAT  [17:00 - 18:30] Kural 2, ikinci kod. Boş cevaba beş yıldız hikayesi.\n'
-                'SAY   "Şunu denedim: modelin yerine sahte, boş bir cevap koydum. Süslü parantez aç, kapa, içi boş. Oyun ne yaptı? Beş yıldız, Tatlı Mükemmellik, altında Canlı Gemini rozeti ve tam puan. Neden? Solda sarı satır: yıldız yoksa beş yıldız say. Kod her boşluğu başarıyla dolduruyordu. Sağda yeni hali: bir alan eksikse ya da yanlış türdeyse, sayı yerine yazı gibi, bu bir cevap değildir. Şema biçimi tarif eder, değerin doğru olduğunu garanti etmez; Google\'ın kendi dokümanı da değerleri uygulamanızda doğrulayın diyor. Eve götüreceğiniz cümle: boş cevap, başarı değildir."\n'
-                'HOLD  Sol sarı satır, sağ sarı satır, test adı. Alttaki İngilizce alıntıyı okuma; sorulursa kaynağı göster.\n'
-                'NEXT  "Buraya kadar modelin cevabıydı. Şimdi uygulamanın kendisine geçiyoruz."',
+            speakerNotes: 'SAY\n'
+                '- Modele boş bir JSON `{}` döndürttüm; oyun 5 yıldız, Tatlı Mükemmellik ve tam puan verdi.\n'
+                '- Sebep solda: eksik alanlar `maxCafeRatingStars` ve `sweet_perfection` varsayılanıyla sessizce başarıya tamamlanıyordu.\n'
+                '- Sağda parser eksik veya yanlış tipteki cevabı `null` dönüp sıradaki jüriye düşürüyor: boş cevap başarı değildir.\n'
+                'NEXT  "Buraya kadar modelin cevabıydı. Şimdi model doğru olsa bile uygulamanın kendi içinde nasıl bozulduğuna bakalım."',
           ),
         );
 
