@@ -9,7 +9,8 @@ enum CityEditionId {
   gaziantep('gaziantep'),
   adana('adana'),
   istanbul('istanbul'),
-  konya('konya');
+  konya('konya'),
+  izmir('izmir');
 
   const CityEditionId(this.code);
 
@@ -26,7 +27,7 @@ enum CityEditionId {
   }
 }
 
-/// Immutable configuration for a single DevFest City Edition (`Berlin`, `Gaziantep`, `Adana`, `Istanbul`, `Konya`).
+/// Immutable configuration for a single DevFest City Edition (`Berlin`, `Gaziantep`, `Adana`, `Istanbul`, `Konya`, `İzmir`).
 @immutable
 class CityEditionConfig {
   const CityEditionConfig({
@@ -153,6 +154,19 @@ class CityEditionController extends ChangeNotifier {
       saltPrankRoast: "Baklavaya şeker yerine tuz atılır mı? Alaaddin Tepesi'nde misafire böyle ikram olmaz! 1 Yıldız!",
       chiliPrankRoast: 'Tatlı tabağına acı sos dökmüşsün, Mevlana şekeri beklerken ağzımız yandı! 1 Yıldız!',
       sweetCompliment: "Ellerine sağlık! Alaaddin'e karşı bundan güzel kahve ve tatlı ikilisi olmaz, 5 Yıldız!",
+    ),
+    CityEditionId.izmir: CityEditionConfig(
+      editionId: CityEditionId.izmir,
+      cityName: 'İzmir',
+      flagEmoji: '🇹🇷',
+      eventTitle: 'DevFest İzmir 2026 Edition',
+      cafeSubtitle: 'Kordon Kahve & Tatlı Durağı',
+      defaultLanguage: 'tr',
+      signatureSpecialty: 'İzmir Bomba & Çift Shot Espresso',
+      saltPrankRoast: "İzmir Bomba'ya şeker yerine tuz atılır mı? Kordon'da deniz tuzlu, tatlı tuzlu olmaz! 1 Yıldız!",
+      chiliPrankRoast: "Saat Kulesi'nin dibinde tatlı tabağına acı sos mu dökülür? Ağzımız yandı, 1 Yıldız!",
+      sweetCompliment:
+          "Ellerine sağlık! Kordon'da gün batımına karşı bundan güzel kahve ve tatlı ikilisi olmaz, 5 Yıldız!",
     ),
   };
 

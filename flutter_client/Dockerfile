@@ -4,10 +4,10 @@ FROM ghcr.io/cirruslabs/flutter:stable AS build
 WORKDIR /app
 COPY . .
 
-ARG DEFAULT_CITY=konya
+ARG DEFAULT_CITY=izmir
 ARG GEMINI_MODEL=gemini-3.5-flash-lite
 ARG LEADERBOARD_PROJECT=devfest-backyard-barista-2026
-ARG LEADERBOARD_EVENT=konya-2026
+ARG LEADERBOARD_EVENT=izmir-2026
 
 RUN flutter pub get && \
     flutter build web --release \
