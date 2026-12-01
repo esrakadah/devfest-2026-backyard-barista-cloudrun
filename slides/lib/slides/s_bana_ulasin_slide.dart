@@ -9,13 +9,13 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/bana-ulasin',
-            title: isTurkishDeck ? '24. Bana ulaşın' : '16. Find me',
+            title: isTurkishDeck ? '26. Bana ulaşın' : '16. Find me',
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: isTurkishDeck
-                ? 'BEAT  [28:00 - 29:00] Kapanış cümlesi ve fuaye daveti. Bu slayt konuşma bittikten sonra ekranda açık kalsın.\n'
-                    'SAY   "Şakayı model yazsın, kararı kodunuz versin. ${isIzmirDeck ? "Yazılarım, açık kaynak kodlar ve iletişim bilgilerim ekrandaki QR kodda, yani esratech.com ve g.dev/esra adresinde. Beni dinlediğiniz ve oyuna katıldığınız için çok teşekkür ederim İzmir, fuayede görüşmek üzere!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Ayrı bir soru-cevap süremiz yok ama hemen dışarıda, fuayede olacağım; gelin tanışalım, kodu ve hataları konuşalım. Çok teşekkürler Konya!"}"\n'
-                    'HOLD  İlk cümleyi ekrandaki yazıyı göstererek, yavaş söyle. Gülümse, salona el salla. Teşekkürden sonra kumandayı bırak: bir tık daha yedek slaytı açar. HDMI kablosunu sökmeden önce sahne ekibinin işaretini bekle.\n'
-                    'NEXT  Son ana slayt (yedek slaytlar: /demo-hiccup ve /wifi-off-gemma).'
+                ? 'SAY\n'
+                    '- Şakayı model yazsın, kararı kodunuz versin.\n'
+                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Altı dakikamız var, sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
+                    'NEXT  "Son ana slayt (yedek slayt: /demo-hiccup)."'
                 : 'BEAT  Closing.\n'
                     'SAY   "My articles and how to reach me are behind this QR code. Thank you!"\n'
                     'HOLD  Leave this slide on screen after the questions.\n'
@@ -31,6 +31,9 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
 
   @override
   FlutterDeckSlide build(BuildContext context) {
+    if (isTurkishDeck && isIzmirDeck) {
+      return FlutterDeckSlide.blank(builder: (context) => const _IzmirClosingLayout());
+    }
     return FlutterDeckSlide.blank(
       builder: (context) => Stack(
         fit: StackFit.expand,
@@ -122,6 +125,207 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _IzmirClosingLayout extends StatelessWidget {
+  const _IzmirClosingLayout();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(80, 44, 80, 44),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 6,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Şakayı model yazsın, kararı kodunuz versin.',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.display,
+                    fontSize: 40,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.googleYellow,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Teşekkürler İzmir · Sorularınız?',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.display,
+                    fontSize: 64,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                _IzmirLinkCard(
+                  url: 'g.dev/esra',
+                  subtitle: 'GDE profili ve tüm linkler',
+                  color: DeckColors.googleBlue,
+                  trailingLogo: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1F1F1F),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: DeckColors.outline),
+                    ),
+                    child: Image.asset(
+                      'assets/images/google_builders_hub_logo.png',
+                      height: 32,
+                      fit: BoxFit.contain,
+                      semanticLabel: 'Google Builders Hub logosu',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _IzmirLinkCard(
+                  url: 'esratech.com',
+                  subtitle: 'Yazılar, projeler ve iletişim',
+                  color: DeckColors.googleYellow,
+                  trailingLogo: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      'assets/images/gde_2026_card_badge.png',
+                      height: 68,
+                      fit: BoxFit.contain,
+                      semanticLabel: 'Google Developer Experts 2026 Dart-Flutter rozeti',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                      child: Image.asset(
+                        'assets/images/esratech_qr.png',
+                        height: 168,
+                        filterQuality: FilterQuality.none,
+                        semanticLabel: 'esratech.com için QR kod',
+                      ),
+                    ),
+                    const SizedBox(width: 24),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'esratech.com QR',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: DeckTypeScale.bodyLarge,
+                              fontWeight: FontWeight.w700,
+                              color: DeckColors.offWhite,
+                            ),
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            'Esra Kadah · @esrakadah · Flutter & Dart GDE\nKendi görüşlerim · DevFest İzmir 2026',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: DeckTypeScale.bodyMedium,
+                              color: DeckColors.mutedText,
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            'Flutteristas · Flutter Berlin · Flutter Community AI Circle · GDG Cloud Berlin',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: DeckTypeScale.bodySmall,
+                              fontWeight: FontWeight.w700,
+                              color: DeckColors.googleBlue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 48),
+          Expanded(
+            flex: 4,
+            child: Center(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: DeckColors.googleBlue.withValues(alpha: 0.45), width: 2),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  'assets/images/gdev_esra_profile.png',
+                  height: 760,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'g.dev/esra profil ekran görüntüsü',
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _IzmirLinkCard extends StatelessWidget {
+  const _IzmirLinkCard({
+    required this.url,
+    required this.subtitle,
+    required this.color,
+    required this.trailingLogo,
+  });
+
+  final String url;
+  final String subtitle;
+  final Color color;
+  final Widget trailingLogo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+      decoration: BoxDecoration(
+        color: DeckColors.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.65), width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  url,
+                  style: TextStyle(fontFamily: DeckFonts.mono, fontSize: 32, fontWeight: FontWeight.w800, color: color),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: DeckTypeScale.bodyMedium,
+                    color: DeckColors.mutedText,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+          trailingLogo,
         ],
       ),
     );

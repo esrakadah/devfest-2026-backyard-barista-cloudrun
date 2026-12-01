@@ -12,10 +12,11 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/cost-honest',
-            title: '21. Kural 5, maliyet: token nedir, model ne zaman çağrılır?',
-            speakerNotes: 'BEAT  [24:00 - 25:15] Kural 5, maliyet. Önce token nedir açıkla, sonra üç kartı göster.\n'
-                'SAY   "Peki fatura neye göre yazılıyor? Yeni kelime token: modelin okuduğu, işlediği ve ürettiği en küçük metin birimi. Bazen kısa bir kelime, bazen kelimenin yarısı, bazen tek bir noktalama işareti; kabaca dört harf bir token eder. Modelin taksimetresi token sayar: hem sizin gönderdiğiniz soruyu hem kendi yazdığı cevabı toplar. O yüzden en ucuz token, hiç harcamadığınız tokendır. Tepsiyi dizerken, değiştirirken, temizlerken modele hiç gitmiyoruz: sıfır token. Eksik tepside de gitmiyoruz; cevabı Dart kodu veriyor. Yalnızca Servis Et\'e bastığınızda, tüm geçmişi değil sadece o tepsinin kısa özetini gönderiyoruz."\n'
-                'HOLD  Önce üstteki Token tanımını göster ("kabaca dört harf = bir token"). Sonra soldan sağa üç kartı işaret et: 0 token, 0 token, 1 kısa istek.\n'
+            title: '23. Kural 5, maliyet: token nedir, model ne zaman çağrılır?',
+            speakerNotes: 'SAY\n'
+                '- En ucuz token, hiç harcanmayan tokendır: tepsiyi dizerken ve eksik tepside sıfır çağrı, karar Dart kodunda.\n'
+                '- Yalnızca Servis Et anında sohbet geçmişi olmadan tek kısa özet + JSON şeması gider.\n'
+                "- Gerçek ölçümler: Konya'da bir tepsi 322 token; 3.581 çağrı yaklaşık 1,15 milyon token tuttu.\n"
                 'NEXT  "Beş kuralı tek ekranda toparlayalım."',
           ),
         );
@@ -83,7 +84,7 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
               ),
               SizedBox(height: _gap),
               AdvancedNote(
-                'İngilizcede 1 token yaklaşık 4 karakterdir; Türkçede ekler nedeniyle aynı cümle biraz daha fazla token tutar, kısa istek iki kat kazandırır',
+                'Konya ölçümü (21 Kas): 322 token/tepsi, 3.581 çağrı ~ 1,15M token; Türkçede ekler yüzünden kısa istek iki kat kazandırır',
               ),
             ],
           ),

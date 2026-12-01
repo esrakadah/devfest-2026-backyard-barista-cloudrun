@@ -1,3 +1,4 @@
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
@@ -10,11 +11,11 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/how-to-play',
-            title: '5. Oyun: üç adımda bir tepsi',
-            speakerNotes: 'BEAT  [02:45 - 03:15] Oyunun kuralı, üç adım. Sonra canlı sekmeye geç.\n'
-                'SAY   "Oyun üç adım. Bir: raftan ürün seçip tepsiyi diziyorsunuz; tatlı bir tepsi kahve, tatlı ve şeker demek. İki: Servis Et\'e basıyorsunuz, tepsi jüriye gidiyor; jürimiz Gemini. Üç: bir kart geliyor: yıldız, esprili bir yorum ve en altta cevabı kimin verdiğini söyleyen jüri rozeti. Doğru tepsi yüz puan."\n'
-                'HOLD  Üç kartı soldan sağa göster, okuma. Bu slayttan sonra canlı Cloud Run sekmesine geç.\n'
-                'NEXT  "Önce ben oynayacağım, sonra siz."',
+            title: '6. Oyun: üç adımda bir tepsi',
+            speakerNotes: 'SAY\n'
+                "- Üç adım: tepsiyi diz, Servis Et'e bas, jüri kartını ve altındaki rozeti oku.\n"
+                '- Doğru tepsi 100 puan. Şimdi önce ben canlı sekmede iki tepsi servis edeyim, sonra QR ile siz giriyorsunuz.\n'
+                'NEXT  "Önce ben oynuyorum, ardından sıra sizde."',
           ),
         );
 
@@ -51,7 +52,7 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
                       child: _StepCard(
                         step: 'ADIM 1',
                         title: 'Raftan ürün seçin',
-                        line: 'Tatlı tepsi: kahve + tatlı + şeker.',
+                        line: isIzmirDeck ? 'Kahve + İzmir Bomba + şeker.' : 'Tatlı tepsi: kahve + tatlı + şeker.',
                         accentColor: DeckColors.googleYellow,
                         visual: _TrayVisual(),
                       ),
@@ -186,7 +187,11 @@ class _TrayVisual extends StatelessWidget {
   static const double _itemSize = 140;
   static const double _itemGap = 14;
   static const double _itemRadius = 18;
-  static const List<String> _items = ['espresso.png', 'baklava.png', 'sugar_jar.png'];
+  static const List<String> _items = [
+    'espresso.png',
+    if (isIzmirDeck) 'izmir_bomba.png' else 'baklava.png',
+    'sugar_jar.png',
+  ];
 
   @override
   Widget build(BuildContext context) {

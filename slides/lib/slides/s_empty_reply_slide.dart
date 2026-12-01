@@ -12,11 +12,12 @@ class EmptyReplySlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/empty-reply',
-            title: '14. Kural 2, kod: boş cevap başarı değildir',
-            speakerNotes: 'BEAT  [14:00 - 15:30] Kural 2, ikinci kod. Boş cevaba beş yıldız hikayesi.\n'
-                'SAY   "20 Kasım\'da denedim: modelin yerine sahte, boş bir cevap koydum. Süslü parantez aç, kapa, içi boş. Oyun ne yaptı? Beş yıldız, Tatlı Mükemmellik, altında Canlı Gemini rozeti ve tam puan. Neden? Solda sarı satır: yıldız yoksa beş yıldız say. Kod her boşluğu başarıyla dolduruyordu. Sağda yeni hali: bir alan eksikse ya da yanlış türdeyse, sayı yerine yazı gibi, bu bir cevap değildir. Şema biçimi tarif eder, değerin doğru olduğunu garanti etmez; Google\'ın kendi dokümanı da değerleri uygulamanızda doğrulayın diyor. Eve götüreceğiniz cümle: boş cevap, başarı değildir."\n'
-                'HOLD  Sol sarı satır, sağ sarı satır, test adı. Alttaki İngilizce alıntıyı okuma; sorulursa kaynağı göster.\n'
-                'NEXT  "Buraya kadar modelin cevabıydı. Şimdi uygulamanın kendisine geçiyoruz."',
+            title: '15. Kural 2, kod: boş cevap başarı değildir',
+            speakerNotes: 'SAY\n'
+                '- Modele boş bir JSON `{}` döndürttüm; oyun 5 yıldız, Tatlı Mükemmellik ve tam puan verdi.\n'
+                '- Sebep solda: eksik alanlar `maxCafeRatingStars` ve `sweet_perfection` varsayılanıyla sessizce başarıya tamamlanıyordu.\n'
+                '- Sağda parser eksik veya yanlış tipteki cevabı `null` dönüp sıradaki jüriye düşürüyor: boş cevap başarı değildir.\n'
+                'NEXT  "Buraya kadar modelin cevabıydı. Şimdi model doğru olsa bile uygulamanın kendi içinde nasıl bozulduğuna bakalım."',
           ),
         );
 
@@ -58,10 +59,10 @@ class EmptyReplySlide extends FlutterDeckSlideWidget {
             ),
             proof: ProofStrip(
               testName: 'a Gemini reply with no fields does not score a sweet tray',
-              outcome: '20 Kas: kırmızıydı, artık yeşil',
+              outcome: 'kırmızıydı, artık yeşil',
             ),
             advanced: 'Google dokümanı: "always validate values in your application." '
-                '(aistudio.google.com/docs/structured-output, 20 Kas 2026)',
+                '(aistudio.google.com/docs/structured-output)',
           ),
         );
       },

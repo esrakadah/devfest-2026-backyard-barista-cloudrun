@@ -12,10 +12,11 @@ class HallLoadTestSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/hall-load-test',
-            title: '19. Kural 4, kanıt: yük testini salon yaptı',
-            speakerNotes: 'BEAT  [20:45 - 22:30] Kural 4, kanıt. İkinci görevi salona sor: rozetinizde ne yazıyordu?\n'
-                'SAY   "Rozetinde Canlı Gemini yazanlar el kaldırsın. Yerel JSON Şeması yazanlar? Yerel JSON Şeması, pakete koyduğumuz hazır yanıt demek. İkinci grup: sizde model cevap veremedi ya da cevabı reddedildi, C planı çalıştı. Nedenini rozet söylemiyor. Olası bir neden: sunucumuz saniyede on isteğe izin veriyor; fazlasına HTTP 429 diyor, yani çok fazla istek geldi, yavaşla. Soldaki kod rozetin arkasındaki liste: üç jüri, üç isim. Eve götüreceğiniz cümle: yapay zeka çağıran her özelliğin bir B planı olsun."\n'
-                'HOLD  İki oylamada da 3 saniye bekle. İlk grupta el yoksa: "Demek hepiniz C planına düştünüz; oyun yine de cevap verdi." İkinci grupta el yoksa: "Bugün sınıra takılmadık; takılsaydık rozette Yerel JSON Şeması yazacaktı. C planını alttaki test kanıtlıyor." Sonra soldaki kod, sonra sağdaki kart.\n'
+            title: '21. Kural 4, kanıt: yük testini salon yaptı',
+            speakerNotes: 'SAY\n'
+                '- İkinci görev: rozetinde "Canlı Gemini" yazanlar? "Yerel JSON Şeması" yazanlar?\n'
+                "- Gerçek kanıt Konya'dan: 850 kişilik salonda 3.581 canlı çağrı, dakikada 341 istek zirvesi ve sıfır kesinti.\n"
+                '- Proxy saniyede 10 istek + burst 20 ile koruyor; üstüne HTTP 429 dönerse uygulama C planına düşüyor ve rozette yazıyor.\n'
                 'NEXT  "Son kural para ve güvenlikle ilgili."',
           ),
         );
@@ -37,7 +38,7 @@ class HallLoadTestSlide extends FlutterDeckSlideWidget {
               label: 'KİM CEVAPLADI? · ÖNCE VE SONRA',
               filePathLabel: 'cafe_review.dart',
               lines: [
-                CodeLine.comment("// 11 Kasım'a kadar: evet ya da hayır"),
+                CodeLine.comment('// eskiden: evet ya da hayır'),
                 CodeLine('final bool isFromLiveGemini;'),
                 CodeLine(''),
                 CodeLine.comment('// üçüncü jüri gelince: üç isim'),
@@ -49,15 +50,15 @@ class HallLoadTestSlide extends FlutterDeckSlideWidget {
               ],
             ),
             right: DeckFeatureCard(
-              badge: 'ROZETİNİZDE NE YAZIYORDU?',
-              title: 'Rozet, cevabın nereden geldiğini söyler',
+              badge: 'GERÇEK ÖLÇÜM VE ROZETİNİZ',
+              title: 'Konya kanıtı ve bugünkü rozet',
               talkTitleFontSize: _tileTitleSize,
               talkBulletFontSize: _tileLineSize,
               accentColor: DeckColors.googleGreen,
               bullets: [
-                '"Canlı Gemini": cevap modelden geldi.',
-                '"Yerel JSON Şeması": hazır yanıt, C planı.',
-                'Her sunucu saniyede 10 istek alır.',
+                'Konya (21 Kas): 3.581 canlı çağrı, 341/dk zirve, 0 hata.',
+                '"Canlı Gemini 3.5 Flash-Lite": bulut yanıtı.',
+                '"Yerel JSON Şeması":\n429 veya timeout sonrası C planı.',
               ],
               footerText:
                   'nginx limit_req 10 r/s + burst 20 · sunucu kopyası başına tek kova: harcamayı sınırlar, kötüye kullanımı değil',

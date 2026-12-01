@@ -12,12 +12,12 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/sealed-order',
-            title: '17. Kural 3, çözüm: sealed OrderState',
-            speakerNotes:
-                'BEAT  [18:00 - 19:30] Kural 3, çözüm. Tek tip, tek atama. Dosyanın hâlâ büyük olduğunu söyle.\n'
-                'SAY   "Solda yeni kalıp: üç değişken yerine tek bir OrderState. Boşta, jüride ya da servis edildi. Kart sadece servis edildi halinin içinde yaşıyor; sipariş boştaysa gösterecek kart yok. Sağda sarı satır: sıfırlamak artık tek bir atama. Unutulacak ikinci satır kalmadı. Geç gelen cevap ne oluyor? Alttaki satır soruyor: bu cevap hâlâ beklediğim siparişe mi ait? Değilse çöpe. Dürüst olayım: bu ekran dosyası hâlâ 2.600 satırdan uzun; dosyayı düzeltmedim, durumu düzelttim. Eve götüreceğiniz cümle: aynı bilgiyi üç yerde tutarsanız biri unutulur; tek yerde tutun."\n'
-                'HOLD  Soldaki üç sınıf, sağdaki sarı satır, test adı. "Dürüst olayım" cümlesinde ekrana değil salona bak.\n'
-                'NEXT  "Buraya kadar cevap hep geldi. Ya hiç gelmezse?"',
+            title: '18. Kural 3, çözüm: sealed OrderState',
+            speakerNotes: 'SAY\n'
+                '- Üç değişkeni tek `OrderState` altında topladık; kart verisi yalnızca `OrderServed` içinde yaşar, sıfırlama tek satır `_order = const OrderIdle()`.\n'
+                '- Kritik detay: `OrderEvaluating` bilerek `const` değil; böylece `identical(_order, evaluatingOrder)` referans kontrolü geç kalan her eski cevabı çöpe atıyor.\n'
+                '- Dürüst not: `cafe_counter_screen.dart` hâlâ 2.830 satır ve 22 sınıf; dosyayı değil state modelini düzelttik.\n'
+                'NEXT  "Buraya kadar cevap hep geldi. Ya model hiç cevap vermezse?"',
           ),
         );
 
@@ -67,7 +67,7 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
               testName: 'a verdict that arrives after Next Customer is dropped',
               outcome: 'kırmızıydı, artık yeşil',
             ),
-            advanced: 'açık kalan: cafe_counter_screen.dart hâlâ 2.670 satır ve 22 sınıf; düzelen dosya değil, durum',
+            advanced: 'açık kalan: cafe_counter_screen.dart hâlâ 2.830 satır ve 22 sınıf; düzelen dosya değil, durum',
           ),
         );
       },

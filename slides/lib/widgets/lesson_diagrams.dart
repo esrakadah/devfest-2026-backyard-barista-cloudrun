@@ -1,3 +1,4 @@
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:flutter/material.dart';
 
@@ -317,7 +318,7 @@ class GuardFlowDiagram extends StatelessWidget {
               children: [
                 _CafePicture('espresso.png', size: _trayPictureSize),
                 SizedBox(width: _trayPictureGap),
-                _CafePicture('baklava.png', size: _trayPictureSize),
+                _CafePicture(isIzmirDeck ? 'izmir_bomba.png' : 'baklava.png', size: _trayPictureSize),
                 SizedBox(width: _trayPictureGap),
                 _CafePicture('salt_shaker.png', size: _trayPictureSize),
               ],
@@ -1097,7 +1098,7 @@ class FallbackTimelineDiagram extends StatelessWidget {
   Widget build(BuildContext context) {
     return DiagramPanel(
       label: 'ÜÇ PLAN · AYNI ZAMAN EKSENİ',
-      tag: 'ÇERÇEVE: SINIR · DOLU: ÖLÇÜM (12 TEPSİ, 11 KAS 2026)',
+      tag: 'ÇERÇEVE: SINIR · DOLU: ÖLÇÜM (12 TEPSİ)',
       accentColor: DeckColors.googleYellow,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

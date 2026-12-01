@@ -5,6 +5,7 @@ import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
 import 'package:backyard_barista_deck/widgets/demo_hiccup_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 import 'package:flutter_deck_web_client/flutter_deck_web_client.dart';
 
@@ -39,6 +40,13 @@ class BackyardBaristaDeckApp extends StatelessWidget {
           dark: FlutterDeckBackground.custom(child: DeckBackdrop()),
         ),
         footer: const FlutterDeckFooterConfiguration(showSlideNumbers: true, showSocialHandle: true),
+        // Presentation clickers (e.g. Baseus) send PageDown and PageUp rather than arrow keys.
+        controls: const FlutterDeckControlsConfiguration(
+          shortcuts: FlutterDeckShortcutsConfiguration(
+            nextSlide: {SingleActivator(LogicalKeyboardKey.arrowRight), SingleActivator(LogicalKeyboardKey.pageDown)},
+            previousSlide: {SingleActivator(LogicalKeyboardKey.arrowLeft), SingleActivator(LogicalKeyboardKey.pageUp)},
+          ),
+        ),
       ),
       themeMode: ThemeMode.dark,
       lightTheme: PresentationTheme.lightTheme,

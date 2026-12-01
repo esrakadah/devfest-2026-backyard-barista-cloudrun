@@ -94,5 +94,5 @@ python3 -m http.server 8106 --bind 127.0.0.1 --directory slides/build/web
 - 8 sn, 15 sn ve 250 ms sınırdır, ölçüm değil. Ölçümler: Gemini 1,0 ile 1,8 sn, yerel Gemma 5,0 ile 8,4 sn (12 tepsi, 11 Kasım 2026).
 - 322 token tek bir tepsinin ölçümüdür (20 Kasım 2026, canlı oyun, Konya sürümü); ortalama ya da fiyat olarak sunma.
 - Proxy'de kimlik kontrolü yok; hız sınırı sunucu kopyası başına tek kovadır ve harcamayı sınırlar, kötüye kullanımı engellemez. Üretimde yol App Check.
-- `cafe_counter_screen.dart` hâlâ 2.670 satır ve 22 sınıf; düzelen durum, dosya değil.
+- `cafe_counter_screen.dart` hâlâ 2.830 satır ve 22 sınıf; düzelen durum, dosya değil.
 - Yerel Gemma yalnızca sahnedeki laptopta çalışır; salonun telefonları ona ulaşamaz.
