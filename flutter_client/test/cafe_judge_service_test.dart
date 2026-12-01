@@ -22,28 +22,16 @@ void main() {
   ).activeEdition;
 
   String geminiResponseBody() => jsonEncode(<String, dynamic>{
-        'candidates': <Map<String, dynamic>>[
-          <String, dynamic>{
-            'content': <String, dynamic>{
-              'parts': <Map<String, dynamic>>[
-                <String, dynamic>{
-                  'text': jsonEncode(<String, dynamic>{
-                    'ratingStars': 1,
-                    'tasteVerdict': 'salty_sabotage',
-                    'customerFace': 'salty_disgusted',
-                    'headline': 'Live Gemini roast',
-                    'customerReaction': 'Baklavaya tuz mu?',
-                    'cityBonusTip': 0,
-                  }),
-                },
-              ],
-            },
-          },
-        ],
+        'ratingStars': 1,
+        'tasteVerdict': 'salty_sabotage',
+        'customerFace': 'salty_disgusted',
+        'headline': 'Live Gemini roast',
+        'customerReaction': 'Baklavaya tuz mu?',
+        'cityBonusTip': 0,
       });
 
   test(
-    'Proxy mode posts to the same-origin route without an API key, even when no key is compiled in',
+    'Proxy BFF mode posts intent-only JSON without an API key, even when no key is compiled in',
     () async {
       late http.Request capturedRequest;
       final judgeService = CafeJudgeService(
@@ -52,7 +40,7 @@ void main() {
           capturedRequest = request;
           return http.Response(geminiResponseBody(), 200);
         }),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -60,10 +48,54 @@ void main() {
         cityEdition: gaziantepEdition,
       );
 
-      expect(capturedRequest.url.path, '/api/gemini/generate');
+      final sentJson = jsonDecode(capturedRequest.body) as Map<String, dynamic>;
+      expect(capturedRequest.url.path, '/api/judge');
       expect(capturedRequest.url.queryParameters.containsKey('key'), isFalse);
+      expect(sentJson, <String, dynamic>{
+        'cityId': 'gaziantep',
+        'ingredientIds': <String>['baklava', 'salt_shaker'],
+      });
       expect(review.source, JudgeSource.liveGemini);
       expect(review.headline, 'Live Gemini roast');
+    },
+  );
+
+  test(
+    'Direct Gemini API mode sends thinkingLevel MINIMAL and parses candidate envelope',
+    () async {
+      late http.Request capturedRequest;
+      final judgeService = CafeJudgeService(
+        clock: fixedClock,
+        httpClient: MockClient((request) async {
+          capturedRequest = request;
+          return http.Response(
+            jsonEncode(<String, dynamic>{
+              'candidates': <Map<String, dynamic>>[
+                <String, dynamic>{
+                  'content': <String, dynamic>{
+                    'parts': <Map<String, dynamic>>[
+                      <String, dynamic>{'text': geminiResponseBody()},
+                    ],
+                  },
+                },
+              ],
+            }),
+            200,
+          );
+        }),
+        geminiApiKey: 'direct-test-key',
+      );
+
+      final review = await judgeService.evaluateOrder(
+        selectedIngredients: saltyTray,
+        cityEdition: gaziantepEdition,
+      );
+
+      final sentBody = jsonDecode(capturedRequest.body) as Map<String, dynamic>;
+      final genConfig = sentBody['generationConfig'] as Map<String, dynamic>;
+      expect(genConfig['thinkingConfig'], <String, dynamic>{'thinkingLevel': 'MINIMAL'});
+      expect(capturedRequest.headers['x-goog-api-key'], 'direct-test-key');
+      expect(review.source, JudgeSource.liveGemini);
     },
   );
 
@@ -75,7 +107,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('Too Many Requests', 429),
         ),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -97,7 +129,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('Too Many Requests', 429),
         ),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -121,7 +153,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('Too Many Requests', 429),
         ),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -139,17 +171,7 @@ void main() {
   group('Gemini verdict guard', () {
     MockClient geminiAnswers(Map<String, dynamic> reviewJson) => MockClient(
           (request) async => http.Response(
-            jsonEncode(<String, dynamic>{
-              'candidates': <Map<String, dynamic>>[
-                <String, dynamic>{
-                  'content': <String, dynamic>{
-                    'parts': <Map<String, dynamic>>[
-                      <String, dynamic>{'text': jsonEncode(reviewJson)},
-                    ],
-                  },
-                },
-              ],
-            }),
+            jsonEncode(reviewJson),
             200,
           ),
         );
@@ -165,7 +187,7 @@ void main() {
           'customerReaction': 'Harika!',
           'cityBonusTip': 40,
         }),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -182,7 +204,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiAnswers(<String, dynamic>{}),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -234,7 +256,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiDownLocalAnswers('salty_sabotage'),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
         localJudgeUrl: localJudgeUrl,
       );
 
@@ -274,7 +296,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiDownLocalAnswers('sweet_perfection'),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
         localJudgeUrl: localJudgeUrl,
       );
 
@@ -293,7 +315,7 @@ void main() {
         httpClient: MockClient((request) async {
           throw http.ClientException('Connection refused', request.url);
         }),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
         localJudgeUrl: localJudgeUrl,
       );
 
@@ -310,7 +332,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiDownLocalAnswers('salty_sabotage', localRequests: localRequests),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
       );
 
       final review = await judgeService.evaluateOrder(
@@ -327,7 +349,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiDownLocalAnswers('salty_sabotage', localRequests: localRequests),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
         localJudgeUrl: localJudgeUrl,
       );
 
@@ -351,7 +373,7 @@ void main() {
       final judgeService = CafeJudgeService(
         clock: fixedClock,
         httpClient: geminiDownLocalAnswers('salty_sabotage', localRequests: localRequests),
-        geminiProxyPath: '/api/gemini/generate',
+        geminiProxyPath: '/api/judge',
         localJudgeUrl: localJudgeUrl,
       );
 

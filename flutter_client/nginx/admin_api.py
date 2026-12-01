@@ -21,6 +21,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from judge_bff import evaluate_tray_via_gemini
+
 LISTEN_HOST = "127.0.0.1"
 LISTEN_PORT = 8081
 EVENT_ID_PATTERN = re.compile(r"^[a-z0-9-]{1,32}$")
@@ -208,11 +210,19 @@ class AdminApiHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002
         return
 
-    def _send_json(self, status: int, payload: dict[str, object]) -> None:
+    def _send_json(
+        self,
+        status: int,
+        payload: dict[str, object],
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
         raw = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for name, value in extra_headers.items():
+                self.send_header(name, value)
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
@@ -265,6 +275,15 @@ class AdminApiHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path == "/api/judge":
+            payload = self._read_json_body()
+            if payload is None:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
+                return
+            status, result, headers = evaluate_tray_via_gemini(payload)
+            self._send_json(status, result, extra_headers=headers)
+            return
+
         if parsed.path == "/api/leaderboard/admin/verify":
             if self._check_admin_key():
                 self._send_json(HTTPStatus.OK, {"ok": True})

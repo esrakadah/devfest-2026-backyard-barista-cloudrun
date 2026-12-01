@@ -26,7 +26,7 @@ void main() {
         judgeService: CafeJudgeService(
           clock: fixedClock,
           httpClient: httpClient,
-          geminiProxyPath: '/api/gemini/generate',
+          geminiProxyPath: '/api/judge',
         ),
       ),
     );
