@@ -15,7 +15,7 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
                 "- Berlin'de Antigua Mobile'da Tech Lead'im, Flutter ve Dart GDE'yim, Flutter Design Patterns and Best Practices kitabının yazarlarındanım.\n"
                 '- Flutteristas, Flutter Berlin, Flutter Community AI Circle ve GDG Cloud Berlin topluluklarını yürütüyorum.\n'
                 '- Bugün söylediklerim tamamen kendi mühendislik görüşlerim, Google adına konuşmuyorum.\n'
-                'NEXT  "Peki bu oyun nereden geldi? Dört duraklık hikayesi var."',
+                'NEXT  "Peki bu oyun nereden geldi? Beş duraklık hikayesi var."',
           ),
         );
 
@@ -130,7 +130,7 @@ class _FactChip extends StatelessWidget {
   static const double _paddingVertical = 16;
   static const double _radius = 16;
   static const double _borderOpacity = 0.6;
-  static const double _labelSize = 18;
+  static const double _labelSize = 20;
   static const double _valueSize = 28;
   static const double _labelGap = 4;
 

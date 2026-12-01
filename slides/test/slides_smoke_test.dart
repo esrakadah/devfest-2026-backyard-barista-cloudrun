@@ -1,9 +1,11 @@
 import 'package:backyard_barista_deck/deck_language.dart';
+import 'package:backyard_barista_deck/main.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
 import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,17 +35,18 @@ void main() {
 
   group('the lesson slides of the Turkish talk', () {
     const ruleSentences = <String, FlutterDeckSlideWidget>{
-      "API key'i nginx'e saklamak yetmez: Open Relay açığı": GuardRuleSlide(),
-      'Kilitsiz async güvenliği: geçersiz durum derlenemesin': OrderStateRuleSlide(),
-      "322 token'lık mikro-prompt mu, 4.096 token cache mi?": CostHonestSlide(),
+      'Key gizlemek yetmez: Open Relay açığı': GuardRuleSlide(),
+      'Geçersiz async durum derlenemesin': OrderStateRuleSlide(),
+      '322 token vs 4.096 cache eşiği': CostHonestSlide(),
     };
 
     for (final MapEntry(key: ruleSentence, value: slide) in ruleSentences.entries) {
-      testWidgets('"$ruleSentence" is the title of its rule slide and defines one new word', (tester) async {
+      testWidgets('"$ruleSentence" renders cleanly without NewWordCard or AdvancedNote', (tester) async {
         await pumpSlide(tester, slide);
 
         expect(find.text(ruleSentence), findsOneWidget);
-        expect(find.byType(NewWordCard), findsOneWidget);
+        expect(find.byType(NewWordCard), findsNothing);
+        expect(find.byType(AdvancedNote), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }
@@ -54,13 +57,12 @@ void main() {
       SealedOrderSlide(),
       WriteCoalescingSlide(),
       ZeroAuthAnticheatSlide(),
-      CloudrunSidecarSlide(),
-      FallbackRuleSlide(),
       HallLoadTestSlide(),
     ];
 
     for (final slide in codeSlides) {
-      testWidgets('${slide.runtimeType} lights one line to point at in each code card that has one', (tester) async {
+      testWidgets('${slide.runtimeType} lights one line to point at in each code card and hides AdvancedNote',
+          (tester) async {
         await pumpSlide(tester, slide);
 
         final codeCards = tester.widgetList<LessonCodeCard>(find.byType(LessonCodeCard)).toList();
@@ -68,8 +70,37 @@ void main() {
         for (final card in codeCards) {
           final pointedLines = card.lines.where((line) => line.kind == CodeLineKind.pointAt);
           expect(pointedLines.length, lessThanOrEqualTo(1), reason: '${card.label} points at more than one line');
+          for (final line in card.lines) {
+            expect(
+              line.text.length,
+              lessThanOrEqualTo(48),
+              reason: '${card.label} line exceeds 48 chars: ${line.text}',
+            );
+          }
         }
         expect(find.byKey(const ValueKey<String>('code-line-point-at')), findsWidgets);
+        expect(find.byType(AdvancedNote), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    const visualSlides = <FlutterDeckSlideWidget>[
+      HowItWasBuiltSlide(),
+      FiveLessonsSlide(),
+      GuardRuleSlide(),
+      CloudrunSidecarSlide(),
+      FallbackRuleSlide(),
+      WifiOffGemmaSlide(),
+      CostHonestSlide(),
+      WasmBenchmarkSlide(),
+      LessonRecapSlide(),
+    ];
+
+    for (final slide in visualSlides) {
+      testWidgets('${slide.runtimeType} renders visual layout without overflow or AdvancedNote', (tester) async {
+        await pumpSlide(tester, slide);
+
+        expect(find.byType(AdvancedNote), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }
@@ -82,18 +113,18 @@ void main() {
 
         await pumpSlide(tester, slide);
 
-        // Step 1: all 5 combinations neutral, right panel waiting.
+        // Step 1: all 5 combinations neutral, right panel shows dimmed ghost state slots.
         expect(find.text('5 KOMBİNASYON'), findsOneWidget);
         expect(find.text('BİRAZDAN'), findsOneWidget);
         expect(find.textContaining('Hangileri gerçekte olmamalı?'), findsOneWidget);
+        expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(3));
         expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
         expect(find.byIcon(Icons.error_rounded), findsNothing);
         expect(find.byIcon(Icons.block_rounded), findsNothing);
-        expect(find.text('OrderIdle'), findsNothing);
         expect(find.text('YAZILAMAZ'), findsNothing);
         expect(tester.takeException(), isNull);
 
-        // Step 2: valid rows turn green, 2 invalid rows light up red, right panel stays dimmed.
+        // Step 2: valid rows turn green, 2 invalid rows light up red, right panel remains ghosted.
         tester.element(find.byType(OrderStateDiagram)).flutterDeck.next();
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
@@ -104,8 +135,7 @@ void main() {
         expect(find.byIcon(Icons.error_rounded), findsNWidgets(2));
         expect(find.text('Jüride ama kart ekranda?'), findsOneWidget);
         expect(find.text('Boş tepsiye 5 yıldız!'), findsOneWidget);
-        expect(find.textContaining('bir unutulan sıfırlama satırı yetiyor.'), findsOneWidget);
-        expect(find.text('OrderIdle'), findsNothing);
+        expect(find.textContaining('bir unutulan sıfırlama satırı yetiyordu.'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Step 3: invalid rows are crossed out as YAZILAMAZ and the 3 sealed subtypes appear.
@@ -197,4 +227,33 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  if (isTurkishDeck) {
+    testWidgets('PageDown and ArrowRight stay on Slide 26 while B jumps to /demo-hiccup', (tester) async {
+      tester.view.physicalSize = const Size(2560, 1440);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(const BackyardBaristaDeckApp());
+      await tester.pumpAndSettle();
+
+      final deck = tester.element(find.byType(TitleSlide)).flutterDeck;
+      deck.goToSlide(mainSlides.length);
+      await tester.pumpAndSettle();
+      expect(deck.slideNumber, mainSlides.length);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(deck.slideNumber, mainSlides.length);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(deck.slideNumber, mainSlides.length);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+      await tester.pumpAndSettle();
+      expect(deck.slideNumber, slideNumberForRoute('/demo-hiccup'));
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

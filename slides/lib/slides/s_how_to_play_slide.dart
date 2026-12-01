@@ -14,23 +14,18 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
             title: '6. Oyun: üç adımda bir tepsi',
             speakerNotes: 'SAY\n'
                 "- Üç adım: tepsiyi diz, Servis Et'e bas, jüri kartını ve altındaki rozeti oku.\n"
-                '- Doğru tepsi 100 puan. Şimdi önce ben canlı sekmede iki tepsi servis edeyim, sonra QR ile siz giriyorsunuz.\n'
-                'NEXT  "Önce ben oynuyorum, ardından sıra sizde."',
+                '- Doğru tepsi 100 puan. [ALT-TAB: Canlı sekmede 1 tatlı + 1 tuzlu İzmir Bomba servis et -> ALT-TAB ile dön]\n'
+                'NEXT  "İki tepsiyi gördünüz. Şimdi QR ile sıra sizde!"',
           ),
         );
 
   static const double _gap = 20;
   static const double _bannerPaddingHorizontal = 30;
   static const double _bannerPaddingVertical = 20;
-  static const double _bannerTextSize = 36;
+  static const double _bannerTextSize = 34;
   static const double _bannerRadius = 18;
   static const double _bannerBorderOpacity = 0.7;
-  static const double _arrowSize = 56;
-  static const double _starSize = 72;
-  static const int _starCount = 5;
-  static const double _judgeBadgeGap = 18;
-  static const double _judgeBadgeSize = 26;
-  static const double _serveIconSize = 150;
+  static const double _arrowSize = 52;
 
   @override
   FlutterDeckSlide build(BuildContext context) {
@@ -44,58 +39,37 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
+              const Expanded(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: _StepCard(
                         step: 'ADIM 1',
-                        title: 'Raftan ürün seçin',
-                        line: isIzmirDeck ? 'Kahve + İzmir Bomba + şeker.' : 'Tatlı tepsi: kahve + tatlı + şeker.',
+                        title: 'Raftan seç',
+                        line: isIzmirDeck ? 'Kahve + İzmir Bomba + şeker' : 'Kahve + tatlı + şeker',
                         accentColor: DeckColors.googleYellow,
                         visual: _TrayVisual(),
                       ),
                     ),
-                    const _StepArrow(),
-                    const Expanded(
+                    _StepArrow(),
+                    Expanded(
                       child: _StepCard(
                         step: 'ADIM 2',
-                        title: "Servis Et'e basın",
-                        line: 'Tepsi jüriye gider. Jüri: Gemini.',
+                        title: 'Servis Et',
+                        line: 'Tepsiyi gönder',
                         accentColor: DeckColors.googleBlue,
-                        visual: Icon(Icons.room_service, size: _serveIconSize, color: DeckColors.googleBlue),
+                        visual: _ServeButtonMockup(),
                       ),
                     ),
-                    const _StepArrow(),
+                    _StepArrow(),
                     Expanded(
                       child: _StepCard(
                         step: 'ADIM 3',
-                        title: 'Jüri kartı gelir',
-                        line: 'Yıldız, yorum ve jüri rozeti.',
+                        title: 'Jüri kartı',
+                        line: 'Yıldız + rozet',
                         accentColor: DeckColors.googleGreen,
-                        visual: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                for (var star = 0; star < _starCount; star++)
-                                  const Icon(Icons.star_rounded, size: _starSize, color: DeckColors.googleYellow),
-                              ],
-                            ),
-                            const SizedBox(height: _judgeBadgeGap),
-                            const Text(
-                              'Jüri: Canlı Gemini',
-                              style: TextStyle(
-                                fontFamily: DeckFonts.mono,
-                                fontSize: _judgeBadgeSize,
-                                fontWeight: FontWeight.w700,
-                                color: DeckColors.googleGreen,
-                              ),
-                            ),
-                          ],
-                        ),
+                        visual: _ReviewCardReplica(),
                       ),
                     ),
                   ],
@@ -108,12 +82,12 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
                   vertical: _bannerPaddingVertical,
                 ),
                 decoration: BoxDecoration(
-                  color: DeckColors.surfaceInset,
+                  color: DeckColors.surfaceElevated,
                   borderRadius: BorderRadius.circular(_bannerRadius),
                   border: Border.all(color: DeckColors.googleYellow.withValues(alpha: _bannerBorderOpacity), width: 2),
                 ),
                 child: const Text(
-                  'Doğru tepsi 100 puan. Önce ben oynayacağım, sonra siz.',
+                  'Doğru tepsi = 100 puan',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
@@ -141,8 +115,8 @@ class _StepCard extends StatelessWidget {
   });
 
   static const double _padding = 26;
-  static const double _titleSize = 42;
-  static const double _lineSize = 30;
+  static const double _titleSize = 40;
+  static const double _lineSize = 28;
   static const double _lineGap = 8;
 
   final String step;
@@ -184,8 +158,8 @@ class _StepCard extends StatelessWidget {
 class _TrayVisual extends StatelessWidget {
   const _TrayVisual();
 
-  static const double _itemSize = 140;
-  static const double _itemGap = 14;
+  static const double _itemSize = 132;
+  static const double _itemGap = 12;
   static const double _itemRadius = 18;
   static const List<String> _items = [
     'espresso.png',
@@ -206,6 +180,123 @@ class _TrayVisual extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ServeButtonMockup extends StatelessWidget {
+  const _ServeButtonMockup();
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: 310,
+          height: 118,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: DeckColors.googleBlue.withValues(alpha: 0.35), width: 3),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 22),
+          decoration: BoxDecoration(
+            color: DeckColors.googleBlue,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: [
+              BoxShadow(
+                color: DeckColors.googleBlue.withValues(alpha: 0.32),
+                blurRadius: 24,
+                spreadRadius: 2,
+              ),
+            ],
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.touch_app_rounded, color: DeckColors.navy, size: 34),
+              SizedBox(width: 12),
+              Text(
+                'Servis Et',
+                style: TextStyle(
+                  fontFamily: DeckFonts.sans,
+                  fontSize: 32,
+                  fontWeight: FontWeight.w800,
+                  color: DeckColors.navy,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReviewCardReplica extends StatelessWidget {
+  const _ReviewCardReplica();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.65), width: 1.6),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  width: 68,
+                  height: 68,
+                  child: Transform.scale(
+                    scale: 1.22,
+                    alignment: const Alignment(0, -0.25),
+                    child: Image.asset('assets/cafe/customer_happy.png', fit: BoxFit.cover),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      for (var star = 0; star < 5; star++)
+                        const Icon(Icons.star_rounded, size: 28, color: DeckColors.googleYellow),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Tam kıvamında şeker!',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          const PillTag(
+            label: 'Jüri: Canlı Gemini',
+            color: DeckColors.googleGreen,
+            icon: Icons.verified_rounded,
+          ),
+        ],
+      ),
     );
   }
 }

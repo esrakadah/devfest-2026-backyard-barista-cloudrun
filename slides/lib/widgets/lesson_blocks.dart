@@ -103,16 +103,17 @@ class LessonCodeCard extends StatelessWidget {
     required this.lines,
     this.accentColor = DeckColors.halftoneBlue,
     this.fontSize = defaultFontSize,
+    this.expandBody = true,
     super.key,
   });
 
-  /// Read from the back row of a 850 seat hall; a card holds about ten lines at this size.
-  static const double defaultFontSize = 30;
+  /// Fixed hall-legible code size for `<= 48`-char lines on a 1920x1080 canvas.
+  static const double defaultFontSize = 26;
   static const double _cornerRadius = 18;
   static const double _headerHorizontalPadding = 20;
   static const double _headerVerticalPadding = 12;
-  static const double _labelSize = 17;
-  static const double _filePathSize = 16;
+  static const double _labelSize = 21;
+  static const double _filePathSize = 20;
   static const double _bodyPadding = 18;
   static const double _lineHorizontalPadding = 12;
   static const double _lineVerticalPadding = 3;
@@ -126,9 +127,18 @@ class LessonCodeCard extends StatelessWidget {
   final List<CodeLine> lines;
   final Color accentColor;
   final double fontSize;
+  final bool expandBody;
 
   @override
   Widget build(BuildContext context) {
+    final codeBody = Padding(
+      padding: const EdgeInsets.all(_bodyPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [for (final line in lines) _buildLine(line)],
+      ),
+    );
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -138,10 +148,10 @@ class LessonCodeCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: expandBody ? MainAxisSize.max : MainAxisSize.min,
         children: [
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: _headerHorizontalPadding, vertical: _headerVerticalPadding),
+            padding: const EdgeInsets.symmetric(horizontal: _headerHorizontalPadding, vertical: _headerVerticalPadding),
             decoration: const BoxDecoration(
               color: DeckColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(_cornerRadius - 2)),
@@ -155,36 +165,23 @@ class LessonCodeCard extends StatelessWidget {
                     fontFamily: DeckFonts.sans,
                     fontSize: _labelSize,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
+                    letterSpacing: 1,
                     color: accentColor,
                   ),
                 ),
                 const Spacer(),
                 Text(
                   filePathLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: DeckFonts.mono,
                     fontSize: _filePathSize,
-                    color: DeckColors.mutedText,
+                    color: DeckColors.offWhite.withValues(alpha: 0.85),
                   ),
                 ),
               ],
             ),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(_bodyPadding),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.topLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [for (final line in lines) _buildLine(line)],
-                ),
-              ),
-            ),
-          ),
+          if (expandBody) Expanded(child: codeBody) else codeBody,
         ],
       ),
     );
@@ -206,36 +203,40 @@ class LessonCodeCard extends StatelessWidget {
               border: const Border(left: BorderSide(color: DeckColors.googleYellow, width: _markerWidth)),
             )
           : null,
-      child: Text(
-        line.text.isEmpty ? ' ' : line.text,
-        softWrap: false,
-        style: TextStyle(
-          fontFamily: DeckFonts.mono,
-          fontSize: fontSize,
-          height: _lineHeight,
-          fontWeight: isPointAt ? FontWeight.w700 : FontWeight.w400,
-          color: textColor,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          line.text.isEmpty ? ' ' : line.text,
+          softWrap: false,
+          style: TextStyle(
+            fontFamily: DeckFonts.mono,
+            fontSize: fontSize,
+            height: _lineHeight,
+            fontWeight: isPointAt ? FontWeight.w700 : FontWeight.w400,
+            color: textColor,
+          ),
         ),
       ),
     );
   }
 }
 
-/// The test that proves a lesson: its name as it stands in the repo, and what it showed.
+/// The test that proves a lesson: what it guarantees (dominant) and the repo file or test name.
 class ProofStrip extends StatelessWidget {
-  const ProofStrip({required this.testName, required this.outcome, this.label = 'TEST', super.key}) : _isFailing = false;
+  const ProofStrip({required this.testName, required this.outcome, this.label = 'KANIT', super.key})
+      : _isFailing = false;
 
-  /// The same test at the moment it caught the bug, drawn in red.
-  const ProofStrip.failing({required this.testName, required this.outcome, this.label = 'TEST', super.key})
+  /// The same invariant at the moment it caught the bug, drawn in red.
+  const ProofStrip.failing({required this.testName, required this.outcome, this.label = 'KANIT', super.key})
       : _isFailing = true;
 
   static const double _horizontalPadding = 22;
   static const double _verticalPadding = 14;
-  static const double _labelSize = 16;
-  static const double _nameSize = 23;
-  static const double _outcomeSize = 23;
+  static const double _nameSize = 20;
+  static const double _outcomeSize = 26;
   static const double _gap = 16;
-  static const double _iconSize = 30;
+  static const double _iconSize = 32;
   static const double _cornerRadius = 14;
   static const double _borderOpacity = 0.55;
 
@@ -259,31 +260,28 @@ class ProofStrip extends StatelessWidget {
         children: [
           Icon(_isFailing ? Icons.cancel : Icons.verified, size: _iconSize, color: accentColor),
           const SizedBox(width: _gap),
-          Text(
-            label,
-            style: TextStyle(
-              fontFamily: DeckFonts.sans,
-              fontSize: _labelSize,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-              color: accentColor,
-            ),
-          ),
-          const SizedBox(width: _gap),
           Expanded(
             child: Text(
-              testName,
-              style: const TextStyle(fontFamily: DeckFonts.mono, fontSize: _nameSize, color: DeckColors.offWhite),
+              outcome,
+              style: TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: _outcomeSize,
+                fontWeight: FontWeight.w700,
+                color: accentColor,
+              ),
             ),
           ),
           const SizedBox(width: _gap),
-          Text(
-            outcome,
-            style: TextStyle(
-              fontFamily: DeckFonts.sans,
-              fontSize: _outcomeSize,
-              fontWeight: FontWeight.w700,
-              color: accentColor,
+          Flexible(
+            child: Text(
+              testName,
+              textAlign: TextAlign.right,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: DeckFonts.mono,
+                fontSize: _nameSize,
+                color: DeckColors.offWhite.withValues(alpha: 0.8),
+              ),
             ),
           ),
         ],

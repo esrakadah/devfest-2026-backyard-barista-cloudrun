@@ -10,12 +10,14 @@ class WinnersPodiumSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/winners-podium',
-            title: '25. Podyum: ilk üç sahneye',
+            title: '25. Podyum: en hızlı üç barista',
             steps: _stepCount,
+            footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- Söz verdiğimiz podyum: üç tıkla üçüncüden birinciye açıyoruz.\n'
-                '- Üçüncüye sticker seti, ikinciye Google Cloud gözlüğü, birinciye Dash.\n'
-                '- Üçünüzü de sahneye davet ediyorum, fotoğrafımızı alalım.\n'
+                '- [STEP 1] Podyuma geçiyoruz. İsminiz açıldığı an sahneye doğru yürümeye başlayın!\n'
+                '- [CLICK 1 -> 3.] Üçüncü sırada sticker seti kazanan...\n'
+                '- [CLICK 2 -> 2.] İkinci sırada Google Cloud gözlük kazanan...\n'
+                '- [CLICK 3 -> 1.] Ve birinci sırada Dash kazanan! Üçünüzü de fotoğraf için sahneye bekliyorum.\n'
                 'NEXT  "Ve son sözüm, sorularınız."',
           ),
         );
@@ -30,7 +32,9 @@ class WinnersPodiumSlide extends FlutterDeckSlideWidget {
         return SlideFrame(
           eyebrow: 'ÖDÜL ANI',
           title: 'Podyum: en hızlı üç barista',
+          subtitle: '3 -> 2 -> 1 açılıyor · İsmin çıkınca sahneye!',
           act: StoryAct.buildAndShip,
+          showStoryArc: false,
           child: FlutterDeckSlideStepsBuilder(
             builder: (context, stepNumber) => WinnersPodiumView(revealedPlaces: stepNumber - 1),
           ),

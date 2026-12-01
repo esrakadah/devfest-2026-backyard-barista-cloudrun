@@ -15,6 +15,7 @@ class SlideFrame extends StatelessWidget {
     required this.child,
     this.subtitle,
     this.accentColor = DeckColors.googleYellow,
+    this.showStoryArc = true,
     super.key,
   });
 
@@ -34,6 +35,7 @@ class SlideFrame extends StatelessWidget {
   final StoryAct act;
   final String? subtitle;
   final Color accentColor;
+  final bool showStoryArc;
   final Widget child;
 
   @override
@@ -53,7 +55,7 @@ class SlideFrame extends StatelessWidget {
             children: [
               if (isKonyaTheme) DeckBadge.crimson(label: eyebrow) else DeckBadge(label: eyebrow, color: accentColor),
               const Spacer(),
-              StoryArcStrip(current: act),
+              if (showStoryArc) StoryArcStrip(current: act),
             ],
           ),
           const SizedBox(height: _eyebrowGap),
@@ -135,8 +137,13 @@ class StatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const valueSize = isTurkishDeck ? 38.0 : 24.0;
+    const labelSize = isTurkishDeck ? 20.0 : 11.0;
+    final displayLabel = isTurkishDeck && label.length > 18 ? label : label.toUpperCase();
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      padding: isTurkishDeck
+          ? const EdgeInsets.symmetric(horizontal: 22, vertical: 16)
+          : const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       decoration: BoxDecoration(
         color: DeckColors.surfaceElevated,
         borderRadius: BorderRadius.circular(14),
@@ -150,19 +157,19 @@ class StatChip extends StatelessWidget {
             value,
             style: const TextStyle(
               fontFamily: DeckFonts.mono,
-              fontSize: 24,
+              fontSize: valueSize,
               fontWeight: FontWeight.w700,
               color: DeckColors.offWhite,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            label.toUpperCase(),
+            displayLabel,
             style: TextStyle(
               fontFamily: DeckFonts.sans,
-              fontSize: 11,
+              fontSize: labelSize,
               fontWeight: FontWeight.w700,
-              letterSpacing: 0.9,
+              letterSpacing: isTurkishDeck ? 0.4 : 0.9,
               color: accentColor,
             ),
           ),
@@ -192,12 +199,15 @@ class PillTag extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 15, color: color), const SizedBox(width: 6)],
+          if (icon != null) ...[
+            Icon(icon, size: isTurkishDeck ? 20 : 15, color: color),
+            const SizedBox(width: 6),
+          ],
           Text(
             label,
             style: TextStyle(
               fontFamily: DeckFonts.sans,
-              fontSize: 13,
+              fontSize: isTurkishDeck ? 20 : 13,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
               color: color,
@@ -218,10 +228,10 @@ class DeckBadge extends StatelessWidget {
       : color = DeckColors.crimson,
         _solid = true;
 
-  static const double _horizontalPadding = 14;
-  static const double _verticalPadding = 6;
+  static const double _horizontalPadding = isTurkishDeck ? 16 : 14;
+  static const double _verticalPadding = isTurkishDeck ? 7 : 6;
   static const double _cornerRadius = 999;
-  static const double _fontSize = 15;
+  static const double _fontSize = isTurkishDeck ? 20 : 15;
   static const double _borderOpacity = 0.45;
   static const double _fillOpacity = 0.14;
 
@@ -250,7 +260,10 @@ class DeckBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 16, color: foreground), const SizedBox(width: 6)],
+          if (icon != null) ...[
+            Icon(icon, size: isTurkishDeck ? 20 : 16, color: foreground),
+            const SizedBox(width: 6),
+          ],
           Text(
             label,
             style: TextStyle(
@@ -317,6 +330,8 @@ class DeckFeatureCard extends StatelessWidget {
     this.padding,
     this.talkBulletFontSize,
     this.talkTitleFontSize,
+    this.isHighlighted = false,
+    this.shrinkWrap = false,
     super.key,
   });
 
@@ -332,7 +347,7 @@ class DeckFeatureCard extends StatelessWidget {
   static const double _talkBulletDefault = 30;
   static const double _talkTitleDefault = 32;
   static const double _workshopTitleSize = 26;
-  static const double _talkFooterSize = 15;
+  static const double _talkFooterSize = 20;
   static const double _workshopFooterSize = 13;
 
   final String title;
@@ -350,28 +365,46 @@ class DeckFeatureCard extends StatelessWidget {
   /// Card title size in the Turkish talk deck; dense cards pass a smaller one.
   final double? talkTitleFontSize;
 
+  /// Highlights the card border with [accentColor] even in the Turkish deck.
+  final bool isHighlighted;
+
+  /// Shrinks the vertical column to hug content when a card does not need spacers.
+  final bool shrinkWrap;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = FlutterDeckTheme.of(context).textTheme;
-    final bulletStyle = textTheme.bodyMedium.copyWith(height: 1.32, fontSize: isTurkishDeck ? (talkBulletFontSize ?? _talkBulletDefault) : null);
+    final bulletStyle = textTheme.bodyMedium
+        .copyWith(height: 1.32, fontSize: isTurkishDeck ? (talkBulletFontSize ?? _talkBulletDefault) : null);
     final dotTopOffset = _dotTopOffset * (bulletStyle.fontSize ?? DeckTypeScale.bodyMedium) / DeckTypeScale.bodyMedium;
+    final showTopStripe = !(isTurkishDeck && badge != null);
+    final borderColor = isTurkishDeck
+        ? (isHighlighted ? accentColor.withValues(alpha: 0.72) : DeckColors.outline)
+        : accentColor.withValues(alpha: 0.45);
     return DeckCard(
       padding: padding ?? const EdgeInsets.symmetric(horizontal: _paddingHorizontal, vertical: _paddingVertical),
-      borderColor: accentColor.withValues(alpha: 0.45),
-      accentStripeColor: accentColor,
+      borderColor: borderColor,
+      accentStripeColor: showTopStripe ? accentColor : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: shrinkWrap ? MainAxisSize.min : MainAxisSize.max,
         children: [
           if (badge != null) ...[
             DeckBadge(label: badge!, color: accentColor, icon: badgeIcon),
             const SizedBox(height: _bulletGap),
           ],
-          Text(
-            title,
-            style: textTheme.subtitle.copyWith(
-              color: DeckColors.offWhite,
-              fontSize: isTurkishDeck ? (talkTitleFontSize ?? _talkTitleDefault) : _workshopTitleSize,
-              fontWeight: FontWeight.w700,
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: isTurkishDeck && !shrinkWrap ? 46 : 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                title,
+                style: textTheme.subtitle.copyWith(
+                  color: DeckColors.offWhite,
+                  fontSize: isTurkishDeck ? (talkTitleFontSize ?? _talkTitleDefault) : _workshopTitleSize,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: _titleGap),
@@ -401,7 +434,7 @@ class DeckFeatureCard extends StatelessWidget {
               ),
             ),
           if (footerText != null) ...[
-            const Spacer(),
+            if (shrinkWrap) const SizedBox(height: 12) else const Spacer(),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -1165,6 +1198,7 @@ class QrCodeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final urlBoxWidth = isTurkishDeck ? (size >= 300 ? math.max<double>(size, 420) : size + 40) : size;
     return DeckCard(
       padding: const EdgeInsets.all(18),
       backgroundColor: DeckColors.surfaceElevated,
@@ -1181,20 +1215,26 @@ class QrCodeCard extends StatelessWidget {
             caption,
             style: TextStyle(
               fontFamily: DeckFonts.sans,
-              fontSize: DeckTypeScale.bodyMedium,
+              fontSize: isTurkishDeck ? 28 : DeckTypeScale.bodyMedium,
               fontWeight: FontWeight.w700,
               color: accentColor,
             ),
           ),
-          if (url != null)
+          if (url != null && url!.isNotEmpty) ...[
+            const SizedBox(height: 6),
             SizedBox(
-              width: size,
+              width: urlBoxWidth,
               child: Text(
                 url!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: DeckFonts.mono, fontSize: 13, color: DeckColors.mutedText),
+                style: const TextStyle(
+                  fontFamily: DeckFonts.mono,
+                  fontSize: isTurkishDeck ? 20 : 13,
+                  color: isTurkishDeck ? DeckColors.offWhite : DeckColors.mutedText,
+                ),
               ),
             ),
+          ],
         ],
       ),
     );
@@ -1226,16 +1266,21 @@ class RoundTimelineBar extends StatelessWidget {
                 child: Container(
                   height: 64,
                   margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
                   alignment: Alignment.centerLeft,
                   decoration: BoxDecoration(color: round.color, borderRadius: BorderRadius.circular(14)),
-                  child: Text(
-                    isTurkishDeck ? '${round.label} · ${round.minutes} DK' : '${round.label} · ${round.minutes} MIN',
-                    style: const TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      fontSize: DeckTypeScale.bodyLarge,
-                      fontWeight: FontWeight.w700,
-                      color: DeckColors.navy,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      isTurkishDeck ? '${round.label} · ${round.minutes} DK' : '${round.label} · ${round.minutes} MIN',
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: DeckFonts.sans,
+                        fontSize: DeckTypeScale.bodyLarge,
+                        fontWeight: FontWeight.w700,
+                        color: DeckColors.navy,
+                      ),
                     ),
                   ),
                 ),

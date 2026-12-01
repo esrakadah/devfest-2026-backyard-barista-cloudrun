@@ -5,34 +5,31 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// The hall plays the live game right after the poll, with three things to try. Each one is picked
-/// up again by a lesson later in the talk.
+/// The hall plays the live game right after the demo, with an urgent checklist, three tasks, and giant QR.
 class HallPlaysSlide extends FlutterDeckSlideWidget {
   const HallPlaysSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/hall-plays',
-            title: '7. Salon oynuyor: QR ve üç görev',
+            title: "7. QR'ı okut, 3 görevi dene",
             speakerNotes: 'SAY\n'
-                '- Sıra sizde: telefonun sesini kısın, QR kodu okutun ve bir kullanıcı adı yazın; iki buçuk dakikanız var.\n'
+                '- Sıra sizde: telefonun sesini kısın, QR kodu okutun ve bir kullanıcı adı yazın; üç dakikanız var.\n'
                 '- Puanınız tabloya düşecek: birinciye Dash, ikinciye Google Cloud gözlük, üçüncüye sticker seti.\n'
                 "- Üç görev: (1) tatlı siparişe gizlice tuz atın, (2) kartın altındaki jüri rozetini okuyun, (3) hızlıysanız Servis Et'in hemen ardından Sıradaki Müşteri'ye basın.\n"
                 'NEXT  "Bakalım kim önde."',
           ),
         );
 
-  static const double _gap = 22;
-  static const double _qrSize = 500;
-  static const double _taskTitleSize = 36;
-  static const double _taskLineSize = 28;
+  static const double _gap = 18;
+  static const double _qrSize = 420;
 
   @override
   FlutterDeckSlide build(BuildContext context) {
     return FlutterDeckSlide.blank(
       builder: (context) {
-        return const SlideFrame(
-          eyebrow: 'CANLI OYUN · TELEFONUNUZLA KATILIN',
-          title: 'Sıra sizde: QR kodu okutun',
+        return SlideFrame(
+          eyebrow: 'CANLI OYUN · 3 DAKİKA',
+          title: "QR'ı okut, 3 görevi dene",
           act: StoryAct.tools,
           accentColor: DeckColors.googleGreen,
           child: Row(
@@ -42,52 +39,93 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: DeckFeatureCard(
-                        badge: 'GÖREV 1',
-                        title: 'Tatlı siparişe gizlice tuz atın',
-                        talkTitleFontSize: _taskTitleSize,
-                        talkBulletFontSize: _taskLineSize,
-                        accentColor: DeckColors.googleYellow,
-                        bullets: [
-                          if (isIzmirDeck)
-                            'Kahve + İzmir Bomba + tuzluk, sonra Servis Et.'
-                          else
-                            'Kahve + tatlı + tuzluk, sonra Servis Et.',
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: DeckColors.googleYellow.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: DeckColors.googleYellow, width: 1.8),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.volume_off_rounded, color: DeckColors.googleYellow, size: 28),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Sesi kıs · Kullanıcı adı yaz · Süre: 3 dk',
+                              style: TextStyle(
+                                fontFamily: DeckFonts.sans,
+                                fontSize: 25,
+                                fontWeight: FontWeight.w700,
+                                color: DeckColors.googleYellow,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    SizedBox(height: _gap),
+                    const SizedBox(height: _gap),
                     Expanded(
-                      child: DeckFeatureCard(
-                        badge: 'GÖREV 2',
-                        title: 'Kartın altındaki jüri rozetini okuyun',
-                        talkTitleFontSize: _taskTitleSize,
-                        talkBulletFontSize: _taskLineSize,
-                        bullets: ['"Jüri:" yazısından sonra ne geliyor? Aklınızda tutun.'],
+                      child: _TaskStripCard(
+                        badge: 'GÖREV 1',
+                        title: 'Tatlıya tuz at',
+                        detail: isIzmirDeck ? 'Kahve + Bomba + Tuz -> Servis Et' : 'Kahve + Tatlı + Tuz -> Servis Et',
+                        accentColor: DeckColors.googleYellow,
+                        trailing: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: SizedBox(
+                            width: 88,
+                            height: 88,
+                            child: Transform.scale(
+                              scale: 1.24,
+                              alignment: const Alignment(0, -0.35),
+                              child: Image.asset('assets/cafe/salt_shaker.png', fit: BoxFit.cover),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(height: _gap),
+                    const SizedBox(height: 14),
+                    const Expanded(
+                      child: _TaskStripCard(
+                        badge: 'GÖREV 2',
+                        title: 'Jüri rozetini oku',
+                        detail: '"Jüri:" etiketini aklında tut',
+                        accentColor: DeckColors.googleBlue,
+                        trailing: PillTag(label: 'Jüri: ???', icon: Icons.verified),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
                     Expanded(
-                      child: DeckFeatureCard(
+                      child: _TaskStripCard(
                         badge: 'GÖREV 3',
-                        title: 'Hızlıysanız: Servis Et, hemen ardından Sıradaki Müşteri',
-                        talkTitleFontSize: _taskTitleSize,
-                        talkBulletFontSize: _taskLineSize,
+                        title: 'Çift tıkla yarış',
+                        detail: 'Servis Et -> anında Sıradaki Müşteri',
                         accentColor: DeckColors.googleGreen,
-                        bullets: ['Jüri düşünürken yetişebildiniz mi?'],
+                        trailing: Container(
+                          width: 84,
+                          height: 84,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: DeckColors.googleGreen.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.55)),
+                          ),
+                          child: const Icon(Icons.touch_app_rounded, color: DeckColors.googleGreen, size: 42),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(width: _gap),
-              Center(
+              const SizedBox(width: 24),
+              const Center(
                 child: QrCodeCard(
                   assetPath: isIzmirDeck
                       ? 'assets/images/backyard_barista_cloudrun_qr.png'
                       : 'assets/images/backyard_barista_konya_qr.png',
                   caption: isIzmirDeck ? 'Canlı kafeyi oyna' : 'Konya kafesini oyna',
+                  url: isIzmirDeck ? 'backyard-barista-389486729482\n.europe-west3.run.app' : '',
                   size: _qrSize,
                   accentColor: DeckColors.googleGreen,
                 ),
@@ -96,6 +134,68 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _TaskStripCard extends StatelessWidget {
+  const _TaskStripCard({
+    required this.badge,
+    required this.title,
+    required this.detail,
+    required this.accentColor,
+    required this.trailing,
+  });
+
+  final String badge;
+  final String title;
+  final String detail;
+  final Color accentColor;
+  final Widget trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: DeckColors.outline, width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                DeckBadge(label: badge, color: accentColor),
+                const SizedBox(height: 10),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.cardDisplay,
+                    fontSize: 34,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  detail,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 26,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          trailing,
+        ],
+      ),
     );
   }
 }

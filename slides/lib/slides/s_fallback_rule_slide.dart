@@ -1,70 +1,131 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_visuals.dart';
 import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
-import 'package:backyard_barista_deck/widgets/lesson_layouts.dart';
+import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 4, rule slide: typed error taxonomy (`sealed class JudgeAttemptResult`) and 30s client circuit breaker.
+/// Lesson 4, rule slide: 7-type JudgeAttemptResult chip stack + 30s CircuitBreakerStateDiagram.
 class FallbackRuleSlide extends FlutterDeckSlideWidget {
   const FallbackRuleSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/fallback-rule',
-            title: '19. Kural 4: tipli JudgeAttemptResult + Circuit Breaker',
+            title: '19. Kural 4: Tipli hata + 30 sn Circuit Breaker',
             speakerNotes: 'SAY\n'
-                '- Dördüncü kural kalabalık altında dayanıklılık: eski kodda bulut çağrısı `Future<CafeReview?>` dönüyordu; 429, timeout ve bozuk JSON tek `null` altında kayboluyordu ve 429 fırtınasında her telefon 8 saniye beklemeye devam ediyordu.\n'
-                '- Şimdi solda yedi dallı `sealed class JudgeAttemptResult` var: başarı, 429, timeout, guard reddi, şema hatası, ağ hatası ve devre açık atlaması ayrı tipler.\n'
-                "- Sağda 30 saniyelik Circuit Breaker: ardışık 2 adet 429 veya timeout sonrası 3. istek 0 milisaniyede yerel Gemma veya hazır JSON'a atlar; önemli ayrım, HTTP 422 guard reddi altyapı arızası olmadığı için devreyi açmaz.\n"
+                '- Dördüncü kural kalabalık altında dayanıklılık: eski kodda bulut çağrısı `Future<CafeReview?>` dönüyordu; 429, timeout ve bozuk JSON tek `null` altında kayboluyordu.\n'
+                '- Solda yedi dallı `sealed class JudgeAttemptResult` var: her sonucun tipi ayrı. Önemli ayrım, HTTP 422 guard reddi altyapı arızası olmadığı için devreyi açmaz.\n'
+                '- Sağda 30 saniyelik Circuit Breaker: ardışık 2 adet 429 veya 8 sn timeout sonrası 3. istek 0 milisaniyede B veya C planına atlar; 30 sn sonra tek probe ile bulutu yoklar.\n'
                 'NEXT  "Şimdi bulut kapalıyken B planını bu laptopta canlı görelim."',
           ),
         );
+
+  static const List<(String, String, Color)> _outcomes = [
+    ('Success (200)', 'Geçerli karar', DeckColors.googleGreen),
+    ('RateLimited (429)', 'Devreyi açar', DeckColors.googleYellow),
+    ('TimedOut (8 sn)', 'Devreyi açar', DeckColors.googleYellow),
+    ('GuardRejected (422)', 'Açmaz', DeckColors.googleBlue),
+    ('SchemaInvalid', 'Açmaz', DeckColors.googleBlue),
+    ('NetworkError', 'Ağ kesintisi', DeckColors.googleRed),
+    ('CircuitOpen (0 ms)', 'HTTP atlar', DeckColors.googleRed),
+  ];
 
   @override
   FlutterDeckSlide build(BuildContext context) {
     return FlutterDeckSlide.blank(
       builder: (context) {
-        return const SlideFrame(
+        return SlideFrame(
           eyebrow: 'KURAL 4 / 5 · DAYANIKLILIK',
-          title: "Null dönen çağrıdan tipli hataya ve Circuit Breaker'a",
+          title: 'Tipli hata + 30 sn Circuit Breaker',
           act: StoryAct.underTheHood,
-          child: LessonCodeBody(
-            left: LessonCodeCard(
-              label: 'TİPLİ SONUÇ · SESSİZ NULL YOK',
-              filePathLabel: 'lib/models/judge_outcome.dart',
-              accentColor: DeckColors.googleBlue,
-              lines: [
-                CodeLine('sealed class JudgeAttemptResult {}'),
-                CodeLine('final class JudgeAttemptSuccess ... // + X-Judge-Latency-Ms'),
-                CodeLine.pointAt('final class JudgeAttemptRateLimited ... // 429'),
-                CodeLine('final class JudgeAttemptTimedOut ... // 8 sn sınır'),
-                CodeLine('final class JudgeAttemptGuardRejected ... // 422'),
-                CodeLine('final class JudgeAttemptSchemaInvalid / CircuitOpen ...'),
-              ],
-            ),
-            right: LessonCodeCard(
-              label: '30 SN CLIENT CIRCUIT BREAKER',
-              filePathLabel: 'lib/models/judge_outcome.dart',
-              accentColor: DeckColors.googleGreen,
-              lines: [
-                CodeLine('if (circuitBreaker.shouldShortCircuit()) {'),
-                CodeLine.pointAt('  return JudgeAttemptCircuitOpen(...); // 0 ms fallback'),
-                CodeLine('}'),
-                CodeLine('case JudgeAttemptRateLimited() || JudgeAttemptTimedOut():'),
-                CodeLine('  if (++failures >= 2) _openedAt = _clock();'),
-                CodeLine('case JudgeAttemptGuardRejected() || SchemaInvalid(): break;'),
-              ],
-            ),
-            proof: ProofStrip(
-              testName: 'judge_circuit_breaker_test.dart · 5/5 + half-open probe',
-              outcome: '3. istekte 0 HTTP · 30 sn sonra half-open denemesi',
-            ),
-            advanced:
-                'altyapı arızası (429/timeout) ile deterministik reddi (422 guard) ayırmak, yanlış alarmla bulutu kapatmayı önler',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: DiagramPanel(
+                        label: 'sealed JudgeAttemptResult',
+                        tag: 'SESSİZ NULL YOK',
+                        accentColor: DeckColors.googleBlue,
+                        child: Column(
+                          children: [
+                            for (var index = 0; index < _outcomes.length; index++) ...[
+                              Expanded(child: _OutcomeChipRow(item: _outcomes[index])),
+                              if (index < _outcomes.length - 1) const SizedBox(height: 8),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 18),
+                    const Expanded(flex: 7, child: CircuitBreakerStateDiagram()),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              const ProofStrip(
+                testName: 'judge_circuit_breaker_test.dart · 5/5',
+                outcome: '3. istekte 0 HTTP · 30 sn half-open',
+              ),
+            ],
           ),
         );
       },
+    );
+  }
+}
+
+class _OutcomeChipRow extends StatelessWidget {
+  const _OutcomeChipRow({required this.item});
+
+  final (String, String, Color) item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: item.$3.withValues(alpha: 0.55)),
+      ),
+      child: Row(
+        children: [
+          Container(width: 10, height: 10, decoration: BoxDecoration(color: item.$3, shape: BoxShape.circle)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                item.$1,
+                style: TextStyle(
+                  fontFamily: DeckFonts.mono,
+                  fontSize: 21,
+                  fontWeight: FontWeight.w700,
+                  color: item.$3,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            item.$2,
+            style: const TextStyle(
+              fontFamily: DeckFonts.sans,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: DeckColors.offWhite,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

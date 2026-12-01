@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 class DemoHiccupScreen extends StatelessWidget {
   const DemoHiccupScreen({required this.message, required this.ground, super.key});
 
-  static const double _iconSize = 80;
-  static const double _titleSize = 56;
-  static const double _messageSize = 28;
+  static const double _iconSize = 68;
+  static const double _titleSize = 52;
+  static const double _messageSize = isTurkishDeck ? 32 : 28;
   static const double _padding = 36;
-  static const double _gap = 18;
+  static const double _gap = 20;
 
   final String message;
 
@@ -26,12 +26,11 @@ class DemoHiccupScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(_padding),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1400),
+            constraints: const BoxConstraints(maxWidth: 1460),
             child: DeckCard(
               padding: const EdgeInsets.all(40),
               backgroundColor: DeckColors.surfaceElevated,
               borderColor: DeckColors.googleRed.withValues(alpha: 0.55),
-              accentStripeColor: DeckColors.googleRed,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -39,7 +38,7 @@ class DemoHiccupScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.wifi_tethering_error, color: DeckColors.googleRed, size: _iconSize),
-                      SizedBox(width: 14),
+                      SizedBox(width: 16),
                       PillTag(
                         label: isTurkishDeck ? 'ÇEVRİMDIŞI YEDEK HAZIR' : 'DETERMINISTIC OFFLINE FALLBACK READY',
                         color: DeckColors.googleYellow,
@@ -49,7 +48,7 @@ class DemoHiccupScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: _gap),
                   const Text(
-                    isTurkishDeck ? 'Demo aksadı · çevrimdışı yedek hazır' : 'Demo Hiccup · Offline Fallback Ready',
+                    isTurkishDeck ? 'Demo aksadı · B planı aktif' : 'Demo Hiccup · Offline Fallback Ready',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: DeckFonts.sans,
@@ -58,10 +57,14 @@ class DemoHiccupScreen extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                  if (isTurkishDeck) ...[
+                    const SizedBox(height: _gap),
+                    const _FailoverChainStrip(),
+                  ],
                   const SizedBox(height: _gap),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: DeckColors.surfaceInset,
                       borderRadius: BorderRadius.circular(14),
@@ -78,11 +81,116 @@ class DemoHiccupScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (isTurkishDeck) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      'Geri dön: Stage Navigator / Esc',
+                      style: TextStyle(
+                        fontFamily: DeckFonts.mono,
+                        fontSize: 20,
+                        color: DeckColors.offWhite.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FailoverChainStrip extends StatelessWidget {
+  const _FailoverChainStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _FailoverNode(tier: 'A', label: 'Canlı Gemini', state: 'MOLA', color: DeckColors.googleRed),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12),
+          child: Icon(Icons.arrow_forward_rounded, color: DeckColors.mutedText, size: 28),
+        ),
+        _FailoverNode(tier: 'B', label: 'Yerel Gemma 4', state: 'AKTİF', color: DeckColors.googleGreen),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12),
+          child: Icon(Icons.arrow_forward_rounded, color: DeckColors.mutedText, size: 28),
+        ),
+        _FailoverNode(tier: 'C', label: '250 ms Paket', state: 'HAZIR', color: DeckColors.googleYellow),
+      ],
+    );
+  }
+}
+
+class _FailoverNode extends StatelessWidget {
+  const _FailoverNode({
+    required this.tier,
+    required this.label,
+    required this.state,
+    required this.color,
+  });
+
+  final String tier;
+  final String label;
+  final String state;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.65), width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            child: Text(
+              tier,
+              style: const TextStyle(
+                fontFamily: DeckFonts.mono,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: DeckColors.navy,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: DeckFonts.sans,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: DeckColors.offWhite,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            decoration: BoxDecoration(color: DeckColors.surfaceInset, borderRadius: BorderRadius.circular(999)),
+            child: Text(
+              state,
+              style: TextStyle(
+                fontFamily: DeckFonts.mono,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: color,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

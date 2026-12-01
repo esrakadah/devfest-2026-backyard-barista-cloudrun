@@ -1,11 +1,11 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
-import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
+import 'package:backyard_barista_deck/widgets/deck_visuals.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 5, engineering benchmark slide: honest JS vs --wasm measurement on our own Flame + Flutter game.
+/// Lesson 5, engineering benchmark slide: grouped JS/CanvasKit vs --wasm chart + 3 enlarged decision chips.
 class WasmBenchmarkSlide extends FlutterDeckSlideWidget {
   const WasmBenchmarkSlide({super.key})
       : super(
@@ -20,64 +20,66 @@ class WasmBenchmarkSlide extends FlutterDeckSlideWidget {
           ),
         );
 
-  static const double _gap = 20;
-  static const double _cardTitleSize = 32;
-  static const double _cardLineSize = 27;
+  static const double _gap = 18;
+
+  static const List<WasmMetricRowData> _rows = [
+    WasmMetricRowData(
+      label: 'Derleme',
+      jsLabel: '49,6 sn',
+      wasmLabel: '64,2 sn',
+      jsRatio: 49.6 / 65,
+      wasmRatio: 64.2 / 65,
+      deltaTag: '+%29,4 süre',
+      deltaColor: DeckColors.googleYellow,
+    ),
+    WasmMetricRowData(
+      label: 'Ham Paket',
+      jsLabel: '2,94 MiB',
+      wasmLabel: '2,61 MiB',
+      jsRatio: 2.94 / 3.1,
+      wasmRatio: 2.61 / 3.1,
+      deltaTag: '-%11,3 ham',
+      deltaColor: DeckColors.googleGreen,
+    ),
+    WasmMetricRowData(
+      label: 'Gzip Transfer',
+      jsLabel: '902 KiB',
+      wasmLabel: '984 KiB',
+      jsRatio: 902 / 1000,
+      wasmRatio: 984 / 1000,
+      deltaTag: '+%9,1 · JS önde',
+      deltaColor: DeckColors.googleRed,
+    ),
+    WasmMetricRowData(
+      label: 'Ek Sınır',
+      jsLabel: '0',
+      wasmLabel: '+3,4 MiB',
+      jsRatio: 0.02,
+      wasmRatio: 0.9,
+      deltaTag: 'COOP / COEP şart',
+      deltaColor: DeckColors.googleRed,
+    ),
+  ];
 
   @override
   FlutterDeckSlide build(BuildContext context) {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'KURAL 5 / 5 · FLUTTER WEB 2026',
-          title: 'Flutter Web --wasm: hype değil, gerçek ölçüm',
+          eyebrow: 'KURAL 5 / 5 · AĞ EKONOMİSİ (2/2)',
+          title: 'Flutter Web --wasm: gerçek ölçüm',
           act: StoryAct.underTheHood,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: DeckFeatureCard(
-                        badge: 'JS / CANVASKIT (PROD)',
-                        title: 'Konferans Wi-Fi için kazanan transfer',
-                        talkTitleFontSize: _cardTitleSize,
-                        talkBulletFontSize: _cardLineSize,
-                        accentColor: DeckColors.googleGreen,
-                        bullets: [
-                          'Derleme: 49,6 sn · main.dart.js 2,94 MiB ham',
-                          'Gzip transfer: 902 KiB (tek JS paketi)',
-                          'COOP/COEP header istemez; Konya 850 telefonda sıfır sorun.',
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: _gap),
-                    Expanded(
-                      child: DeckFeatureCard(
-                        badge: '--WASM / SKWASM (ÖLÇÜLDÜ)',
-                        title: '0 paket engeli, ama transfer sürprizi',
-                        talkTitleFontSize: _cardTitleSize,
-                        talkBulletFontSize: _cardLineSize,
-                        accentColor: DeckColors.googleYellow,
-                        bullets: [
-                          'Derleme: 64,2 sn · .wasm + .mjs 2,61 MiB ham (%11,3 küçük)',
-                          'Gzip transfer: 984 KiB (+%9,1 daha ağır, metin sıkıştırma farkı)',
-                          'Ek olarak 3,4 MiB skwasm.wasm + otomatik JS fallback.',
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Expanded(child: WasmBenchmarkBarChart(rows: _rows)),
               SizedBox(height: _gap),
               Row(
                 children: [
                   Expanded(
                     child: StatChip(
                       value: '902 vs 984 KiB',
-                      label: 'Gzip transfer (JS önde)',
+                      label: 'Gzip · JS önde',
                       accentColor: DeckColors.googleGreen,
                     ),
                   ),
@@ -85,7 +87,7 @@ class WasmBenchmarkSlide extends FlutterDeckSlideWidget {
                   Expanded(
                     child: StatChip(
                       value: '-11,3% ham',
-                      label: 'main.dart.wasm + .mjs',
+                      label: 'main.dart.wasm',
                       accentColor: DeckColors.googleYellow,
                     ),
                   ),
@@ -93,15 +95,11 @@ class WasmBenchmarkSlide extends FlutterDeckSlideWidget {
                   Expanded(
                     child: StatChip(
                       value: 'COOP / COEP',
-                      label: 'Skwasm thread sınırı',
+                      label: 'Skwasm thread şartı',
                       accentColor: DeckColors.googleRed,
                     ),
                   ),
                 ],
-              ),
-              SizedBox(height: _gap),
-              AdvancedNote(
-                'Wasm kazancı JIT-siz başlatma ve kare kararlılığıdır, gzip ağ boyutu değil; hedef ağ ve CORS/Firestore topolojisine göre seçin',
               ),
             ],
           ),

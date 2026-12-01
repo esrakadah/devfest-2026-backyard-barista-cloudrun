@@ -14,8 +14,8 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
             speakerNotes: isTurkishDeck
                 ? 'SAY\n'
                     '- Şakayı model yazsın, kararı kodunuz versin.\n'
-                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Altı dakikamız var, sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
-                    'NEXT  "Son ana slayt (yedek slayt: /demo-hiccup)."'
+                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Yedi dakikamız var, sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
+                    'NEXT  "Q&A boyunca bu slaytta kal (yedek: Stage Navigator -> Demo aksadı)."'
                 : 'BEAT  Closing.\n'
                     'SAY   "My articles and how to reach me are behind this QR code. Thank you!"\n'
                     'HOLD  Leave this slide on screen after the questions.\n'
@@ -98,26 +98,25 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
                   const Text(
                     isTurkishDeck
                         ? (isIzmirDeck
-                            ? 'Esra Kadah · esratech.com · g.dev/esra · @esrakadah · DevFest İzmir 2026'
-                            : 'Esra Kadah · esratech.com · g.dev/esra · @esrakadah · Flutter & Dart GDE, kendi görüşlerim')
-                        : 'esratech.com · g.dev/esra · @esrakadah',
+                            ? 'g.dev/esra · esratech.com · GitHub · LinkedIn · @esrakadah'
+                            : 'esratech.com · GitHub · LinkedIn · @esrakadah')
+                        : 'esratech.com · GitHub · LinkedIn · @esrakadah',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      fontSize: DeckTypeScale.bodyLarge,
-                      color: DeckColors.onGroundMuted,
+                      fontFamily: DeckFonts.mono,
+                      fontSize: DeckTypeScale.bodyMedium,
+                      color: DeckColors.subtitleAccent,
                     ),
                   ),
-                  if (isTurkishDeck) ...[
-                    const SizedBox(height: 6),
+                  if (!isTurkishDeck) ...[
+                    const SizedBox(height: 12),
                     const Text(
-                      'Flutteristas · Flutter Berlin · Flutter Community AI Circle · GDG Cloud Berlin',
+                      'Slides & Repo: github.com/esrakadah/devfest-2026-backyard-barista-cloudrun',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: DeckTypeScale.bodyLarge,
-                        fontWeight: FontWeight.w700,
-                        color: DeckColors.onGroundMuted,
+                        fontFamily: DeckFonts.mono,
+                        fontSize: DeckTypeScale.bodySmall,
+                        color: DeckColors.offWhite,
                       ),
                     ),
                   ],

@@ -1,33 +1,57 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_visuals.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Slide 10: overview of the five production architecture boundaries and five concrete engineering patterns.
+/// Slide 10: problem-first 5-boundary roadmap tying Slide 07 gameplay directly to Rules 1-5.
 class FiveLessonsSlide extends FlutterDeckSlideWidget {
   const FiveLessonsSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/five-lessons',
-            title: '10. Bugün: üretimde beş mimari sınır',
+            title: '10. Yeşil teste rağmen 5 canlı sınır',
             speakerNotes: 'SAY\n'
-                '- Bugün temel sözdizimi değil, canlıda sistemi ayakta tutan beş mimari sınırı konuşacağız.\n'
-                '- Sol sütun model ve durum sınırları: açık LLM relay yerine Intent-Only BFF ve tek kaynak şema; ardından kilitsiz async yarışları.\n'
-                '- Sağ sütun güvenlik, kalabalık dayanıklılığı ve 2026 ekonomisi: girişsiz Firestore anti-cheat + Cloud Run sidecar, tipli Circuit Breaker + hibrit Gemma 4, ve token / Flutter --wasm ölçümleri.\n'
-                'NEXT  "Birinci sınırla başlayalım: API key\'i nginx\'e saklamak neden yetmiyor?"',
+                '- Az önce oynadığınız oyunda testler yeşilken karşımıza beş canlı soru çıktı.\n'
+                '- Bir: tatlıya tuz attığınızda ya da bir curl isteği geldiğinde kararı kim verir? İki: hızlı ardışık basışta eski kart yeni müşteriye neden yapışır?\n'
+                '- Üç: giriş yoksa skor hilesi nasıl durdurulur? Dört: 850 telefonda rozet neden değişti? Beş: 3.581 çağrının faturası ve Wasm gerçeği.\n'
+                'NEXT  "İlk soruyla başlayalım: Görev 1\'deki tuzu model mi, kod mu yakaladı?"',
           ),
         );
 
-  static const double _gap = 20;
-  static const double _ruleTitleSize = 34;
-  static const double _ruleLineSize = 32;
-  static const double _wordSize = 26;
-  static const double _wordLabelSize = 22;
-  static const double _wordPaddingHorizontal = 18;
-  static const double _wordPaddingVertical = 14;
-  static const double _wordRadius = 16;
-  static const double _wordBorderOpacity = 0.6;
+  static const List<BoundaryItemData> _items = [
+    BoundaryItemData(
+      number: 1,
+      area: '1 · AI SINIRI',
+      question: 'Tuzlu Bomba + açık proxy: kararı kim verir?',
+      color: DeckColors.googleRed,
+    ),
+    BoundaryItemData(
+      number: 2,
+      area: '2 · ASYNC DURUM',
+      question: "Görev 3'te hızlı basışta eski kart neden yapışır?",
+      color: DeckColors.googleBlue,
+    ),
+    BoundaryItemData(
+      number: 3,
+      area: '3 · GÜVENLİK',
+      question: "Login yoksa DevTools'tan 99.999 puan nasıl kesilir?",
+      color: DeckColors.googleGreen,
+    ),
+    BoundaryItemData(
+      number: 4,
+      area: '4 · DAYANIKLILIK',
+      question: "Görev 2'de rozet neden değişti? (850 telefon)",
+      color: DeckColors.googleYellow,
+    ),
+    BoundaryItemData(
+      number: 5,
+      area: '5 · EKONOMİ',
+      question: '3.581 çağrının faturası ve Wasm gerçeği',
+      color: DeckColors.halftoneBlue,
+    ),
+  ];
 
   @override
   FlutterDeckSlide build(BuildContext context) {
@@ -35,120 +59,11 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'BUGÜN NE GÖRECEĞİZ',
-          title: 'Üretimde beş mimari sınır',
-          act: StoryAct.tools,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: DeckFeatureCard(
-                        badge: 'AI VE DURUM SINIRI',
-                        title: 'Model önerir, sözleşme kilitler',
-                        talkTitleFontSize: _ruleTitleSize,
-                        talkBulletFontSize: _ruleLineSize,
-                        accentColor: DeckColors.googleRed,
-                        bullets: [
-                          '1. Intent-Only BFF + tek kaynak şema (Open Relay açığını kapat).',
-                          '2. Non-const async lease + write coalescing (yarışı ve PATCH fırtınasını önle).',
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: _gap),
-                    Expanded(
-                      child: DeckFeatureCard(
-                        badge: 'GÜVENLİK, DAYANIKLILIK VE EKONOMİ',
-                        title: 'Kalabalık ve maliyet altında ayakta kal',
-                        talkTitleFontSize: _ruleTitleSize,
-                        talkBulletFontSize: _ruleLineSize,
-                        accentColor: DeckColors.googleGreen,
-                        bullets: [
-                          '3. Zero-auth anti-cheat + Cloud Run sidecar.',
-                          '4. Tipli hata + Circuit Breaker + hibrit Gemma 4.',
-                          '5. 2026 token ekonomisi + Flutter --wasm ölçümü.',
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: _gap),
-              Row(
-                children: [
-                  Expanded(child: _PatternChip(word: 'Intent-Only BFF', meaning: '1.583 B -> 78 B')),
-                  SizedBox(width: _gap),
-                  Expanded(child: _PatternChip(word: 'Non-const Lease', meaning: 'identical() + coalescing')),
-                  SizedBox(width: _gap),
-                  Expanded(child: _PatternChip(word: 'Zero-Auth Rules', meaning: 'request.time + sidecar')),
-                  SizedBox(width: _gap),
-                  Expanded(child: _PatternChip(word: 'Circuit Breaker', meaning: 'JudgeAttemptResult')),
-                  SizedBox(width: _gap),
-                  Expanded(child: _PatternChip(word: '2026 Stack', meaning: 'thinkingLevel · Wasm')),
-                ],
-              ),
-            ],
-          ),
+          title: 'Yeşil teste rağmen 5 canlı sınır',
+          act: StoryAct.realNumbers,
+          child: BoundaryMapList(items: _items),
         );
       },
-    );
-  }
-}
-
-class _PatternChip extends StatelessWidget {
-  const _PatternChip({required this.word, required this.meaning});
-
-  final String word;
-  final String meaning;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: FiveLessonsSlide._wordPaddingHorizontal,
-        vertical: FiveLessonsSlide._wordPaddingVertical,
-      ),
-      decoration: BoxDecoration(
-        color: DeckColors.surfaceElevated,
-        borderRadius: BorderRadius.circular(FiveLessonsSlide._wordRadius),
-        border: Border.all(
-          color: DeckColors.googleYellow.withValues(alpha: FiveLessonsSlide._wordBorderOpacity),
-          width: 1.5,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              word,
-              style: const TextStyle(
-                fontFamily: DeckFonts.mono,
-                fontSize: FiveLessonsSlide._wordSize,
-                fontWeight: FontWeight.w700,
-                color: DeckColors.googleYellow,
-              ),
-            ),
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              meaning,
-              style: const TextStyle(
-                fontFamily: DeckFonts.sans,
-                fontSize: FiveLessonsSlide._wordLabelSize,
-                color: DeckColors.offWhite,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
