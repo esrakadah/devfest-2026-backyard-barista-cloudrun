@@ -6,18 +6,18 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 3, the fix: one sealed type and a reset that is a single assignment.
+/// Lesson 2, first code slide: non-const OrderEvaluating lease token vs Dart const canonicalization trap.
 class SealedOrderSlide extends FlutterDeckSlideWidget {
   const SealedOrderSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/sealed-order',
-            title: '18. Kural 3, çözüm: sealed OrderState',
+            title: '15. Kural 2, kod: const tuzağı ve identical()',
             speakerNotes: 'SAY\n'
-                '- Üç değişkeni tek `OrderState` altında topladık; kart verisi yalnızca `OrderServed` içinde yaşar, sıfırlama tek satır `_order = const OrderIdle()`.\n'
-                '- Kritik detay: `OrderEvaluating` bilerek `const` değil; böylece `identical(_order, evaluatingOrder)` referans kontrolü geç kalan her eski cevabı çöpe atıyor.\n'
-                '- Dürüst not: `cafe_counter_screen.dart` hâlâ 2.830 satır ve 22 sınıf; dosyayı değil state modelini düzelttik.\n'
-                'NEXT  "Buraya kadar cevap hep geldi. Ya model hiç cevap vermezse?"',
+                '- Buradaki sinsi Dart tuzağı `const` kanonikleştirme: eğer `OrderEvaluating()` sınıfını `const` yapsaydınız, 1. ve 2. sipariş bellekte aynı tekil nesne olurdu ve geç kalan eski cevap `identical()` kontrolünü delip yeni müşteriye yazılırdı.\n'
+                '- Bu yüzden `OrderIdle` ve `OrderServed` sabit olabilir ama `OrderEvaluating()` bilerek `const` değildir: her Servis Et basışı benzersiz bir lease token üretir.\n'
+                '- Dürüst not: `cafe_counter_screen.dart` hâlâ 2.830 satır ve 22 sınıf; dosyayı bölmeden önce state modelini bozulamaz hale getirdik.\n'
+                'NEXT  "Ekran state\'i tamam. Peki arka planda skor PATCH\'leri yarışa girerse?"',
           ),
         );
 
@@ -26,41 +26,33 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'KURAL 3 / 5 · ÇÖZÜM',
-          title: 'Tek tip, tek atama',
+          eyebrow: 'KURAL 2 / 5 · DART CONST TUZAĞI',
+          title: 'Non-const OrderEvaluating: sıfır sayaçsız async iptali',
           act: StoryAct.underTheHood,
           child: LessonCodeBody(
             left: LessonCodeCard(
-              label: 'TİP · ÜÇ HAL, DÖRDÜNCÜSÜ YOK',
-              filePathLabel: 'order_state.dart · sadeleştirildi',
-              accentColor: DeckColors.googleGreen,
+              label: 'TİP · BİLEREK NON-CONST',
+              filePathLabel: 'order_state.dart',
+              accentColor: DeckColors.googleYellow,
               lines: [
-                CodeLine('sealed class OrderState {}'),
-                CodeLine(''),
-                CodeLine('final class OrderIdle'),
-                CodeLine('    extends OrderState {}'),
-                CodeLine('final class OrderEvaluating'),
-                CodeLine('    extends OrderState {}'),
-                CodeLine('final class OrderServed'),
-                CodeLine('    extends OrderState {'),
-                CodeLine('  final CafeReview review;'),
-                CodeLine('}'),
+                CodeLine('sealed class OrderState { const OrderState(); }'),
+                CodeLine('final class OrderIdle extends OrderState { const OrderIdle(); }'),
+                CodeLine.comment('// ASLA const yapma: iki servis identical() olmasın'),
+                CodeLine.pointAt('final class OrderEvaluating extends OrderState { OrderEvaluating(); }'),
+                CodeLine('final class OrderServed extends OrderState { final CafeReview review; }'),
               ],
             ),
             right: LessonCodeCard(
-              label: 'SIFIRLAMA · TEK SATIR',
+              label: 'SIFIRLAMA + REFERANS KİLİDİ',
               filePathLabel: 'cafe_counter_screen.dart · sadeleştirildi',
               accentColor: DeckColors.googleGreen,
               lines: [
                 CodeLine('void _advanceToNextCustomer() {'),
-                CodeLine.pointAt('  _order = const OrderIdle();'),
+                CodeLine('  _order = const OrderIdle();'),
                 CodeLine('  _selectedTray.clear();'),
                 CodeLine('}'),
-                CodeLine(''),
-                CodeLine.comment('// geç gelen cevap: hâlâ aynı sipariş mi?'),
-                CodeLine('if (!identical(_order, evaluatingOrder)) {'),
-                CodeLine('  return;'),
-                CodeLine('}'),
+                CodeLine.comment('// sayaç yok; eski Future dönerse referans tutmaz'),
+                CodeLine.pointAt('if (!identical(_order, evaluatingOrder)) return;'),
               ],
             ),
             proof: ProofStrip(

@@ -1,4 +1,4 @@
-# DevFest İzmir 2026 Akış Kartı: 40 Dakika, Türkçe Ana Salon
+# DevFest İzmir 2026 Akış Kartı: 40 Dakika, Türkçe Ana Salon (Senior Mimari Sürüm)
 
 - **Tarih ve Saat:** Cumartesi 5 Aralık 2026, MMO Tepekule Kongre Merkezi, İzmir.
 - **Slot:** 40 dakika (planlanan konuşma **33:30**'da biter, **6:30** soru-cevap ve pay kalır).
@@ -11,34 +11,32 @@
 
 ## 1. Saat Tablosu (00:00 - 33:30 Konuşma, 33:30 - 40:00 Soru-Cevap)
 
-Yazılı konuşma ipuçları toplam `1.206` SAY kelimesi (`1.383` SAY + NEXT kelimesi: dakikada 140 kelimeyle yaklaşık `9,9 dk`). Kalan süre canlı oyun, yerel Gemma 4 demosu, kod gösterimi ve salon sorularına ayrılmıştır.
-
 | Kronometre | Slaytlar | Bölüm | Süre |
 |---|---|---|---|
-| `00:00 - 03:30` | 1 - 5 | **Davet ve Tur:** kapak, kim konuşuyor, 4 sahnelik DevFest turu, 3 parçalı harita, şeker mi tuz mu oylaması (İzmir Bomba) | 3 dk 30 sn |
-| `03:30 - 08:30` | 6 - 8 | **Tek Canlı Oyun:** 3 adım görseli (30 sn), konuşmacının 2 tepsisi (75 sn), salon QR ile oynar (2,5 dk), skor tablosu donar (30 sn) | 5 dk 00 sn |
-| `08:30 - 16:30` | 9 - 15 | **Modelin Cevabı:** 4 araç ve yeşil testler / 5 hata, 5 kural haritası, Kural 1 (guard + bug), Kural 2 (enum + 21 yer + boş cevap) | 8 dk 00 sn |
-| `16:30 - 28:30` | 16 - 23 | **Uygulamanın Kendisi:** Kural 3 (`OrderState` + unutulan satır + `identical()`), Kural 4 (`timeout` + Wi-Fi açıkken `OFFLINE_MODE=true` canlı Gemma 4 + Konya 3.581 çağrı kanıtı), Kural 5 (`proxy` + App Check notu + 322 token maliyeti) | 12 dk 00 sn |
-| `28:30 - 33:30` | 24 - 26 | **Kapanış ve Podyum:** 2 sütunlu özet ("Tuzu kim yakalayacak? Kod!"), 3 tık podyum ve ödüller (2 dk), kapanış kartı | 5 dk 00 sn |
-| `33:30 - 40:00` | 26 | **Soru-Cevap ve Pay:** 6+ dakika rahat soru-cevap (`esratech.com` ve `g.dev/esra` ekranda açık kalır) | 6 dk 30 sn |
+| `00:00 - 03:30` | 1 - 5 | **Davet ve Tur:** kapak, kim konuşuyor, 4 sahnelik DevFest turu, 3 parçalı harita, şeker mi tuz mu (İzmir Bomba) | 3 dk 30 sn |
+| `03:30 - 08:30` | 6 - 8 | **Tek Canlı Oyun:** 3 adım görseli (30 sn), konuşmacının 2 tepsisi (75 sn), salon QR ile oynar (2,5 dk), tablo donar (30 sn) | 5 dk 00 sn |
+| `08:30 - 16:30` | 9 - 16 | **AI ve Async Sınırı:** 112 test + 5 sınır haritası, Kural 1 Intent-Only BFF (`/api/judge` `78 B` + `thinkingLevel: MINIMAL` + Firebase AI Logic kıyas + tek kaynak/fail-closed/A2UI), Kural 2 kilitsiz `OrderEvaluating()` non-`const` lease + `LeaderboardService` write coalescing | 8 dk 00 sn |
+| `16:30 - 28:30` | 17 - 23 | **Güvenlik, Dayanıklılık, Ekonomi:** Kural 3 Zero-Auth Firestore kuralları + `127.0.0.1` Workload Identity sidecar, Kural 4 tipli `JudgeAttemptResult` + 30 sn Circuit Breaker + Wi-Fi açıkken `OFFLINE_MODE=true` canlı Gemma 4 (+ LiteRT-LM / Cloud Run GPU haritası) + NAT tek-kova `3.581` Konya kanıtı, Kural 5 token ekonomisi (`4.096+` implicit cache vs `322` token) + Flutter `--wasm` gerçek ölçümü (`902` vs `984 KiB` gzip) | 12 dk 00 sn |
+| `28:30 - 33:30` | 24 - 26 | **Kapanış ve Podyum:** 2 sütunlu mimari özet ("Şakayı model yazar, kararı kodunuz verir"), 3 tık podyum ve ödüller (2 dk), kapanış kartı | 5 dk 00 sn |
+| `33:30 - 40:00` | 26 | **Soru-Cevap ve Pay:** 6+ dakika soru-cevap (`esratech.com` ve `g.dev/esra` açık kalır) | 6 dk 30 sn |
 
 **Geç kalırsan (telefondaki kronometreye göre):**
 
 | Kronometre | Durum | Ne kesilir |
 |---|---|---|
-| `15:30` | Slayt 15 (`/empty-reply`) açılmadı | Slayt 14 (`/enum-feeds-schema`) atlanır, doğrudan boş cevaba geçilir (+1 dk 15 sn). |
-| `22:30` | Slayt 20 (`/wifi-off-gemma`) açılmadı | Canlı Gemma sekmesine geçme; 19'dan 21'e atla, Gemma ölçümünü (5,0 - 8,4 sn) sözle ver (+2 dk 30 sn). |
-| `27:30` | Slayt 23 (`/cost-honest`) açılmadı | Tek cümle: "En ucuz token hiç harcanmayan tokendır; Konya'da bir tepsi 322 token ölçüldü." (+1 dk). |
-| `29:00` | Nerede olursan ol | Stage Navigator'dan `24. Özet: beş kural`. Slayt 24, 25 (podyum) ve 26 asla atlanmaz. |
+| `15:30` | Slayt 16 (`/write-coalescing`) açılmadı | Slayt 16 (`LeaderboardService` snapshot) tek cümleyle özetlenip geçilir (+1 dk 15 sn). |
+| `22:30` | Slayt 20 (`/wifi-off-gemma`) açılmadı | Canlı Gemma sekmesine geçme; 19'dan 21'e atla, Gemma ölçümünü (5,0 - 8,4 sn) + LiteRT-LM / Cloud Run GPU'yu sözle ver (+2 dk 30 sn). |
+| `27:30` | Slayt 23 (`/wasm-benchmark`) açılmadı | Tek cümle: "Wasm hamda %11,3 küçük ama gzip ile 984 vs 902 KiB daha ağır; konferans Wi-Fi için JS/CanvasKit seçtik." (+1 dk). |
+| `29:00` | Nerede olursan ol | Stage Navigator'dan `24. Özet: beş mimari sınır`. Slayt 24, 25 (podyum) ve 26 asla atlanmaz. |
 
 ---
 
 ## 2. Sahneden Önce (T-30 ve T-10 dk)
 
 1. Şarj, HDMI adaptörü, telefon hotspot bağlantısı hazır. Ekranı genişlet (slaytlar projektörde, Presenter View laptopta), Rahatsız Etme açık, `caffeinate -dimsu &`.
-2. **İzmir sürümünün canlıda olduğunu doğrula** (`feat/izmir-city-edition` PR 39 birleşip Cloud Run'a deploy edildikten sonra):
+2. **İzmir sürümünün canlıda olduğunu doğrula** (Cloud Run deploy sonrası):
    - Canlı oyun sekmesini aç: `https://backyard-barista-389486729482.europe-west3.run.app/?remote_city=izmir`
-   - Bir tatlı İzmir Bomba servis et, rozetin `Canlı Gemini 3.5 Flash-Lite` olduğunu gör, sekmenin sesini kapat.
+   - Bir tatlı İzmir Bomba servis et, tarayıcı Network sekmesinde isteğin `/api/judge` adresine yalnız `78 B` `{cityId, ingredientIds}` olarak gittiğini ve rozetin `Canlı Gemini 3.5 Flash-Lite` olduğunu gör, sekmenin sesini kapat.
    - `?board=prova` ile iki tepsi test et ve tablonun Slayt 8'de göründüğünü doğrula.
    - Sahne tablosunu sıfırla: `python3 tool/reset_leaderboard.py izmir-2026`.
 3. **Çevrimdışı Türkçe İzmir destesi (Wi-Fi gerekmez):**
@@ -57,7 +55,7 @@ Yazılı konuşma ipuçları toplam `1.206` SAY kelimesi (`1.383` SAY + NEXT kel
      curl -s http://localhost:11434/api/generate -d '{"model":"gemma4:12b-it-qat","prompt":"merhaba","think":false,"stream":false}' > /dev/null
      ollama ps
      ```
-   - Yerel oyun sekmesi (`feat/izmir-city-edition` worktree'sinden):
+   - Yerel oyun sekmesi:
      ```bash
      cd ~/Documents/esradev/devfest-2026-backyard-barista-cloudrun-izmir-game/flutter_client
      fvm flutter run -d chrome --dart-define=DEFAULT_CITY=izmir --dart-define=OFFLINE_MODE=true --dart-define=LOCAL_JUDGE_URL=http://localhost:11434/api/chat
@@ -71,17 +69,18 @@ Yazılı konuşma ipuçları toplam `1.206` SAY kelimesi (`1.383` SAY + NEXT kel
 | Slayt | Soru | Sessizlik ya da beklenmeyen cevap |
 |---|---|---|
 | 5 (`/sweet-or-salty`) | "A şeker diyenler? B diyenler?" | El say; 3 saniye sonra cevabı göster: "A şeker, B tuz." |
-| 11 (`/guard-rule`) | "Kim tuz attı? Kaç yıldız aldınız? O bir yıldızı kim verdi?" | El kalkmazsa: "Ben attım, bir yıldız. Öneri Gemini'den, karar koddan." |
-| 21 (`/hall-load-test`) | "Rozetinde Canlı Gemini yazanlar? Yerel JSON Şeması yazanlar?" | İkinci grup boşsa: "Bugün kota sınırına takılmadık; Konya'da 3.581 çağrıda takılmamıştı, düşseydi C planı hazırdı." |
+| 11 (`/guard-rule`) | "API key'i nginx'e saklasam açık LLM relay kalır mı?" | El kalkmazsa: "Kalır; çünkü eski `/api/gemini/generate` serbest prompt paslıyordu. Yeni `/api/judge` ise yalnız 78 byte'lık `{cityId, ingredientIds}` kabul eder." |
+| 21 (`/hall-load-test`) | "Rozetinde Canlı Gemini yazanlar? Yerel JSON Şeması yazanlar?" | İkinci grup boşsa: "Bugün Circuit Breaker açılmadı; 429 fırtınasında 2 denemeden sonra 30 sn boyunca 0 ms yerel düşüş devredeydi." |
 | 24 (`/lesson-recap`) | "Tuzu kim yakalayacak: yapay zeka mı, kod mu?" | 3 saniye bekle, sonra net söyle: "Cevap: kod." |
 
 ---
 
-## 4. Sahnede Söylenmeyecekler (Doğrulanmış Sınırlar)
+## 4. Doğrulanmış Teknik Sınırlar (Sahnede Söylenmeyecekler / Çerçeve)
 
-- "Model hiç yanılmıyor" deme: guard yanıldığı durumlar için var.
-- 8 sn, 15 sn ve 250 ms sınırdır, ölçüm değil. Ölçümler: Gemini 1,0 - 1,8 sn; yerel Gemma 5,0 - 8,4 sn (12 tepsi, `gemma4:12b-it-qat`, M3 Pro).
-- Konya kanıtı (`3.581` `/api/gemini/generate` çağrısı, tamamı HTTP 200, `2026-11-21T11:54Z` dakikasında `341` istek zirvesi) Cloud Logging üzerinden doğrulandı; `322` token ise 20 Kasım Konya tepsisi ölçümüdür (ortalama fatura değil).
-- Proxy'de App Check / kimlik kontrolü yok; `nginx limit_req` (`10 r/s`, `burst 20`) kopya başına hız sınırlar.
-- `cafe_counter_screen.dart` hâlâ `2.830` satır ve `22` sınıf; düzelen dosya değil state modeli (`OrderState`).
-- Yerel Gemma yalnızca sahnedeki laptopta (`localhost:11434`) çalışır; izleyicilerin telefonları ona ulaşamaz.
+- `/api/judge` BFF yalın `{cityId, ingredientIds}` (`78 B`) alır; eski `/api/gemini/generate` (`1.583 B`) ile kıyaslandığında %95 daha küçük ve serbest prompt enjeksiyonuna (`HTTP 400`) kapalıdır.
+- Gemini `3.5 Flash-Lite` için `thinkingConfig: {"thinkingLevel": "MINIMAL"}` kullanılır; eski sayısal `thinkingBudget` bu modelde hata verir.
+- `JudgeCircuitBreaker` yalnız altyapı/hız kesintilerinde (`JudgeAttemptRateLimited`, `JudgeAttemptTimedOut`) 2 ardışık hata sonrası 30 sn açılır; deterministik `422 guard_rejected` veya şema hataları devreyi açmaz.
+- `firestore.rules` sıfır girişli oyun için `updatedAt == request.time`, sabit `startedAt`, `rounds <= 1 + elapsedSeconds / 3` ve `allow delete: if false` zorunlu kılar; reset işlemi Cloud Run içinde `127.0.0.1:8081` Workload Identity sidecar'ı (`admin_api.py`, `hmac.compare_digest`) ile çalışır.
+- Flutter Web ölçümü (`flutter_client`, 1 Ara 2026): JS/CanvasKit `49,6 sn`, `main.dart.js` `2,94 MiB` (`902 KiB` gzip); `--wasm` `64,2 sn` (0 paket engeli), `.wasm + .mjs` `2,61 MiB` ham (-11,3%) / `984 KiB` gzip (+9,1%) + `3,4 MiB` `skwasm.wasm` ve COOP/COEP gereksinimi.
+- Konya kanıtı (`3.581` çağrı, tamamı HTTP 200, `2026-11-21T11:54Z` dakikasında `341` istek zirvesi) Cloud Logging üzerinden doğrulandı; `322` token ise 20 Kasım Konya tepsisi ölçümüdür. Implicit Context Caching için `>= 4.096` token sabit önek gerekir.
+- Gemma 4 (`gemma4:12b-it-qat`, `think: false`) yalnız konuşmacı laptopunda `localhost:11434` üzerinde çalışır (12 tepside 5,0 - 8,4 sn); 2026 gerçek ürün alternatifi istemcide LiteRT-LM (`.litertlm`, `E2B/E4B` 0,8 - 1,5 GB / WebGPU) veya sunucuda Cloud Run L4 GPU sidecar'ıdır.

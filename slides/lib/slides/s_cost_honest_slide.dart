@@ -5,19 +5,19 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 5, second slide: explains what a token actually is for junior developers and how the
-/// game avoids spending tokens when code alone already knows the answer.
+/// Lesson 5, first slide: 2026 token economics (`thinkingLevel: MINIMAL` output billing, zero-call
+/// deterministic filter, 78B BFF wire size, and why Implicit Context Caching starts at 4,096 tokens).
 class CostHonestSlide extends FlutterDeckSlideWidget {
   const CostHonestSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/cost-honest',
-            title: '23. Kural 5, maliyet: token nedir, model ne zaman çağrılır?',
+            title: '22. Kural 5: 2026 token ekonomisi ve implicit cache',
             speakerNotes: 'SAY\n'
-                '- En ucuz token, hiç harcanmayan tokendır: tepsiyi dizerken ve eksik tepside sıfır çağrı, karar Dart kodunda.\n'
-                '- Yalnızca Servis Et anında sohbet geçmişi olmadan tek kısa özet + JSON şeması gider.\n'
-                "- Gerçek ölçümler: Konya'da bir tepsi 322 token; 3.581 çağrı yaklaşık 1,15 milyon token tuttu.\n"
-                'NEXT  "Beş kuralı tek ekranda toparlayalım."',
+                "- Beşinci sınır maliyet ve ağ ekonomisi: 2026 Gemini modellerinde gizli akıl yürütme token'ları da output fiyatından faturalanır; bu yüzden basit şakada `thinkingLevel: \"MINIMAL\"` şart.\n"
+                "- Eksik tepside ve tepsi dizerken 0 çağrı atıyoruz; yalnızca Servis Et anında 78 byte BFF niyetiyle tek 322 token'lık istek gidiyor (Konya 3.581 çağrı ~ 1,15M token).\n"
+                "- Önemli 2026 cache gerçeği: Gemini Implicit Caching %75-95 indirim verir ama minimum 4.096 token sabit önek ister; bizim 322 token'lık mikro-prompt'ta stateless kalmak cache şişirmekten daha ucuzdur.\n"
+                'NEXT  "Son teknik sorumuz: peki bu oyunu Flutter Web --wasm ile derlesek sonuç ne oluyor?"',
           ),
         );
 
@@ -28,16 +28,16 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'KURAL 5 / 5 · MALİYET',
-          title: 'Model boşuna çağrılmaz',
+          eyebrow: 'KURAL 5 / 5 · 2026 TOKEN EKONOMİSİ',
+          title: "322 token'lık mikro-prompt mu, 4.096 token cache mi?",
           act: StoryAct.underTheHood,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               NewWordCard(
-                word: 'Token',
+                word: 'Token / Cache',
                 definition:
-                    'Modelin okuduğu ve ürettiği en küçük veri birimi (kelime, hece ya da noktalama; yaklaşık 4 harf / 0,75 kelime). Fatura toplam token sayısına göre kesilir.',
+                    "Gemini'de thinking token'ları output fiyatından faturalanır. Implicit Context Caching (%75-95 indirim) için en az 4.096 token sabit önek gerekir.",
               ),
               SizedBox(height: _gap),
               Expanded(
@@ -45,33 +45,33 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: _CountTile(
+                      child: _MetricTile(
                         value: '0',
-                        unit: 'token',
-                        caption: 'Tepsiyi dizerken, ürün değiştirirken ya da tepsiyi temizlerken modele hiç gidilmez.',
-                        tag: 'TEPSİYİ DİZERKEN · TEST VAR',
+                        unit: 'çağrı',
+                        caption: 'Tepsi dizmede ve eksik istasyonda karar saf Dart kodundadır.',
+                        tag: 'ÖN FİLTRE · DART',
                         color: DeckColors.googleGreen,
                       ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
-                      child: _CountTile(
-                        value: '0',
+                      child: _MetricTile(
+                        value: '322',
                         unit: 'token',
-                        caption: 'Eksik tepside (tuz ve acı yoksa) cevabı doğrudan Dart kodu verir; model çağrılmaz.',
-                        tag: 'KOD BİLİYORSA · TEST VAR',
-                        color: DeckColors.googleGreen,
-                      ),
-                    ),
-                    SizedBox(width: _gap),
-                    Expanded(
-                      child: _CountTile(
-                        value: '1',
-                        unit: 'kısa istek',
-                        caption:
-                            'Yalnızca Servis Et anında: uzun sohbet geçmişi değil, tek tepsinin özeti + JSON şeması gider.',
-                        tag: 'SERVİS ANINDA · TEST VAR',
+                        caption: "Konya'da tek tepsi (sohbetsiz) + MINIMAL thinkingLevel; 3.581 çağrı ~ 1,15M token.",
+                        tag: 'STATELESS · 78 B İSTEK',
                         color: DeckColors.googleYellow,
+                      ),
+                    ),
+                    SizedBox(width: _gap),
+                    Expanded(
+                      child: _MetricTile(
+                        value: '4.096+',
+                        unit: 'eşik',
+                        caption:
+                            "Büyük katalog/RAG varsa sabit öneki başa alıp Implicit Cache tetiklenir; 322 token'da gerekmez.",
+                        tag: 'IMPLICIT CACHING 2026',
+                        color: DeckColors.googleBlue,
                       ),
                     ),
                   ],
@@ -84,7 +84,7 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
               ),
               SizedBox(height: _gap),
               AdvancedNote(
-                'Konya ölçümü (21 Kas): 322 token/tepsi, 3.581 çağrı ~ 1,15M token; Türkçede ekler yüzünden kısa istek iki kat kazandırır',
+                '322 token 20 Kas Konya tepsisi ölçümüdür; prompt büyürse statik sistem + katalog öneğini başa koyup değişkeni sona ekleyin',
               ),
             ],
           ),
@@ -94,8 +94,8 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
   }
 }
 
-class _CountTile extends StatelessWidget {
-  const _CountTile({
+class _MetricTile extends StatelessWidget {
+  const _MetricTile({
     required this.value,
     required this.unit,
     required this.caption,
@@ -103,10 +103,10 @@ class _CountTile extends StatelessWidget {
     required this.color,
   });
 
-  static const double _valueSize = 84;
-  static const double _unitSize = 32;
-  static const double _captionSize = 27;
-  static const double _tagGap = 12;
+  static const double _valueSize = 72;
+  static const double _unitSize = 30;
+  static const double _captionSize = 26;
+  static const double _tagGap = 10;
 
   final String value;
   final String unit;
@@ -137,7 +137,7 @@ class _CountTile extends StatelessWidget {
                   color: color,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Flexible(
                 child: Text(
                   unit,

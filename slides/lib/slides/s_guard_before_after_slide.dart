@@ -6,18 +6,18 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 1, code slide: the call site before and after the guard.
+/// Lesson 1, code slide: Open-Relay nginx passthrough vs Intent-Only BFF in nginx/judge_bff.py.
 class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
   const GuardBeforeAfterSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/guard-before-after',
-            title: '12. Kural 1, kod: önce ve sonra',
+            title: '12. Kural 1, kod: Open Relay -> Intent-Only BFF',
             speakerNotes: 'SAY\n'
-                '- Solda model null dönmediği sürece ekrana basılıyordu; sağda _verdictMatchesPranks kontrolü uymazsa cevabı çöpe atıyor.\n'
-                '- İkinci bug ise guard\'ın içindeydi: ilk hali sadece tasteVerdict etiketine bakıyordu, yani model "tuzlu" deyip 5 yıldız verse geçiyordu; artık yıldızı da kod zorluyor.\n'
-                '- Özet: modelin cevabı bir öneridir, nihai karar değil.\n'
-                'NEXT  "Peki bu karar metinleri kodda nasıl tutuluyordu?"',
+                "- Solda eski nginx şablonumuz var: tarayıcıdan gelen gövdeyi doğrudan generativelanguage.googleapis.com'a paslıyor, envsubst ile anahtarı config'e gömüyordu.\n"
+                '- Sağda yeni judge_bff.py: yalnız `{"cityId", "ingredientIds"}` alıyor; `contents` ya da `prompt` gören istek HTTP 400 yiyor.\n'
+                '- Kritik 2026 detayı: Gemini 3.5 Flash-Lite\'da eski `thinkingBudget` sayısal alanı 400 hatası verir; `thinkingConfig: {"thinkingLevel": "MINIMAL"}` ile hız + maliyet kilitlenir, model tuzluya 5 yıldız derse sunucu HTTP 422 ile keser.\n'
+                'NEXT  "Peki iki taraflı JSON sözleşmesi ve A2UI tarafı nasıl kilitleniyor?"',
           ),
         );
 
@@ -26,44 +26,42 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'KURAL 1 / 5 · KOD',
-          title: 'Önce: cevap geldiyse göster. Sonra: uyuşuyorsa göster',
+          eyebrow: 'KURAL 1 / 5 · BFF KODU',
+          title: "Ham proxy'den sunucu tarafı allowlist ve guard'a",
           act: StoryAct.realNumbers,
           child: LessonCodeBody(
             left: LessonCodeCard(
-              label: 'ÖNCE',
-              filePathLabel: 'cafe_judge_service.dart · sadeleştirildi',
+              label: 'ÖNCE · OPEN-RELAY NGINX',
+              filePathLabel: 'nginx/default.conf.template',
               accentColor: DeckColors.googleRed,
               lines: [
-                CodeLine('final liveReview ='),
-                CodeLine('    await _tryCallGemini(...);'),
-                CodeLine(''),
-                CodeLine.pointAt('if (liveReview != null) {'),
-                CodeLine('  return liveReview;'),
+                CodeLine('location = /api/gemini/generate {'),
+                CodeLine('  client_max_body_size 16k;'),
+                CodeLine.pointAt('  proxy_pass https://.../models/...:generateContent;'),
+                CodeLine(r'  proxy_set_header x-goog-api-key "${GEMINI_API_KEY}";'),
                 CodeLine('}'),
-                CodeLine.comment('// model ne derse ekranda o'),
+                CodeLine.comment('// tarayıcıdan 1.583 B ham prompt + serbest enjeksiyon riski'),
               ],
             ),
             right: LessonCodeCard(
-              label: 'SONRA',
-              filePathLabel: 'cafe_judge_service.dart · sadeleştirildi',
+              label: 'SONRA · INTENT-ONLY BFF',
+              filePathLabel: 'nginx/judge_bff.py · 127.0.0.1:8081',
               accentColor: DeckColors.googleGreen,
               lines: [
-                CodeLine('if (liveReview != null &&'),
-                CodeLine.pointAt('    _verdictMatchesPranks(liveReview,'),
-                CodeLine('        containsSaltPrank: ...,'),
-                CodeLine('        containsChiliPrank: ...)) {'),
-                CodeLine('  return liveReview;'),
-                CodeLine('}'),
-                CodeLine.comment('// uymuyorsa: sıradaki jüri, sonra hazır yanıt'),
+                CodeLine('ALLOWED_REQUEST_KEYS = frozenset({"cityId", "ingredientIds"})'),
+                CodeLine('if not set(payload.keys()).issubset(ALLOWED_REQUEST_KEYS):'),
+                CodeLine('    return 400, {"error": "invalid_request_schema"}'),
+                CodeLine('"thinkingConfig": {"thinkingLevel": "MINIMAL"},'),
+                CodeLine.pointAt('if guarded is None: return 422, {"error": "guard_rejected"}'),
+                CodeLine.comment('# 78 B istek + headerda X-Judge-Latency-Ms'),
               ],
             ),
             proof: ProofStrip(
-              testName: 'a Gemini verdict that misses the salt prank falls back to the offline roast',
-              outcome: 'kontrolü sil: kırmızı',
+              testName: 'test_judge_bff.py · 7/7 + judge_proxy_safety_test.dart',
+              outcome: 'serbest prompt 400 · tuz hatası 422 · 78 B yük',
             ),
             advanced:
-                "ilk guard yalnızca tasteVerdict'e bakıyordu; 'tuzlu' deyip 5 yıldız veren cevap geçiyordu: artık yıldızı da kod zorluyor",
+                'Gemini 3.5 Flash-Lite eski sayısal thinkingBudget alanını 400 ile reddeder; thinkingConfig.thinkingLevel: MINIMAL kullanılır',
           ),
         );
       },

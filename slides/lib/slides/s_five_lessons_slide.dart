@@ -4,27 +4,28 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// The plan of the talk: five rules in two groups, and the five new words.
+/// Slide 10: overview of the five production architecture boundaries and five concrete engineering patterns.
 class FiveLessonsSlide extends FlutterDeckSlideWidget {
   const FiveLessonsSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/five-lessons',
-            title: '10. Bugün: beş kural, beş kelime',
+            title: '10. Bugün: üretimde beş mimari sınır',
             speakerNotes: 'SAY\n'
-                '- İlk iki kural modelin cevabıyla, son üç kural ise model doğru olsa bile bozulabilen uygulama katmanıyla ilgili.\n'
-                '- Beş kavram: guard, enum, sealed class, timeout ve proxy.\n'
-                'NEXT  "Birinci kural, az önce tuz atanların gördüğü şey."',
+                '- Bugün temel sözdizimi değil, canlıda sistemi ayakta tutan beş mimari sınırı konuşacağız.\n'
+                '- Sol sütun model ve durum sınırları: açık LLM relay yerine Intent-Only BFF ve tek kaynak şema; ardından kilitsiz async yarışları.\n'
+                '- Sağ sütun güvenlik, kalabalık dayanıklılığı ve 2026 ekonomisi: girişsiz Firestore anti-cheat + Cloud Run sidecar, tipli Circuit Breaker + hibrit Gemma 4, ve token / Flutter --wasm ölçümleri.\n'
+                'NEXT  "Birinci sınırla başlayalım: API key\'i nginx\'e saklamak neden yetmiyor?"',
           ),
         );
 
   static const double _gap = 20;
-  static const double _ruleTitleSize = 36;
-  static const double _ruleLineSize = 38;
-  static const double _wordSize = 30;
-  static const double _wordLabelSize = 25;
-  static const double _wordPaddingHorizontal = 20;
-  static const double _wordPaddingVertical = 16;
+  static const double _ruleTitleSize = 34;
+  static const double _ruleLineSize = 32;
+  static const double _wordSize = 26;
+  static const double _wordLabelSize = 22;
+  static const double _wordPaddingHorizontal = 18;
+  static const double _wordPaddingVertical = 14;
   static const double _wordRadius = 16;
   static const double _wordBorderOpacity = 0.6;
 
@@ -34,7 +35,7 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'BUGÜN NE GÖRECEĞİZ',
-          title: 'Beş kural, beş yeni kelime',
+          title: 'Üretimde beş mimari sınır',
           act: StoryAct.tools,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -45,26 +46,29 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
                   children: [
                     Expanded(
                       child: DeckFeatureCard(
-                        badge: 'MODELİN CEVABI',
-                        title: 'Model yanlış ya da eksik cevap verirse',
+                        badge: 'AI VE DURUM SINIRI',
+                        title: 'Model önerir, sözleşme kilitler',
                         talkTitleFontSize: _ruleTitleSize,
                         talkBulletFontSize: _ruleLineSize,
                         accentColor: DeckColors.googleRed,
-                        bullets: ['1. Model önerir, kararı kod verir.', '2. Serbest metin yerine kapalı liste.'],
+                        bullets: [
+                          '1. Intent-Only BFF + tek kaynak şema (Open Relay açığını kapat).',
+                          '2. Non-const async lease + write coalescing (yarışı ve PATCH fırtınasını önle).',
+                        ],
                       ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
                       child: DeckFeatureCard(
-                        badge: 'UYGULAMANIN KENDİSİ',
-                        title: 'Model doğru olsa bile bozulabilen yerler',
+                        badge: 'GÜVENLİK, DAYANIKLILIK VE EKONOMİ',
+                        title: 'Kalabalık ve maliyet altında ayakta kal',
                         talkTitleFontSize: _ruleTitleSize,
                         talkBulletFontSize: _ruleLineSize,
                         accentColor: DeckColors.googleGreen,
                         bullets: [
-                          '3. Olmaması gereken durum, yazılamasın.',
-                          '4. Model susarsa oyun susmaz.',
-                          '5. Anahtar sunucuda kalır, model boşuna çağrılmaz.',
+                          '3. Zero-auth anti-cheat + Cloud Run sidecar.',
+                          '4. Tipli hata + Circuit Breaker + hibrit Gemma 4.',
+                          '5. 2026 token ekonomisi + Flutter --wasm ölçümü.',
                         ],
                       ),
                     ),
@@ -74,15 +78,15 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
               SizedBox(height: _gap),
               Row(
                 children: [
-                  Expanded(child: _NewWordChip(word: 'guard', meaning: 'koruyucu kontrol')),
+                  Expanded(child: _PatternChip(word: 'Intent-Only BFF', meaning: '1.583 B -> 78 B')),
                   SizedBox(width: _gap),
-                  Expanded(child: _NewWordChip(word: 'enum', meaning: 'kapalı liste')),
+                  Expanded(child: _PatternChip(word: 'Non-const Lease', meaning: 'identical() + coalescing')),
                   SizedBox(width: _gap),
-                  Expanded(child: _NewWordChip(word: 'sealed class', meaning: 'kapalı durum listesi')),
+                  Expanded(child: _PatternChip(word: 'Zero-Auth Rules', meaning: 'request.time + sidecar')),
                   SizedBox(width: _gap),
-                  Expanded(child: _NewWordChip(word: 'timeout', meaning: 'zaman aşımı')),
+                  Expanded(child: _PatternChip(word: 'Circuit Breaker', meaning: 'JudgeAttemptResult')),
                   SizedBox(width: _gap),
-                  Expanded(child: _NewWordChip(word: 'proxy', meaning: 'aracı sunucu')),
+                  Expanded(child: _PatternChip(word: '2026 Stack', meaning: 'thinkingLevel · Wasm')),
                 ],
               ),
             ],
@@ -93,8 +97,8 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
   }
 }
 
-class _NewWordChip extends StatelessWidget {
-  const _NewWordChip({required this.word, required this.meaning});
+class _PatternChip extends StatelessWidget {
+  const _PatternChip({required this.word, required this.meaning});
 
   final String word;
   final String meaning;
@@ -118,21 +122,29 @@ class _NewWordChip extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            word,
-            style: const TextStyle(
-              fontFamily: DeckFonts.mono,
-              fontSize: FiveLessonsSlide._wordSize,
-              fontWeight: FontWeight.w700,
-              color: DeckColors.googleYellow,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              word,
+              style: const TextStyle(
+                fontFamily: DeckFonts.mono,
+                fontSize: FiveLessonsSlide._wordSize,
+                fontWeight: FontWeight.w700,
+                color: DeckColors.googleYellow,
+              ),
             ),
           ),
-          Text(
-            meaning,
-            style: const TextStyle(
-              fontFamily: DeckFonts.sans,
-              fontSize: FiveLessonsSlide._wordLabelSize,
-              color: DeckColors.offWhite,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              meaning,
+              style: const TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: FiveLessonsSlide._wordLabelSize,
+                color: DeckColors.offWhite,
+              ),
             ),
           ),
         ],

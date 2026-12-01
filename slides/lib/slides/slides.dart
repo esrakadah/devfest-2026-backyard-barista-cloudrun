@@ -3,13 +3,12 @@ import 'package:backyard_barista_deck/slides/s_about_me_slide.dart';
 import 'package:backyard_barista_deck/slides/s_ai_studio_pipeline_slide.dart';
 import 'package:backyard_barista_deck/slides/s_architecture_recap_slide.dart';
 import 'package:backyard_barista_deck/slides/s_bana_ulasin_slide.dart';
+import 'package:backyard_barista_deck/slides/s_cloudrun_sidecar_slide.dart';
 import 'package:backyard_barista_deck/slides/s_cost_honest_slide.dart';
 import 'package:backyard_barista_deck/slides/s_demo_hiccup_slide.dart';
-import 'package:backyard_barista_deck/slides/s_empty_reply_slide.dart';
 import 'package:backyard_barista_deck/slides/s_enum_feeds_schema_slide.dart';
 import 'package:backyard_barista_deck/slides/s_fallback_rule_slide.dart';
 import 'package:backyard_barista_deck/slides/s_five_lessons_slide.dart';
-import 'package:backyard_barista_deck/slides/s_forgotten_line_slide.dart';
 import 'package:backyard_barista_deck/slides/s_generate_vs_decide_slide.dart';
 import 'package:backyard_barista_deck/slides/s_guard_before_after_slide.dart';
 import 'package:backyard_barista_deck/slides/s_guard_rule_slide.dart';
@@ -19,7 +18,6 @@ import 'package:backyard_barista_deck/slides/s_hall_plays_slide.dart';
 import 'package:backyard_barista_deck/slides/s_how_it_was_built_slide.dart';
 import 'package:backyard_barista_deck/slides/s_how_to_play_slide.dart';
 import 'package:backyard_barista_deck/slides/s_hybrid_asset_pipeline_slide.dart';
-import 'package:backyard_barista_deck/slides/s_key_rule_slide.dart';
 import 'package:backyard_barista_deck/slides/s_lesson_recap_slide.dart';
 import 'package:backyard_barista_deck/slides/s_live_build_dashboard_slide.dart';
 import 'package:backyard_barista_deck/slides/s_meet_antigravity_slide.dart';
@@ -35,24 +33,25 @@ import 'package:backyard_barista_deck/slides/s_sweet_or_salty_slide.dart';
 import 'package:backyard_barista_deck/slides/s_title_slide.dart';
 import 'package:backyard_barista_deck/slides/s_today_plan_slide.dart';
 import 'package:backyard_barista_deck/slides/s_tour_arc_slide.dart';
-import 'package:backyard_barista_deck/slides/s_typed_output_rule_slide.dart';
+import 'package:backyard_barista_deck/slides/s_wasm_benchmark_slide.dart';
 import 'package:backyard_barista_deck/slides/s_wifi_off_gemma_slide.dart';
 import 'package:backyard_barista_deck/slides/s_winner_podium_closing_slide.dart';
 import 'package:backyard_barista_deck/slides/s_winners_podium_slide.dart';
 import 'package:backyard_barista_deck/slides/s_workshop_contract_slide.dart';
+import 'package:backyard_barista_deck/slides/s_write_coalescing_slide.dart';
+import 'package:backyard_barista_deck/slides/s_zero_auth_anticheat_slide.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
 export 's_about_me_slide.dart';
 export 's_ai_studio_pipeline_slide.dart';
 export 's_architecture_recap_slide.dart';
 export 's_bana_ulasin_slide.dart';
+export 's_cloudrun_sidecar_slide.dart';
 export 's_cost_honest_slide.dart';
 export 's_demo_hiccup_slide.dart';
-export 's_empty_reply_slide.dart';
 export 's_enum_feeds_schema_slide.dart';
 export 's_fallback_rule_slide.dart';
 export 's_five_lessons_slide.dart';
-export 's_forgotten_line_slide.dart';
 export 's_generate_vs_decide_slide.dart';
 export 's_guard_before_after_slide.dart';
 export 's_guard_rule_slide.dart';
@@ -62,7 +61,6 @@ export 's_hall_plays_slide.dart';
 export 's_how_it_was_built_slide.dart';
 export 's_how_to_play_slide.dart';
 export 's_hybrid_asset_pipeline_slide.dart';
-export 's_key_rule_slide.dart';
 export 's_lesson_recap_slide.dart';
 export 's_live_build_dashboard_slide.dart';
 export 's_meet_antigravity_slide.dart';
@@ -78,11 +76,13 @@ export 's_sweet_or_salty_slide.dart';
 export 's_title_slide.dart';
 export 's_today_plan_slide.dart';
 export 's_tour_arc_slide.dart';
-export 's_typed_output_rule_slide.dart';
+export 's_wasm_benchmark_slide.dart';
 export 's_wifi_off_gemma_slide.dart';
 export 's_winner_podium_closing_slide.dart';
 export 's_winners_podium_slide.dart';
 export 's_workshop_contract_slide.dart';
+export 's_write_coalescing_slide.dart';
+export 's_zero_auth_anticheat_slide.dart';
 
 /// The English workshop deck: 16 main slides.
 const List<FlutterDeckSlideWidget> workshopMainSlides = [
@@ -104,10 +104,11 @@ const List<FlutterDeckSlideWidget> workshopMainSlides = [
   BanaUlasinSlide(),
 ];
 
-/// The Turkish main-hall talk (`--dart-define=DECK_LANG=tr`), 40 minutes as at DevFest İzmir: who is talking,
-/// the DevFest 2026 tour arc, the plan of the talk, then the hall plays for a place on the leaderboard,
-/// then five rules, each told as one rule slide and one or two code slides, with the offline-mode local
-/// Gemma demo after rule 4, and the podium before the closing slide and the questions.
+/// The Turkish main-hall talk (`--dart-define=DECK_LANG=tr`), 40 minutes as at DevFest İzmir:
+/// opener and tour arc, live hall game, then five senior production architecture boundaries
+/// (Intent-Only BFF + schema, lock-free async + coalescing, zero-auth anti-cheat + sidecar,
+/// typed circuit breaker + hybrid Gemma 4 + NAT bucket, 2026 token economics + Wasm benchmark),
+/// recap, podium, and Q&A.
 const List<FlutterDeckSlideWidget> talkMainSlides = [
   TitleSlide(),
   AboutMeSlide(),
@@ -121,17 +122,17 @@ const List<FlutterDeckSlideWidget> talkMainSlides = [
   FiveLessonsSlide(),
   GuardRuleSlide(),
   GuardBeforeAfterSlide(),
-  TypedOutputRuleSlide(),
   EnumFeedsSchemaSlide(),
-  EmptyReplySlide(),
   OrderStateRuleSlide(),
-  ForgottenLineSlide(),
   SealedOrderSlide(),
+  WriteCoalescingSlide(),
+  ZeroAuthAnticheatSlide(),
+  CloudrunSidecarSlide(),
   FallbackRuleSlide(),
   WifiOffGemmaSlide(),
   HallLoadTestSlide(),
-  KeyRuleSlide(),
   CostHonestSlide(),
+  WasmBenchmarkSlide(),
   LessonRecapSlide(),
   WinnersPodiumSlide(),
   BanaUlasinSlide(),
