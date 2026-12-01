@@ -4,8 +4,7 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// The whole tool tour on one slide, ending on the frame of the talk: it works, its tests were
-/// green, and it still had five bugs.
+/// Slide 9: how the game was built across four DevFest stages, and why green tests still left five architecture gaps.
 class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
   const HowItWasBuiltSlide({super.key})
       : super(
@@ -13,10 +12,10 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
             route: '/how-it-was-built',
             title: '9. Bu oyun nasıl yazıldı',
             speakerNotes: 'SAY\n'
-                '- Dört araç: AI Studio prototipi çıkardı, Antigravity dosya yapısını ve testleri yazdı, Flame + Flutter sahneyi kurdu, Cloud Run yayına aldı.\n'
-                '- Tüm testler yeşildi; yine de canlıya çıkınca kodda beş gerçek hata buldum.\n'
-                "- Çalışıyor olması ve testlerin yeşil olması, prod'da doğru çalışacağı anlamına gelmiyor.\n"
-                'NEXT  "Bu beş hatadan çıkardığım beş kurala geçelim."',
+                '- Dört araç: AI Studio ilk prototipi çıkardı, Antigravity dosya yapısını ve testleri yazdı, Flame + Flutter sahneyi kurdu, Cloud Run yayına aldı.\n'
+                '- Bugün repoda 105 Dart ve 7 Python testi yeşil.\n'
+                '- Yine de Antep, Konya ve Eskişehir sahnelerinde oyunu gerçek salona çıkarınca prod mimarisinde beş kritik sınır keşfettim.\n'
+                'NEXT  "Bu beş mimari sınırı şimdi tek haritada görelim."',
           ),
         );
 
@@ -25,7 +24,7 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
   static const double _toolLineSize = 30;
   static const double _bannerPaddingHorizontal = 30;
   static const double _bannerPaddingVertical = 22;
-  static const double _bannerTextSize = 40;
+  static const double _bannerTextSize = 38;
   static const double _bannerRadius = 18;
   static const double _bannerBorderOpacity = 0.7;
 
@@ -35,7 +34,7 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return SlideFrame(
           eyebrow: 'BU OYUN NASIL YAZILDI',
-          title: 'Dört araç, çalışan bir oyun',
+          title: 'Dört araç, 112 yeşil test, çalışan bir oyun',
           act: StoryAct.tools,
           accentColor: DeckColors.halftoneBlue,
           child: Column(
@@ -48,13 +47,13 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                     Expanded(
                       child: DeckFeatureCard(
                         badge: 'AI STUDIO',
-                        title: 'İsteğini yaz, uygulamayı al',
+                        title: 'Prototip birkaç dakika',
                         talkTitleFontSize: _toolTitleSize,
                         talkBulletFontSize: _toolLineSize,
                         bullets: [
-                          'Google AI Studio: tarayıcıda çalışır, kurulum yok.',
-                          'Ne istediğini yazarsın, çalışan bir uygulama üretir.',
-                          "İstek metinleri (prompt) GitHub'da.",
+                          'Tarayıcıda çalışan ilk oyun akışı.',
+                          'Prompt sözleşmeleri GitHub reposunda.',
+                          'Hız muazzam; sınırları ise siz koymalısınız.',
                         ],
                       ),
                     ),
@@ -62,14 +61,14 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                     Expanded(
                       child: DeckFeatureCard(
                         badge: 'ANTIGRAVITY',
-                        title: 'Bir istek, birçok dosya',
+                        title: '105 Dart + 7 Python testi',
                         talkTitleFontSize: _toolTitleSize,
                         talkBulletFontSize: _toolLineSize,
                         accentColor: DeckColors.googleYellow,
                         bullets: [
-                          "Google'ın AI destekli kod editörü.",
-                          'Tek istekle birçok dosyayı değiştirir.',
-                          'Kodu yazar, testleri çalıştırır.',
+                          'Çok dosyalı refactor ve test üretimi.',
+                          'Widget + BFF + circuit breaker testleri.',
+                          'Yeşil suite temel şart, ama tek başına yetmez.',
                         ],
                       ),
                     ),
@@ -77,14 +76,14 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                     Expanded(
                       child: DeckFeatureCard(
                         badge: 'FLAME + FLUTTER',
-                        title: 'Sahne Flame, tezgah Flutter',
+                        title: '60fps sahne ve HUD',
                         talkTitleFontSize: _toolTitleSize,
                         talkBulletFontSize: _toolLineSize,
                         accentColor: DeckColors.googleGreen,
                         bullets: [
-                          'Flutter: tek kodla web ve mobil uygulama.',
-                          'Flame: Flutter için oyun motoru.',
-                          'Oyun sahnesi Flame, raflar ve tepsi Flutter.',
+                          'Sahne Flame, raflar ve tepsi Flutter.',
+                          'Aynı kodda hem masaüstü hem mobil web.',
+                          'Yarışan async ve ağ yükünü tezgahta yakaladık.',
                         ],
                       ),
                     ),
@@ -92,14 +91,14 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                     Expanded(
                       child: DeckFeatureCard(
                         badge: 'CLOUD RUN',
-                        title: 'Uygulamayı internete koyar',
+                        title: 'Nginx + Python sidecar',
                         talkTitleFontSize: _toolTitleSize,
                         talkBulletFontSize: _toolLineSize,
                         accentColor: DeckColors.googleRed,
                         bullets: [
-                          'Google Cloud servisi: sunucu kurmazsın, yönetmezsin.',
-                          'Tek komutla yayınlarsın, sana bir https adresi verir.',
-                          'Az önce oynadığınız adres orada çalışıyor.',
+                          'Statik web + BFF + admin API tek container.',
+                          'Konya 850 kişide sıfır sunucu müdahalesi.',
+                          'Asıl dersler canlı trafik gelince çıktı.',
                         ],
                       ),
                     ),
@@ -121,7 +120,7 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
                   ),
                 ),
                 child: const Text(
-                  'Çalışıyor. Testler yeşil. Yine de 5 gerçek hata buldum.',
+                  'Demo çalışıyor. 112 test yeşil. Yine de prod sınırlarını canlı salon gösterdi.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,

@@ -4,24 +4,24 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// The five rules in two columns, read once and not explained again, with the repo QR.
+/// Slide 24: five senior production architecture boundaries summarized cleanly, with repo QR.
 class LessonRecapSlide extends FlutterDeckSlideWidget {
   const LessonRecapSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/lesson-recap',
-            title: '24. Özet: beş kural, iki sütun',
+            title: '24. Özet: beş mimari sınır, iki sütun',
             speakerNotes: 'SAY\n'
-                "- Beş kural iki sütunda: (1-2) modelin cevabına güvenme, guard ve enum ile doğrula; (3-5) hatayı sealed state ile yazılamaz yap, fallback koy, anahtarı proxy'de tut.\n"
-                '- Bütün kod ve 90+ test sağdaki QR kodda açık kaynak.\n'
-                '- Açılıştaki soruyu şimdi cevaplayalım: tuzu kim yakalayacak, yapay zeka mı, kod mu? Cevap: kod.\n'
+                '- Beş mimari sınır tek ekranda: (1) Open Relay değil Intent-Only BFF ve tek kaynak şema, (2) non-const async lease ve write coalescing, (3) girişsiz Firestore anti-cheat ve Cloud Run sidecar, (4) tipli Circuit Breaker, NAT tek kova ve hibrit Gemma 4, (5) `thinkingLevel` ekonomisi ve gerçek Wasm ölçümü.\n'
+                '- Bütün bu mimari, 105 Dart ve 7 Python BFF testi sağdaki QR kodda açık kaynak.\n'
+                '- Açılıştaki sorunun net cevabı: tuzu kim yakalayacak, yapay zeka mı kod mu? Şakayı model yazar, kararı kodunuz verir.\n'
                 'NEXT  "Şimdi söz verdiğimiz podyum."',
           ),
         );
 
   static const double _gap = 20;
-  static const double _columnTitleSize = 36;
-  static const double _ruleSize = 38;
+  static const double _columnTitleSize = 34;
+  static const double _ruleSize = 31;
   static const double _qrSize = 400;
 
   @override
@@ -29,37 +29,37 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'ÖZET · KOD VE TESTLER AÇIK KAYNAK',
-          title: 'Beş kural, iki sütun',
+          eyebrow: 'ÖZET · 105 DART + 7 PYTHON TESTİ AÇIK KAYNAK',
+          title: 'Beş mimari sınır, iki sütun',
           act: StoryAct.buildAndShip,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 child: DeckFeatureCard(
-                  badge: 'MODELİN CEVABI',
-                  title: 'Modele güvenme, kontrol et',
+                  badge: 'AI VE ASYNC SINIRI',
+                  title: 'Sözleşme ve yarış güvenliği',
                   talkTitleFontSize: _columnTitleSize,
                   talkBulletFontSize: _ruleSize,
                   accentColor: DeckColors.googleRed,
                   bullets: [
-                    '1. Model önerir, kararı kod verir.',
-                    '2. Serbest metin yerine kapalı liste; boş cevap başarı değildir.',
+                    '1. Intent-Only BFF (/api/judge, 78 B) + tek kaynak şema + 422 guard.',
+                    '2. Non-const OrderEvaluating lease + kirli-bayrak write coalescing.',
                   ],
                 ),
               ),
               SizedBox(width: _gap),
               Expanded(
                 child: DeckFeatureCard(
-                  badge: 'UYGULAMANIN KENDİSİ',
-                  title: 'Hatayı yazılamaz yap',
+                  badge: 'GÜVENLİK, DAYANIKLILIK, MALİYET',
+                  title: 'Kalabalık ve bütçe koruması',
                   talkTitleFontSize: _columnTitleSize,
                   talkBulletFontSize: _ruleSize,
                   accentColor: DeckColors.googleGreen,
                   bullets: [
-                    '3. Olmaması gereken durum, yazılamasın.',
-                    '4. Model susarsa oyun susmaz.',
-                    '5. Anahtar sunucuda kalır, model boşuna çağrılmaz.',
+                    '3. Girişsiz Firestore kuralları + 127.0.0.1 Workload Identity sidecar.',
+                    '4. JudgeAttemptResult + 30 sn Circuit Breaker + NAT tek kova + Gemma 4.',
+                    '5. MINIMAL thinkingLevel (322 tok) + dürüst --wasm ölçümü.',
                   ],
                 ),
               ),
@@ -67,7 +67,7 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
               Center(
                 child: QrCodeCard(
                   assetPath: 'assets/images/starter_repo_qr.png',
-                  caption: 'Kod, testler ve slaytlar',
+                  caption: 'Kod, BFF ve 112 test',
                   url: 'github.com/esrakadah/devfest-2026-backyard-barista-cloudrun',
                   size: _qrSize,
                 ),

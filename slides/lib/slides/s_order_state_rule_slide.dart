@@ -5,19 +5,19 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 3, rule slide: make the state that must not exist impossible to write.
+/// Lesson 2, rule slide: lock-free async safety and impossible state elimination with sealed OrderState.
 class OrderStateRuleSlide extends FlutterDeckSlideWidget {
   const OrderStateRuleSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/order-state-rule',
-            title: '16. Kural 3: olmaması gereken durum, yazılamasın',
+            title: '14. Kural 2: kilitsiz async güvenliği',
             steps: _stepCount,
             speakerNotes: 'SAY\n'
-                "- Üçüncü görevde kim Servis Et'in hemen ardından Sıradaki Müşteri'ye bastı? Bugün garip bir şey görmediniz çünkü düzelttim.\n"
-                '- Eski sürümde önceki siparişin 5 yıldızı, yeni müşterinin boş tepsisine yazılıyordu.\n'
-                '- Çözüm sealed class OrderState: sadece Boşta, Jüride ve Servis Edildi halleri var; dördüncü saçma kombinasyon derlenemiyor.\n'
-                'NEXT  "Hata tek bir unutulan satırdan çıkmıştı."',
+                '- İkinci sınır, model mükemmel cevap verse bile uygulamanın kendi içinde bozulduğu yer: kilitsiz async yarışları.\n'
+                '- Eski sürümde `_isEvaluatingOrder`, `_trayGeneration` ve `_latestReview` ayrı üç değişkendi; `_advanceToNextCustomer` içinde sayaç artışı unutulunca önceki müşterinin 5 yıldızı yeni boş tepsiye yapışıyordu.\n'
+                '- Üç adımlı tabloda görüyorsunuz: `sealed class OrderState` ile üç geçerli hal dışında hiçbir kombinasyon derlenemiyor.\n'
+                'NEXT  "Buradaki asıl Dart derleyici inceliğini kodda görelim: `const` neden tehlikeli?"',
           ),
         );
 
@@ -28,16 +28,16 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return SlideFrame(
-          eyebrow: 'KURAL 3 / 5',
-          title: 'Olmaması gereken durum, yazılamasın',
+          eyebrow: 'KURAL 2 / 5 · ASYNC CONCURRENCY',
+          title: 'Kilitsiz async güvenliği: geçersiz durum derlenemesin',
           act: StoryAct.underTheHood,
           child: FlutterDeckSlideStepsBuilder(
             builder: (context, stepNumber) => LessonPictureBody(
-              word: 'Sealed class',
-              definition: '"Sipariş ya boşta, ya jüride, ya servis edildi" diyen tip. Dördüncü hal yok.',
+              word: 'Sealed Lease',
+              definition: 'Kapalı durum tipi + benzersiz nesne referansı: geç gelen async cevap eski tepside düşer.',
               picture: OrderStateDiagram(step: OrderStateStep.fromStepNumber(stepNumber)),
-              advanced: 'geç gelen cevap identical() ile reddediliyor; '
-                  'enum yetmez, çünkü 1. siparişi 2. siparişten ayıramaz',
+              advanced:
+                  'enum burada yetmez çünkü 1. siparişi 2. siparişten ayırt edemez; her servis kendi kimliğini taşımalıdır',
             ),
           ),
         );

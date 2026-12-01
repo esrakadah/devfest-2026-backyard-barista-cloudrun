@@ -33,11 +33,9 @@ void main() {
 
   group('the lesson slides of the Turkish talk', () {
     const ruleSentences = <String, FlutterDeckSlideWidget>{
-      'Model önerir, kararı kod verir': GuardRuleSlide(),
-      'Serbest metin yerine kapalı liste': TypedOutputRuleSlide(),
-      'Olmaması gereken durum, yazılamasın': OrderStateRuleSlide(),
-      'Model susarsa oyun susmaz': FallbackRuleSlide(),
-      'Anahtar sunucuda kalır': KeyRuleSlide(),
+      "API key'i nginx'e saklamak yetmez: Open Relay açığı": GuardRuleSlide(),
+      'Kilitsiz async güvenliği: geçersiz durum derlenemesin': OrderStateRuleSlide(),
+      "322 token'lık mikro-prompt mu, 4.096 token cache mi?": CostHonestSlide(),
     };
 
     for (final MapEntry(key: ruleSentence, value: slide) in ruleSentences.entries) {
@@ -53,11 +51,12 @@ void main() {
     const codeSlides = <FlutterDeckSlideWidget>[
       GuardBeforeAfterSlide(),
       EnumFeedsSchemaSlide(),
-      EmptyReplySlide(),
-      ForgottenLineSlide(),
       SealedOrderSlide(),
+      WriteCoalescingSlide(),
+      ZeroAuthAnticheatSlide(),
+      CloudrunSidecarSlide(),
+      FallbackRuleSlide(),
       HallLoadTestSlide(),
-      KeyRuleSlide(),
     ];
 
     for (final slide in codeSlides) {
