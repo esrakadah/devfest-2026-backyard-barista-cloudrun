@@ -162,8 +162,8 @@ class CityEditionController extends ChangeNotifier {
       eventTitle: 'DevFest İzmir 2026 Edition',
       cafeSubtitle: 'Kordon Kahve & Tatlı Durağı',
       defaultLanguage: 'tr',
-      signatureSpecialty: 'Tereyağlı Kruvasan & Espresso',
-      saltPrankRoast: "Kordon'da deniz tuzlu, tatlı tuzlu olmaz! Şeker yerine tuz atmışsın, 1 Yıldız!",
+      signatureSpecialty: 'İzmir Bomba & Çift Shot Espresso',
+      saltPrankRoast: "İzmir Bomba'ya şeker yerine tuz atılır mı? Kordon'da deniz tuzlu, tatlı tuzlu olmaz! 1 Yıldız!",
       chiliPrankRoast: "Saat Kulesi'nin dibinde tatlı tabağına acı sos mu dökülür? Ağzımız yandı, 1 Yıldız!",
       sweetCompliment:
           "Ellerine sağlık! Kordon'da gün batımına karşı bundan güzel kahve ve tatlı ikilisi olmaz, 5 Yıldız!",

@@ -144,6 +144,17 @@ class IngredientsCatalog {
       prankKind: 'none',
       assetPath: 'assets/base/foods/baklava.png',
     ),
+    CafeIngredient(
+      id: 'izmir_bomba',
+      titleEn: 'İzmir Bomba',
+      titleTr: 'İzmir Bomba',
+      subtitleEn: 'Thin Dough · Molten Chocolate',
+      subtitleTr: 'İncecik Hamur · Akışkan Çikolata',
+      category: IngredientCategory.food,
+      isPrankItem: false,
+      prankKind: 'none',
+      assetPath: 'assets/base/foods/izmir_bomba.png',
+    ),
 
     // 3. Toppings & Stealth Pranks (Twin glass jars with zero red spoiler badges!)
     CafeIngredient(

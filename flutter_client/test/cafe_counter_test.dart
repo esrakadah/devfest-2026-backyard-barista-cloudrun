@@ -185,7 +185,25 @@ void main() {
     expect(controller.activeSourceLayer, CityConfigSourceLayer.firebaseRemoteConfig);
     expect(controller.activeEdition.cityName, 'İzmir');
     expect(controller.activeEdition.eventTitle, 'DevFest İzmir 2026 Edition');
+    expect(controller.activeEdition.signatureSpecialty, 'İzmir Bomba & Çift Shot Espresso');
     expect(controller.allEditions.map((edition) => edition.editionId), contains(CityEditionId.izmir));
+  });
+
+  testWidgets('İzmir edition exposes İzmir Bomba in the pastry shelf and Customer 1 ticket', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final izmirBomba = IngredientsCatalog.findById('izmir_bomba');
+    expect(izmirBomba, isNotNull);
+    expect(izmirBomba!.category, IngredientCategory.food);
+
+    final cityController = CityEditionController(remoteConfigCityCode: 'izmir');
+    final judgeService = CafeJudgeService(clock: fixedClock, forceOfflineMode: true);
+
+    await tester.pumpWidget(BackyardBaristaApp(cityController: cityController, judgeService: judgeService));
+
+    expect(find.byKey(const Key('ingredient_card_izmir_bomba')), findsOneWidget);
+    expect(find.textContaining('İzmir Bomba'), findsWidgets);
   });
 
   testWidgets('Switching to the Konya edition in the Settings sheet updates the title and customer queue', (
