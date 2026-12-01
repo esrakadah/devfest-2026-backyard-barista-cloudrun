@@ -1,3 +1,4 @@
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
@@ -108,12 +109,12 @@ abstract final class DeckTypeScale {
   static const double header = 54;
   static const double title = 44;
   static const double subtitle = 32;
-  static const double bodyLarge = 26;
-  static const double bodyMedium = 21;
-  static const double bodySmall = 16;
+  static const double bodyLarge = isTurkishDeck ? 28 : 26;
+  static const double bodyMedium = isTurkishDeck ? 24 : 21;
+  static const double bodySmall = isTurkishDeck ? 20 : 16;
 
   /// Code is rendered verbatim by FlutterDeckCodeHighlight, with no auto-sizing, so it never goes below this.
-  static const double code = 18;
+  static const double code = isTurkishDeck ? 24 : 18;
 }
 
 /// Presentation theme for the DevFest 2026 Backyard Barista on Cloud Run deck.
@@ -185,9 +186,13 @@ abstract final class PresentationTheme {
       ),
       headerTheme: FlutterDeckHeaderThemeData(color: DeckColors.googleBlue, textStyle: textTheme.header),
       footerTheme: FlutterDeckFooterThemeData(
-        slideNumberColor: isKonyaTheme ? DeckColors.parchment : DeckColors.mutedText,
+        slideNumberColor: isKonyaTheme
+            ? DeckColors.parchment
+            : (isTurkishDeck ? DeckColors.offWhite.withValues(alpha: 0.85) : DeckColors.mutedText),
         slideNumberTextStyle: textTheme.bodySmall,
-        socialHandleColor: isKonyaTheme ? DeckColors.parchment : DeckColors.googleBlue,
+        socialHandleColor: isKonyaTheme
+            ? DeckColors.parchment
+            : (isTurkishDeck ? DeckColors.offWhite.withValues(alpha: 0.85) : DeckColors.googleBlue),
         socialHandleTextStyle: textTheme.bodySmall,
       ),
       speakerInfoWidgetTheme: FlutterDeckSpeakerInfoWidgetThemeData(

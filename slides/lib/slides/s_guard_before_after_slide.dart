@@ -12,12 +12,12 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/guard-before-after',
-            title: '12. Kural 1, kod: Open Relay -> Intent-Only BFF',
+            title: "12. Kural 1, kod: Nginx proxy'den Intent-Only BFF'e",
             speakerNotes: 'SAY\n'
-                "- Solda eski nginx şablonumuz var: tarayıcıdan gelen gövdeyi doğrudan generativelanguage.googleapis.com'a paslıyor, envsubst ile anahtarı config'e gömüyordu.\n"
-                '- Sağda yeni judge_bff.py: yalnız `{"cityId", "ingredientIds"}` alıyor; `contents` ya da `prompt` gören istek HTTP 400 yiyor.\n'
-                '- Kritik 2026 detayı: Gemini 3.5 Flash-Lite\'da eski `thinkingBudget` sayısal alanı 400 hatası verir; `thinkingConfig: {"thinkingLevel": "MINIMAL"}` ile hız + maliyet kilitlenir, model tuzluya 5 yıldız derse sunucu HTTP 422 ile keser.\n'
-                'NEXT  "Peki iki taraflı JSON sözleşmesi ve A2UI tarafı nasıl kilitleniyor?"',
+                "- Solda eski nginx şablonumuz var: tarayıcıdan gelen gövdeyi doğrudan Gemini endpoint'ine paslıyor, anahtarı config içine gömüyordu.\n"
+                '- Sağda yeni judge_bff.py: yalnız `cityId` ve `ingredientIds` alıyor; yabancı alan gören istek HTTP 400 yiyor.\n'
+                '- Model tuzlu İzmir Bomba için 5 yıldız dönse bile sunucu tarafındaki guard yakalayıp HTTP 422 ile kesiyor; 78 B istekte süre header olarak dönüyor.\n'
+                'NEXT  "İstek kapısını kilitledik. Peki modelden dönen JSON cevabı nasıl kilitli?"',
           ),
         );
 
@@ -27,44 +27,107 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'KURAL 1 / 5 · BFF KODU',
-          title: "Ham proxy'den sunucu tarafı allowlist ve guard'a",
+          title: "Nginx proxy'den Intent-Only BFF'e",
           act: StoryAct.realNumbers,
           child: LessonCodeBody(
+            expandPanels: false,
             left: LessonCodeCard(
-              label: 'ÖNCE · OPEN-RELAY NGINX',
+              expandBody: false,
+              label: 'ÖNCE · OPEN RELAY',
               filePathLabel: 'nginx/default.conf.template',
               accentColor: DeckColors.googleRed,
               lines: [
                 CodeLine('location = /api/gemini/generate {'),
-                CodeLine('  client_max_body_size 16k;'),
-                CodeLine.pointAt('  proxy_pass https://.../models/...:generateContent;'),
-                CodeLine(r'  proxy_set_header x-goog-api-key "${GEMINI_API_KEY}";'),
-                CodeLine('}'),
-                CodeLine.comment('// tarayıcıdan 1.583 B ham prompt + serbest enjeksiyon riski'),
+                CodeLine.pointAt('  proxy_pass https://.../generateContent;'),
+                CodeLine('  proxy_set_header x-goog-api-key'),
+                CodeLine(r'      "${GEMINI_API_KEY}";'),
+                CodeLine.comment('} // 1.583 B ham prompt: kural istemcide'),
               ],
             ),
             right: LessonCodeCard(
+              expandBody: false,
               label: 'SONRA · INTENT-ONLY BFF',
-              filePathLabel: 'nginx/judge_bff.py · 127.0.0.1:8081',
+              filePathLabel: 'nginx/judge_bff.py',
               accentColor: DeckColors.googleGreen,
               lines: [
-                CodeLine('ALLOWED_REQUEST_KEYS = frozenset({"cityId", "ingredientIds"})'),
-                CodeLine('if not set(payload.keys()).issubset(ALLOWED_REQUEST_KEYS):'),
-                CodeLine('    return 400, {"error": "invalid_request_schema"}'),
-                CodeLine('"thinkingConfig": {"thinkingLevel": "MINIMAL"},'),
-                CodeLine.pointAt('if guarded is None: return 422, {"error": "guard_rejected"}'),
-                CodeLine.comment('# 78 B istek + headerda X-Judge-Latency-Ms'),
+                CodeLine('ALLOWED = frozenset({"cityId","ingredientIds"})'),
+                CodeLine('if not set(payload).issubset(ALLOWED):'),
+                CodeLine('  return 400, {"error": "invalid_schema"}'),
+                CodeLine.pointAt('if guarded is None: return 422, GUARD_ERR'),
+                CodeLine.comment('# 78 B istek + X-Judge-Latency-Ms'),
+              ],
+            ),
+            middleStrip: Row(
+              children: [
+                Expanded(
+                  child: _StatusBanner(
+                    code: '400',
+                    text: 'serbest prompt reddedilir',
+                    color: DeckColors.googleRed,
+                  ),
+                ),
+                SizedBox(width: 14),
+                Expanded(
+                  child: _StatusBanner(
+                    code: '422',
+                    text: 'tuz guard yakalar',
+                    color: DeckColors.googleYellow,
+                  ),
+                ),
+                SizedBox(width: 14),
+                Expanded(
+                  child: _StatusBanner(
+                    code: '200',
+                    text: '78 B + X-Judge-Latency-Ms',
+                    color: DeckColors.googleGreen,
+                  ),
+                ),
               ],
             ),
             proof: ProofStrip(
-              testName: 'test_judge_bff.py · 7/7 + judge_proxy_safety_test.dart',
-              outcome: 'serbest prompt 400 · tuz hatası 422 · 78 B yük',
+              testName: 'test_judge_bff.py · 7/7',
+              outcome: 'serbest prompt 400 · tuz hatası 422',
             ),
-            advanced:
-                'Gemini 3.5 Flash-Lite eski sayısal thinkingBudget alanını 400 ile reddeder; thinkingConfig.thinkingLevel: MINIMAL kullanılır',
           ),
         );
       },
+    );
+  }
+}
+
+class _StatusBanner extends StatelessWidget {
+  const _StatusBanner({required this.code, required this.text, required this.color});
+
+  final String code;
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.6), width: 1.5),
+      ),
+      child: Row(
+        children: [
+          PillTag(label: code, color: color),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: 23,
+                fontWeight: FontWeight.w700,
+                color: DeckColors.offWhite,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -12,6 +12,7 @@ import 'package:backyard_barista_deck/leaderboard/hall_board.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
+import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -114,6 +115,14 @@ void main() {
       );
       await tester.pump();
       await _precacheImages(tester);
+      if (route == '/order-state-rule') {
+        final diagrams = find.byType(OrderStateDiagram);
+        if (diagrams.evaluate().isNotEmpty) {
+          final deck = tester.element(diagrams.first).flutterDeck;
+          deck.next();
+          deck.next();
+        }
+      }
       await tester.pump(const Duration(seconds: 2));
       await tester.pump(const Duration(seconds: 2));
 

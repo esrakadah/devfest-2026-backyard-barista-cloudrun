@@ -21,7 +21,7 @@ const Color _silver = Color(0xFFD5DBE3);
 const Color _bronze = Color(0xFFE0A46E);
 
 const List<HallPrize> hallPrizes = <HallPrize>[
-  HallPrize(place: 1, name: 'Dash', icon: Icons.flutter_dash, color: DeckColors.googleYellow),
+  HallPrize(place: 1, name: 'Dash', icon: Icons.emoji_events_rounded, color: DeckColors.googleYellow),
   HallPrize(place: 2, name: 'Google Cloud gözlük', icon: Icons.wb_sunny_rounded, color: _silver),
   HallPrize(place: 3, name: 'Sticker seti', icon: Icons.auto_awesome_mosaic_rounded, color: _bronze),
 ];
@@ -146,7 +146,7 @@ class HallBoardTable extends StatelessWidget {
   static const double _nameSize = 28;
   static const double _roundsSize = 19;
   static const double _scoreSize = 30;
-  static const double _emptySize = 30;
+  static const double _emptySize = 32;
   static const double _podiumFillOpacity = 0.14;
   static const int _podiumPlaces = 3;
 
@@ -156,16 +156,54 @@ class HallBoardTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (entries.isEmpty) {
-      return Center(
-        child: Text(
-          hasAnswer ? 'İlk puanı bekliyoruz. QR kodu okutun!' : 'Tablo sahnede canlı açılır.',
-          style: const TextStyle(
-            fontFamily: DeckFonts.sans,
-            fontSize: _emptySize,
-            fontWeight: FontWeight.w600,
-            color: DeckColors.offWhite,
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          Opacity(
+            opacity: 0.28,
+            child: Column(
+              children: [
+                for (var index = 0; index < _visibleRows; index++) ...[
+                  Expanded(child: _skeletonRow(index + 1)),
+                  if (index < _visibleRows - 1) const SizedBox(height: _rowGap),
+                ],
+              ],
+            ),
           ),
-        ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 22),
+            decoration: BoxDecoration(
+              color: DeckColors.navy.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.55), width: 1.5),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  hasAnswer ? 'İlk puanı bekliyoruz. QR kodu okutun!' : 'Tablo sahnede canlı açılır.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: _emptySize,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.offWhite,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'İlk skor geldiğinde ilk 10 burada',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 22,
+                    color: DeckColors.offWhite.withValues(alpha: 0.8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       );
     }
     final visible = entries.take(_visibleRows).toList();
@@ -176,6 +214,56 @@ class HallBoardTable extends StatelessWidget {
           if (index < _visibleRows - 1) const SizedBox(height: _rowGap),
         ],
       ],
+    );
+  }
+
+  Widget _skeletonRow(int place) {
+    final isOnPodium = place <= _podiumPlaces;
+    final placeColor = isOnPodium ? _placeColor(place) : DeckColors.outlineLight;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(_rowRadius),
+        border: Border.all(color: placeColor.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: _placeWidth,
+            child: Text(
+              '$place.',
+              style: TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: _placeSize,
+                fontWeight: FontWeight.w700,
+                color: placeColor,
+              ),
+            ),
+          ),
+          Expanded(
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: place.isEven ? 0.48 : 0.62,
+              child: Container(
+                height: 14,
+                decoration: BoxDecoration(
+                  color: DeckColors.outlineLight.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+          ),
+          Container(
+            width: 68,
+            height: 16,
+            decoration: BoxDecoration(
+              color: placeColor.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -264,77 +352,81 @@ class _KonyaPrizesPhoto extends StatelessWidget {
   }
 }
 
-/// The three prizes, one row each, paired with the backstage photo on the Konya deck.
+/// The three prizes, one row each, paired with the real prize photo.
 class HallPrizeList extends StatelessWidget {
   const HallPrizeList({super.key});
 
-  static const double _iconSize = 40;
-  static const double _placeSize = 17;
-  static const double _nameSize = 25;
-  static const double _noteSize = 19;
+  static const double _iconSize = 44;
+  static const double _placeSize = 20;
+  static const double _nameSize = 30;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!isIzmirDeck) ...[
-          const Expanded(flex: 7, child: _KonyaPrizesPhoto(fit: BoxFit.contain)),
-          const SizedBox(height: 10),
-        ],
+        const Expanded(flex: 6, child: _KonyaPrizesPhoto(fit: BoxFit.contain)),
+        const SizedBox(height: 10),
         Expanded(
-          flex: 4,
+          flex: 5,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final prize in hallPrizes)
-                Expanded(
-                  child: Row(
-                    children: [
-                      Icon(prize.icon, size: _iconSize, color: prize.color),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${prize.place}. OLANA',
-                                style: TextStyle(
-                                  fontFamily: DeckFonts.mono,
-                                  fontSize: _placeSize,
-                                  fontWeight: FontWeight.w700,
-                                  color: prize.color,
-                                ),
-                              ),
-                              Text(
-                                prize.name,
-                                style: const TextStyle(
-                                  fontFamily: DeckFonts.sans,
-                                  fontSize: _nameSize,
-                                  fontWeight: FontWeight.w700,
-                                  color: DeckColors.offWhite,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              for (var index = 0; index < hallPrizes.length; index++) ...[
+                Expanded(child: _prizeTile(hallPrizes[index])),
+                if (index < hallPrizes.length - 1) const SizedBox(height: 8),
+              ],
             ],
           ),
         ),
-        const SizedBox(height: 6),
-        const Text(
-          'Kullanıcı adınızla sahneye çağıracağım.',
-          style: TextStyle(fontFamily: DeckFonts.sans, fontSize: _noteSize, color: DeckColors.mutedText),
-        ),
       ],
+    );
+  }
+
+  Widget _prizeTile(HallPrize prize) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      decoration: BoxDecoration(
+        color: isIzmirDeck ? DeckColors.surfaceElevated : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        border: isIzmirDeck ? Border.all(color: prize.color.withValues(alpha: 0.45), width: 1.5) : null,
+      ),
+      child: Row(
+        children: [
+          _PrizeVectorIcon(place: prize.place, color: prize.color, size: _iconSize, fallback: prize.icon),
+          const SizedBox(width: 16),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${prize.place}. OLANA',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.mono,
+                      fontSize: _placeSize,
+                      fontWeight: FontWeight.w700,
+                      color: prize.color,
+                    ),
+                  ),
+                  Text(
+                    prize.name,
+                    style: const TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: _nameSize,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -391,9 +483,6 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
             Expanded(child: _step(place: 3, flex: _thirdPlaceFlex)),
           ],
         );
-        if (isIzmirDeck) {
-          return podiumRow;
-        }
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -405,7 +494,7 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
                 label: 'HEDİYELER',
                 tag: 'SAHNEDE',
                 accentColor: DeckColors.googleYellow,
-                child: _KonyaPrizesPhoto(),
+                child: _KonyaPrizesPhoto(fit: BoxFit.contain),
               ),
             ),
           ],
@@ -436,13 +525,13 @@ class _PodiumStep extends StatelessWidget {
   const _PodiumStep({required this.prize, required this.entry, required this.isRevealed});
 
   static const double _radius = 20;
-  static const double _fillOpacity = 0.14;
+  static const double _fillOpacity = 0.16;
   static const double _placeSize = 64;
   static const double _nameSize = 48;
   static const double _scoreSize = 28;
-  static const double _prizeSize = 26;
-  static const double _prizeIconSize = 56;
-  static const double _hiddenSize = 72;
+  static const double _prizeSize = 34;
+  static const double _prizeIconSize = 60;
+  static const double _hiddenSize = 104;
 
   final HallPrize prize;
   final HallBoardEntry? entry;
@@ -455,9 +544,9 @@ class _PodiumStep extends StatelessWidget {
       key: ValueKey<String>('podium-step-${prize.place}'),
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: Color.alphaBlend(prize.color.withValues(alpha: _fillOpacity), DeckColors.surface),
+        color: Color.alphaBlend(prize.color.withValues(alpha: _fillOpacity), DeckColors.surfaceElevated),
         borderRadius: BorderRadius.circular(_radius),
-        border: Border.all(color: prize.color, width: 2),
+        border: Border.all(color: prize.color, width: 2.5),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -473,14 +562,30 @@ class _PodiumStep extends StatelessWidget {
             ),
           ),
           if (!isRevealed)
-            Text(
-              '?',
-              style: TextStyle(
-                fontFamily: DeckFonts.sans,
-                fontSize: _hiddenSize,
-                fontWeight: FontWeight.w700,
-                color: prize.color,
-              ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '?',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: _hiddenSize,
+                    fontWeight: FontWeight.w700,
+                    height: 1,
+                    color: prize.color,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Sahnede canlı açılır',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: DeckColors.offWhite.withValues(alpha: 0.72),
+                  ),
+                ),
+              ],
             )
           else
             FittedBox(
@@ -511,16 +616,19 @@ class _PodiumStep extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(prize.icon, size: _prizeIconSize, color: prize.color),
+              _PrizeVectorIcon(place: prize.place, color: prize.color, size: _prizeIconSize, fallback: prize.icon),
               const SizedBox(width: 14),
               Flexible(
-                child: Text(
-                  prize.name,
-                  style: const TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: _prizeSize,
-                    fontWeight: FontWeight.w700,
-                    color: DeckColors.offWhite,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    prize.name,
+                    style: const TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: _prizeSize,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
                   ),
                 ),
               ),
@@ -530,4 +638,106 @@ class _PodiumStep extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PrizeVectorIcon extends StatelessWidget {
+  const _PrizeVectorIcon({
+    required this.place,
+    required this.color,
+    required this.size,
+    required this.fallback,
+  });
+
+  final int place;
+  final Color color;
+  final double size;
+  final IconData fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    if (place == 1) {
+      return Container(
+        width: size,
+        height: size,
+        padding: EdgeInsets.all(size * 0.08),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white,
+          border: Border.all(color: color, width: 2),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.asset(
+          'assets/images/dash_original.png',
+          fit: BoxFit.contain,
+          semanticLabel: 'Dash',
+        ),
+      );
+    }
+    if (place == 2 || place == 3) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(painter: _PrizeGlyphPainter(place: place, color: color)),
+      );
+    }
+    return Icon(fallback, size: size, color: color);
+  }
+}
+
+class _PrizeGlyphPainter extends CustomPainter {
+  const _PrizeGlyphPainter({required this.place, required this.color});
+
+  final int place;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.085
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = color.withValues(alpha: 0.22);
+
+    if (place == 2) {
+      final leftLens = RRect.fromRectAndRadius(
+        Rect.fromLTWH(size.width * 0.08, size.height * 0.34, size.width * 0.36, size.height * 0.34),
+        Radius.circular(size.width * 0.12),
+      );
+      final rightLens = RRect.fromRectAndRadius(
+        Rect.fromLTWH(size.width * 0.56, size.height * 0.34, size.width * 0.36, size.height * 0.34),
+        Radius.circular(size.width * 0.12),
+      );
+      canvas.drawRRect(leftLens, fill);
+      canvas.drawRRect(rightLens, fill);
+      canvas.drawRRect(leftLens, stroke);
+      canvas.drawRRect(rightLens, stroke);
+      canvas.drawLine(
+        Offset(size.width * 0.44, size.height * 0.46),
+        Offset(size.width * 0.56, size.height * 0.46),
+        stroke,
+      );
+      return;
+    }
+
+    // Place 3: layered sticker sheet with folded peel corner.
+    final backCard = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.2, size.height * 0.1, size.width * 0.66, size.height * 0.66),
+      Radius.circular(size.width * 0.12),
+    );
+    final frontCard = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.12, size.height * 0.24, size.width * 0.68, size.height * 0.66),
+      Radius.circular(size.width * 0.12),
+    );
+    canvas.drawRRect(backCard, fill);
+    canvas.drawRRect(backCard, stroke);
+    canvas.drawRRect(frontCard, Paint()..color = DeckColors.surfaceElevated);
+    canvas.drawRRect(frontCard, stroke);
+    canvas.drawCircle(Offset(size.width * 0.46, size.height * 0.57), size.width * 0.13, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PrizeGlyphPainter oldDelegate) =>
+      oldDelegate.place != place || oldDelegate.color != color;
 }

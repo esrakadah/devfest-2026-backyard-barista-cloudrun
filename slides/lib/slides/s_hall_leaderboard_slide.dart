@@ -14,10 +14,10 @@ class HallLeaderboardSlide extends FlutterDeckSlideWidget {
             route: '/hall-leaderboard',
             title: '8. Skor tablosu: kim önde?',
             steps: _stepCount,
+            footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- Puanı Gemini değil kod veriyor, o yüzden tablo adil.\n'
-                '- Süre doldu, tablo dondu: ilk üçü kapanışta kullanıcı adıyla sahneye çağıracağım (1. Dash, 2. gözlük, 3. sticker).\n'
-                '- Telefonları artık tamamen cebinize koyabilirsiniz; sadece rozetinizi aklınızda tutun.\n'
+                '- [STEP 1] Puanı Gemini değil kod veriyor, o yüzden tablo adil. (30 sn canlı izle)\n'
+                '- [CLICK -> STEP 2: TABLO DONDU] Süre doldu, tablo dondu: kapanışta ilk üç sahneye! Telefonlar cebe; sadece rozetinizi aklınızda tutun.\n'
                 'NEXT  "Peki bu oyun nasıl yazıldı?"',
           ),
         );
@@ -32,6 +32,7 @@ class HallLeaderboardSlide extends FlutterDeckSlideWidget {
           eyebrow: 'CANLI SKOR TABLOSU',
           title: 'Kim önde?',
           act: StoryAct.tools,
+          showStoryArc: false,
           accentColor: DeckColors.googleGreen,
           child: FlutterDeckSlideStepsBuilder(
             builder: (context, stepNumber) => HallBoardView(isFrozen: stepNumber >= _stepCount),

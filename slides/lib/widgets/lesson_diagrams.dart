@@ -92,9 +92,18 @@ class _CafePicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isCustomer = assetFileName.startsWith('customer_');
     return ClipRRect(
       borderRadius: BorderRadius.circular(_cornerRadius),
-      child: Image.asset('assets/cafe/$assetFileName', width: size, height: size, fit: BoxFit.cover),
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Transform.scale(
+          scale: isCustomer ? 1.22 : 1,
+          alignment: isCustomer ? const Alignment(0, -0.25) : Alignment.center,
+          child: Image.asset('assets/cafe/$assetFileName', fit: BoxFit.cover),
+        ),
+      ),
     );
   }
 }
@@ -422,28 +431,36 @@ class ClosedListDiagram extends StatelessWidget {
             label: 'KAPALI LİSTE · enum TasteVerdict',
             tag: '3 KARAR',
             accentColor: DeckColors.googleGreen,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    _VerdictFace('customer_happy.png', name: 'Tatlı', value: 'sweet_perfection'),
-                    _VerdictFace('customer_salty_disgusted.png', name: 'Tuzlu', value: 'salty_sabotage'),
-                    _VerdictFace('customer_shocked.png', name: 'Acı', value: 'spicy_chaos'),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _VerdictFace('customer_happy.png', name: 'Tatlı', value: 'sweet_perfection'),
+                        SizedBox(width: 24),
+                        _VerdictFace('customer_salty_disgusted.png', name: 'Tuzlu', value: 'salty_sabotage'),
+                        SizedBox(width: 24),
+                        _VerdictFace('customer_shocked.png', name: 'Acı', value: 'spicy_chaos'),
+                      ],
+                    ),
+                    SizedBox(height: 16),
+                    Text(
+                      'Model bu üç yüzden birini seçer.\nDördüncü yüz yok.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: DeckFonts.sans,
+                        fontSize: _captionSize,
+                        fontWeight: FontWeight.w600,
+                        color: DeckColors.offWhite,
+                      ),
+                    ),
                   ],
                 ),
-                Text(
-                  'Model bu üç yüzden birini seçer.\nDördüncü yüz yok.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: _captionSize,
-                    fontWeight: FontWeight.w600,
-                    color: DeckColors.offWhite,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -642,8 +659,8 @@ class OrderStateDiagram extends StatelessWidget {
 
   final OrderStateStep step;
 
-  static const double _variablesSize = 23;
-  static const double _meaningSize = 23;
+  static const double _variablesSize = 24;
+  static const double _meaningSize = 24;
   static const double _rowGap = 8;
   static const double _rowRadius = 10;
   static const double _rowFillOpacity = 0.12;
@@ -657,15 +674,14 @@ class OrderStateDiagram extends StatelessWidget {
   static const double _stateIconSize = 44;
   static const double _stateArrowSize = 34;
   static const double _closingSize = 24;
-  static const double _waitingPromptSize = 25;
-  static const double _waitingIconSize = 52;
+  static const double _waitingPromptSize = 24;
 
   static const List<_OrderCombination> _combinations = [
     _OrderCombination('jüride: hayır · kart: yok', 'Boşta', makesSense: true),
     _OrderCombination('jüride: evet  · kart: yok', 'Jüride', makesSense: true),
     _OrderCombination('jüride: hayır · kart: var', 'Servis edildi', makesSense: true),
     _OrderCombination('jüride: evet  · kart: var', 'Jüride ama kart ekranda?', makesSense: false),
-    _OrderCombination('yeni müşteri · tepsi boş · kart: var', 'Boş tepsiye 5 yıldız!', makesSense: false),
+    _OrderCombination('tepsi boş · kart: var', 'Boş tepsiye 5 yıldız!', makesSense: false),
   ];
 
   String get _leftTag => switch (step) {
@@ -721,43 +737,83 @@ class OrderStateDiagram extends StatelessWidget {
     final isRedStep = step == OrderStateStep.invalidHighlighted;
     final accent = isRedStep ? DeckColors.googleRed : DeckColors.googleYellow;
     final prompt = isRedStep
-        ? 'Kod bu iki kırmızı satırı engellemiyor:\nbir unutulan sıfırlama satırı yetiyor.'
-        : 'Üç ayrı değişken bu beş satırın\nhepsine izin veriyor.\nHangileri gerçekte olmamalı?';
-    final icon = isRedStep ? Icons.error_outline_rounded : Icons.help_outline_rounded;
+        ? 'Kod bu 2 kırmızı satırı engellemiyordu:\nbir unutulan sıfırlama satırı yetiyordu.'
+        : '3 ayrı değişken bu 5 satıra izin veriyor.\nHangileri gerçekte olmamalı?';
+    const ghostStates = [
+      ('Boşta', 'OrderIdle'),
+      ('Jüride', 'OrderEvaluating'),
+      ('Servis edildi', 'OrderServed + kart'),
+    ];
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      decoration: BoxDecoration(
-        color: DeckColors.surfaceInset,
-        borderRadius: BorderRadius.circular(_plateRadius),
-        border: Border.all(color: DeckColors.outline, width: 1.5),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 88,
-            height: 88,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.14),
-              shape: BoxShape.circle,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var index = 0; index < ghostStates.length; index++) ...[
+          Expanded(
+            child: Opacity(
+              opacity: isRedStep ? 0.45 : 0.34,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                decoration: BoxDecoration(
+                  color: DeckColors.surfaceInset,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: DeckColors.outlineLight, width: 1.5),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.lock_outline_rounded, size: 28, color: accent),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        ghostStates[index].$1,
+                        style: const TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: DeckColors.offWhite,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      ghostStates[index].$2,
+                      style: TextStyle(
+                        fontFamily: DeckFonts.mono,
+                        fontSize: 19,
+                        color: DeckColors.offWhite.withValues(alpha: 0.75),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            child: Icon(icon, size: _waitingIconSize, color: accent),
           ),
-          const SizedBox(height: 22),
-          Text(
+          if (index < ghostStates.length - 1)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 2),
+              child: Icon(Icons.arrow_downward_rounded, size: 24, color: DeckColors.outlineLight),
+            ),
+        ],
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          decoration: BoxDecoration(
+            color: accent.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: accent.withValues(alpha: 0.65), width: 1.5),
+          ),
+          child: Text(
             prompt,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: DeckFonts.sans,
               fontSize: _waitingPromptSize,
-              fontWeight: FontWeight.w600,
-              height: 1.38,
-              color: DeckColors.offWhite,
+              fontWeight: FontWeight.w700,
+              height: 1.32,
+              color: accent,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -776,16 +832,12 @@ class OrderStateDiagram extends StatelessWidget {
               const Icon(Icons.help_outline_rounded, size: _rowIconSize, color: DeckColors.googleYellow),
               const SizedBox(width: 12),
               Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    combination.variables,
-                    style: const TextStyle(
-                      fontFamily: DeckFonts.mono,
-                      fontSize: _variablesSize,
-                      color: DeckColors.offWhite,
-                    ),
+                child: Text(
+                  combination.variables,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.mono,
+                    fontSize: _variablesSize,
+                    color: DeckColors.offWhite,
                   ),
                 ),
               ),
@@ -796,7 +848,7 @@ class OrderStateDiagram extends StatelessWidget {
                   fontFamily: DeckFonts.sans,
                   fontSize: _meaningSize,
                   fontWeight: FontWeight.w600,
-                  color: DeckColors.mutedText,
+                  color: DeckColors.offWhite,
                 ),
               ),
             ],
@@ -825,16 +877,12 @@ class OrderStateDiagram extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    combination.variables,
-                    style: const TextStyle(
-                      fontFamily: DeckFonts.mono,
-                      fontSize: _variablesSize,
-                      color: DeckColors.offWhite,
-                    ),
+                child: Text(
+                  combination.variables,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.mono,
+                    fontSize: _variablesSize,
+                    color: DeckColors.offWhite,
                   ),
                 ),
               ),
@@ -866,16 +914,12 @@ class OrderStateDiagram extends StatelessWidget {
                 const Icon(Icons.check_circle_rounded, size: _rowIconSize, color: DeckColors.googleGreen),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      combination.variables,
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.mono,
-                        fontSize: _variablesSize,
-                        color: DeckColors.offWhite,
-                      ),
+                  child: Text(
+                    combination.variables,
+                    style: const TextStyle(
+                      fontFamily: DeckFonts.mono,
+                      fontSize: _variablesSize,
+                      color: DeckColors.offWhite,
                     ),
                   ),
                 ),
@@ -907,19 +951,15 @@ class OrderStateDiagram extends StatelessWidget {
               Icon(Icons.block_rounded, size: _rowIconSize, color: blockedColor),
               const SizedBox(width: 12),
               Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    combination.variables,
-                    style: TextStyle(
-                      fontFamily: DeckFonts.mono,
-                      fontSize: _variablesSize,
-                      color: DeckColors.mutedText,
-                      decoration: TextDecoration.lineThrough,
-                      decorationColor: blockedColor,
-                      decorationThickness: 2.2,
-                    ),
+                child: Text(
+                  combination.variables,
+                  style: TextStyle(
+                    fontFamily: DeckFonts.mono,
+                    fontSize: _variablesSize,
+                    color: DeckColors.mutedText,
+                    decoration: TextDecoration.lineThrough,
+                    decorationColor: blockedColor,
+                    decorationThickness: 2.2,
                   ),
                 ),
               ),

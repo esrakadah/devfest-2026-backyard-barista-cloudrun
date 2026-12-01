@@ -14,7 +14,7 @@ class DemoHiccupSlide extends FlutterDeckSlideWidget {
                 ? 'SAY\n'
                     '- Salon Wi-Fi kısa bir mola verdi; sorun değil, mimariyi tam bu an için kurduk.\n'
                     "- Hazır yerel sekmeye geçiyoruz: aynı kod, karar laptoptaki Gemma 4'ten veya 250 ms hazır paketten geliyor.\n"
-                    'NEXT  "Kaldığımız yerden devam edelim."'
+                    'NEXT  "Stage Navigator\'dan kaldığın slayta dön."'
                 : 'BEAT  [BACKUP] Konferans Wi-Fi Bağlantısı Kesildiğinde Cankurtaran Slaydı.\n'
                     'SAY   "Konferans Wi-Fi ağımız şu an 300 kişinin yüklenmesiyle kısa bir mola verdi; ama mimarimizi tam da bu an için tasarladık! Şimdi uygulamayı OFFLINE_MODE=true ile çalıştırıyorum: Gemini atlanıyor, kararı bu laptoptaki Gemma 4 veriyor, o da yetişmezse paketteki mock_responses.json devreye giriyor. 4 şehrin tamamında şaka testlerimize kesintisiz devam ediyoruz."\n'
                     'HOLD  Sakin kal, gülümse ve yerel sekmedeki çevrimdışı çalışan Flutter Web örneğine geç.\n'

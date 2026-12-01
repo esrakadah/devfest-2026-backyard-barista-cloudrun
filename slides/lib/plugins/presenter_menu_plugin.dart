@@ -458,6 +458,7 @@ class _ShortcutPanel extends StatelessWidget {
           ),
           _ShortcutRow(keyLabel: '.', action: isTurkishDeck ? 'Slayt listesi' : 'Slide navigation drawer'),
           _ShortcutRow(keyLabel: 'M', action: isTurkishDeck ? 'İşaretleyiciyi aç / kapat' : 'Toggle marker tool'),
+          if (isTurkishDeck) _ShortcutRow(keyLabel: 'B', action: 'Son slayttan Demo aksadı yedeğine geç'),
         ],
       ),
     );

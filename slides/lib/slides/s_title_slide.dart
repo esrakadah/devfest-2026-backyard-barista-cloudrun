@@ -315,38 +315,28 @@ class _IzmirCoverLayout extends StatelessWidget {
                   'Backyard Barista\non Cloud Run',
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: 78,
+                    fontSize: 80,
                     fontWeight: FontWeight.w800,
-                    height: 1.06,
+                    height: 1.05,
                     letterSpacing: -1.4,
                     color: DeckColors.offWhite,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
                 const Text(
-                  'AI ile yazdım, testler yeşildi. 850 kişilik salonda denedim, 5 gerçek hata buldum.',
+                  '112 yeşil test, 5 canlı üretim sınırı.',
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: 30,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 34,
+                    fontWeight: FontWeight.w700,
                     color: DeckColors.googleYellow,
                     height: 1.3,
                   ),
                 ),
-                const SizedBox(height: 12),
-                const Text(
-                  'AI Studio, Antigravity ve Flutter ile çok oyunculu AI kafe oyunu: üretimde işler değişince ne oluyor?',
-                  style: TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: 22,
-                    color: DeckColors.mutedText,
-                    height: 1.35,
-                  ),
-                ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 30),
                 Container(
-                  height: 2,
-                  width: 140,
+                  height: 3,
+                  width: 160,
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -358,27 +348,27 @@ class _IzmirCoverLayout extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 24),
                 const Text(
                   'Esra Kadah',
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: 28,
+                    fontSize: 30,
                     fontWeight: FontWeight.w700,
                     color: DeckColors.offWhite,
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'Tech Lead, Senior Flutter & AI Engineer · Antigua Mobile Berlin · esratech.com',
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.w500,
-                    color: DeckColors.mutedText,
+                    color: DeckColors.offWhite.withValues(alpha: 0.85),
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 20),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -387,16 +377,16 @@ class _IzmirCoverLayout extends StatelessWidget {
                       height: _badgeHeight,
                       semanticLabel: 'Google Developer Experts 2026, Dart-Flutter',
                     ),
-                    const SizedBox(width: 16),
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 4),
+                    const SizedBox(width: 18),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
                       child: Text(
-                        '* does not speak for Google',
+                        'Kendi görüşlerim, Google adına değil',
                         style: TextStyle(
                           fontFamily: DeckFonts.sans,
-                          fontSize: 15,
+                          fontSize: 18,
                           fontWeight: FontWeight.w500,
-                          color: DeckColors.mutedText,
+                          color: DeckColors.offWhite.withValues(alpha: 0.82),
                         ),
                       ),
                     ),

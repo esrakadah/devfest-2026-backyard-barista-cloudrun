@@ -11,13 +11,13 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/order-state-rule',
-            title: '14. Kural 2: kilitsiz async güvenliği',
+            title: '14. Kural 2: geçersiz async durum derlenemesin',
             steps: _stepCount,
             speakerNotes: 'SAY\n'
-                '- İkinci sınır, model mükemmel cevap verse bile uygulamanın kendi içinde bozulduğu yer: kilitsiz async yarışları.\n'
-                '- Eski sürümde `_isEvaluatingOrder`, `_trayGeneration` ve `_latestReview` ayrı üç değişkendi; `_advanceToNextCustomer` içinde sayaç artışı unutulunca önceki müşterinin 5 yıldızı yeni boş tepsiye yapışıyordu.\n'
-                '- Üç adımlı tabloda görüyorsunuz: `sealed class OrderState` ile üç geçerli hal dışında hiçbir kombinasyon derlenemiyor.\n'
-                'NEXT  "Buradaki asıl Dart derleyici inceliğini kodda görelim: `const` neden tehlikeli?"',
+                "- [STEP 1] Görev 3'te Servis Et'ten hemen sonra Sıradaki Müşteri'ye bastınız. Eski üç değişken bu beş satıra izin veriyordu: hangileri mantıksız?\n"
+                '- [CLICK -> STEP 2] Kod bu iki kırmızı satırı engellemiyordu; unutulan tek sıfırlama satırı yeni müşteriye beş yıldız basıyordu.\n'
+                '- [CLICK -> STEP 3] `sealed class OrderState` ile o iki satır artık derlenemez.\n'
+                'NEXT  "Buradaki sinsi Dart tuzağını kodda görelim: `const` neden tehlikeli?"',
           ),
         );
 
@@ -29,15 +29,12 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return SlideFrame(
           eyebrow: 'KURAL 2 / 5 · ASYNC CONCURRENCY',
-          title: 'Kilitsiz async güvenliği: geçersiz durum derlenemesin',
-          act: StoryAct.underTheHood,
+          title: 'Geçersiz async durum derlenemesin',
+          subtitle: '3 gevşek değişken yerine kapalı state makinesi',
+          act: StoryAct.realNumbers,
           child: FlutterDeckSlideStepsBuilder(
             builder: (context, stepNumber) => LessonPictureBody(
-              word: 'Sealed Lease',
-              definition: 'Kapalı durum tipi + benzersiz nesne referansı: geç gelen async cevap eski tepside düşer.',
               picture: OrderStateDiagram(step: OrderStateStep.fromStepNumber(stepNumber)),
-              advanced:
-                  'enum burada yetmez çünkü 1. siparişi 2. siparişten ayırt edemez; her servis kendi kimliğini taşımalıdır',
             ),
           ),
         );

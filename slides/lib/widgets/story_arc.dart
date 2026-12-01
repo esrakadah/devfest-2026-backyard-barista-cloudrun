@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 enum StoryAct {
   hook(isTurkishDeck ? (isWizardEdition ? 'DAVET' : 'GİRİŞ') : 'HOOK', DeckColors.googleYellow),
   tools(isTurkishDeck ? (isWizardEdition ? 'CANLI BÜYÜ' : 'OYUN') : 'TOOLS', DeckColors.halftoneBlue),
-  realNumbers(isTurkishDeck ? 'MODELİN CEVABI' : 'GERÇEK RAKAMLAR', DeckColors.googleRed),
-  underTheHood(isTurkishDeck ? 'UYGULAMANIN KENDİSİ' : 'UNDER THE HOOD', DeckColors.googleGreen),
+  realNumbers(isTurkishDeck ? 'AI VE DURUM' : 'GERÇEK RAKAMLAR', DeckColors.googleRed),
+  underTheHood(isTurkishDeck ? 'KALABALIK VE ÖLÇÜM' : 'UNDER THE HOOD', DeckColors.googleGreen),
   buildAndShip(isTurkishDeck ? 'KAPANIŞ' : 'BUILD & SHIP', DeckColors.googleBlue);
 
   const StoryAct(this.label, this.color);
@@ -33,6 +33,46 @@ class StoryArcStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isTurkishDeck && !isKonyaTheme) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final act in StoryAct.values) ...[
+            if (act.index > 0) const SizedBox(width: 6),
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: act.index <= current.index ? act.color : Colors.transparent,
+                border: Border.all(
+                  color: act.index <= current.index ? act.color : DeckColors.outlineLight,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(width: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              color: current.color,
+              borderRadius: BorderRadius.circular(_radius),
+            ),
+            child: Text(
+              '${current.index + 1}/5 · ${current.label}',
+              style: const TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.8,
+                color: DeckColors.navy,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

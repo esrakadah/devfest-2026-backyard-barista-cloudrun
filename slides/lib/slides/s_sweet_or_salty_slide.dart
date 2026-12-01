@@ -41,18 +41,26 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
           title: isTurkishDeck ? 'Hangisi şeker?' : 'Hangisi şeker? Which jar is the sugar?',
           act: StoryAct.hook,
           subtitle: isTurkishDeck
-              ? 'Biri tuz. Müşteriyi kimse uyarmıyor. Peki tuzu kim yakalayacak?'
+              ? 'Biri tuz. Arayüz uyarmıyor.'
               : 'One of them is salt. The screen will not warn you. Gemini will.',
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _PollJar(letter: 'A', assetFileName: 'sugar_jar.png', size: _jarSize),
+              Center(child: _PollJar(letter: 'A', assetFileName: 'sugar_jar.png', size: _jarSize)),
               SizedBox(width: _gap),
-              _PollJar(letter: 'B', assetFileName: 'salt_shaker.png', size: _jarSize),
-              SizedBox(width: _gap * 2),
+              Center(
+                child: _PollJar(
+                  letter: 'B',
+                  assetFileName: 'salt_shaker.png',
+                  size: _jarSize,
+                  tightenFraming: true,
+                ),
+              ),
+              SizedBox(width: _gap * 1.5),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Outcome(
                       assetFileName: 'customer_salty_disgusted.png',
@@ -61,7 +69,7 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
                       headline: isTurkishDeck
                           ? (isIzmirDeck ? "İzmir Bomba'ya tuz" : 'Baklavaya tuz')
                           : 'Salt in the baklava',
-                      verdict: 'tasteVerdict: "salty_sabotage"',
+                      verdict: isTurkishDeck ? null : 'tasteVerdict: "salty_sabotage"',
                       color: DeckColors.googleRed,
                     ),
                     SizedBox(height: _gap),
@@ -69,18 +77,24 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
                       assetFileName: 'customer_happy.png',
                       size: _faceSize,
                       stars: 5,
-                      headline: isTurkishDeck ? 'Şeker, sipariş edildiği gibi' : 'Sugar, as ordered',
-                      verdict: 'tasteVerdict: "sweet_perfection"',
+                      headline: isTurkishDeck ? 'Şeker, siparişteki gibi' : 'Sugar, as ordered',
+                      verdict: isTurkishDeck ? null : 'tasteVerdict: "sweet_perfection"',
                       color: DeckColors.googleGreen,
                     ),
-                    Spacer(),
-                    Text(
-                      isTurkishDeck ? 'Bir tepsi. Bir karar.' : 'One tray. One JSON verdict.',
-                      style: TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: DeckTypeScale.title,
-                        fontWeight: FontWeight.w700,
-                        color: DeckColors.onGroundAccent,
+                    SizedBox(height: _gap),
+                    DeckCard(
+                      padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+                      backgroundColor: DeckColors.surfaceElevated,
+                      borderColor: DeckColors.googleYellow,
+                      child: Text(
+                        isTurkishDeck ? 'Bir tepsi. Bir karar.' : 'One tray. One JSON verdict.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: DeckTypeScale.title,
+                          fontWeight: FontWeight.w700,
+                          color: DeckColors.onGroundAccent,
+                        ),
                       ),
                     ),
                     if (isKonyaTheme) SizedBox(height: _konyaSkylineClearance),
@@ -96,16 +110,24 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
 }
 
 class _PollJar extends StatelessWidget {
-  const _PollJar({required this.letter, required this.assetFileName, required this.size});
+  const _PollJar({
+    required this.letter,
+    required this.assetFileName,
+    required this.size,
+    this.tightenFraming = false,
+  });
 
   static const double _letterBadgeSize = 84;
 
   final String letter;
   final String assetFileName;
   final double size;
+  final bool tightenFraming;
 
   @override
   Widget build(BuildContext context) {
+    final scale = tightenFraming && isTurkishDeck ? 1.24 : 1.0;
+    final alignment = tightenFraming ? const Alignment(0, -0.35) : Alignment.center;
     return DeckCard(
       padding: const EdgeInsets.all(16),
       backgroundColor: DeckColors.surfaceElevated,
@@ -114,7 +136,15 @@ class _PollJar extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(14),
-            child: Image.asset('assets/cafe/$assetFileName', width: size, height: size * 1.2, fit: BoxFit.cover),
+            child: SizedBox(
+              width: size,
+              height: size * 1.2,
+              child: Transform.scale(
+                scale: scale,
+                alignment: alignment,
+                child: Image.asset('assets/cafe/$assetFileName', fit: BoxFit.cover),
+              ),
+            ),
           ),
           Positioned(
             left: 16,
@@ -157,19 +187,28 @@ class _Outcome extends StatelessWidget {
   final double size;
   final int stars;
   final String headline;
-  final String verdict;
+  final String? verdict;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     return DeckCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
+      backgroundColor: DeckColors.surfaceElevated,
       borderColor: color.withValues(alpha: 0.6),
       child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(14),
-            child: Image.asset('assets/cafe/$assetFileName', width: size, height: size, fit: BoxFit.cover),
+            child: SizedBox(
+              width: size,
+              height: size,
+              child: Transform.scale(
+                scale: isTurkishDeck ? 1.22 : 1.0,
+                alignment: const Alignment(0, -0.25),
+                child: Image.asset('assets/cafe/$assetFileName', fit: BoxFit.cover),
+              ),
+            ),
           ),
           const SizedBox(width: 24),
           Expanded(
@@ -196,11 +235,13 @@ class _Outcome extends StatelessWidget {
                     color: DeckColors.offWhite,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  verdict,
-                  style: TextStyle(fontFamily: DeckFonts.mono, fontSize: DeckTypeScale.code, color: color),
-                ),
+                if (verdict != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    verdict!,
+                    style: TextStyle(fontFamily: DeckFonts.mono, fontSize: DeckTypeScale.code, color: color),
+                  ),
+                ],
               ],
             ),
           ),
