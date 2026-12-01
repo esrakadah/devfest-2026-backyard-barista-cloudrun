@@ -14,7 +14,7 @@ void main() {
 
   DateTime fixedClock() => DateTime.utc(2026, 11, 20, 18);
 
-  const geminiProxyPath = '/api/gemini/generate';
+  const geminiProxyPath = '/api/judge';
   const localJudgeUrl = 'http://localhost:11434/api/chat';
   const rateLimitedStatus = 429;
   final gaziantepEdition = CityEditionController(remoteConfigCityCode: 'gaziantep').activeEdition;
@@ -23,18 +23,6 @@ void main() {
     IngredientsCatalog.findById('baklava')!,
     IngredientsCatalog.findById('sugar_jar')!,
   ];
-
-  String geminiBody(Map<String, dynamic> review) => jsonEncode(<String, dynamic>{
-        'candidates': <Map<String, dynamic>>[
-          <String, dynamic>{
-            'content': <String, dynamic>{
-              'parts': <Map<String, dynamic>>[
-                <String, dynamic>{'text': jsonEncode(review)},
-              ],
-            },
-          },
-        ],
-      });
 
   group('TasteVerdict', () {
     test('parses every value it can write', () {
@@ -55,7 +43,7 @@ void main() {
   });
 
   group('the verdict list cannot drift', () {
-    test('the Gemini and the local Gemma schema both allow exactly the model verdicts', () async {
+    test('the direct Gemini and the local Gemma schema both allow exactly the model verdicts', () async {
       final sentRequests = <http.Request>[];
       final judgeService = CafeJudgeService(
         clock: fixedClock,
@@ -63,7 +51,7 @@ void main() {
           sentRequests.add(request);
           return http.Response('Too Many Requests', rateLimitedStatus);
         }),
-        geminiProxyPath: geminiProxyPath,
+        geminiApiKey: 'direct-test-key',
         localJudgeUrl: localJudgeUrl,
       );
 
@@ -107,7 +95,7 @@ void main() {
         clock: fixedClock,
         httpClient: MockClient(
           (request) async => http.Response(
-            geminiBody(<String, dynamic>{
+            jsonEncode(<String, dynamic>{
               'ratingStars': 5,
               'tasteVerdict': 'sweet_perfction',
               'customerFace': 'happy',

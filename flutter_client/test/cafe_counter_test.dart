@@ -535,7 +535,7 @@ void main() {
     final judgeService = CafeJudgeService(
       clock: fixedClock,
       httpClient: MockClient((request) => pendingGeminiReply.future),
-      geminiProxyPath: '/api/gemini/generate',
+      geminiProxyPath: '/api/judge',
     );
 
     await tester.pumpWidget(

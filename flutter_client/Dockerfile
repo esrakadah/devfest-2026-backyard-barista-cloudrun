@@ -14,7 +14,7 @@ RUN flutter pub get && \
       --no-web-resources-cdn \
       --dart-define=DEFAULT_CITY=${DEFAULT_CITY} \
       --dart-define=GEMINI_MODEL=${GEMINI_MODEL} \
-      --dart-define=GEMINI_PROXY_PATH=/api/gemini/generate \
+      --dart-define=GEMINI_PROXY_PATH=/api/judge \
       --dart-define=LEADERBOARD_PROJECT=${LEADERBOARD_PROJECT} \
       --dart-define=LEADERBOARD_EVENT=${LEADERBOARD_EVENT}
 
@@ -28,6 +28,8 @@ RUN apk add --no-cache python3 && mkdir -p /opt/barista
 COPY --from=build /app/build/web /usr/share/nginx/html
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY nginx/15-gemini-key.envsh /docker-entrypoint.d/15-gemini-key.envsh
+COPY nginx/judge_bff.py /opt/barista/judge_bff.py
+COPY assets/editions/city_editions.json /opt/barista/city_editions.json
 COPY nginx/admin_api.py /opt/barista/admin_api.py
 COPY nginx/25-leaderboard-admin.sh /docker-entrypoint.d/25-leaderboard-admin.sh
 RUN chmod +x /docker-entrypoint.d/25-leaderboard-admin.sh

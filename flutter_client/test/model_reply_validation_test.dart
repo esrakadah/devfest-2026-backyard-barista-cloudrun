@@ -13,7 +13,7 @@ void main() {
 
   DateTime fixedClock() => DateTime.utc(2026, 11, 20, 18);
 
-  const geminiProxyPath = '/api/gemini/generate';
+  const geminiProxyPath = '/api/judge';
   const localJudgeUrl = 'http://localhost:11434/api/chat';
   const rateLimitedStatus = 429;
   const absurdTip = 999999;
@@ -54,20 +54,9 @@ void main() {
       );
 
   Future<CafeReview> judgeWithGeminiReply(Map<String, dynamic> reply, List<CafeIngredient> tray) {
-    final geminiBody = jsonEncode(<String, dynamic>{
-      'candidates': <Map<String, dynamic>>[
-        <String, dynamic>{
-          'content': <String, dynamic>{
-            'parts': <Map<String, dynamic>>[
-              <String, dynamic>{'text': jsonEncode(reply)},
-            ],
-          },
-        },
-      ],
-    });
     final judgeService = CafeJudgeService(
       clock: fixedClock,
-      httpClient: MockClient((request) async => utf8JsonResponse(geminiBody)),
+      httpClient: MockClient((request) async => utf8JsonResponse(jsonEncode(reply))),
       geminiProxyPath: geminiProxyPath,
     );
     return judgeService.evaluateOrder(selectedIngredients: tray, cityEdition: gaziantepEdition);

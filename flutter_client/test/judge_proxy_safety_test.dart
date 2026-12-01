@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:backyard_barista_cloudrun/config/city_edition_controller.dart';
@@ -16,7 +17,7 @@ void main() {
 
   DateTime fixedClock() => DateTime.utc(2026, 11, 20, 18);
 
-  const geminiProxyPath = '/api/gemini/generate';
+  const geminiProxyPath = '/api/judge';
   const localJudgeUrl = 'http://localhost:11434/api/chat';
   const rateLimitedStatus = 429;
   const justUnderGeminiLimit = Duration(seconds: 7);
@@ -48,21 +49,32 @@ void main() {
       await judgeService.evaluateOrder(selectedIngredients: sweetTray, cityEdition: gaziantepEdition);
 
       final headerNames = sentRequest.headers.keys.map((name) => name.toLowerCase());
+      final sentBody = jsonDecode(sentRequest.body) as Map<String, dynamic>;
       expect(sentRequest.url.path, geminiProxyPath);
+      expect(sentBody.keys.toSet(), <String>{'cityId', 'ingredientIds'});
+      expect(sentBody['cityId'], gaziantepEdition.editionId.code);
+      expect(sentBody['ingredientIds'], <String>['espresso', 'baklava', 'sugar_jar']);
+      expect(sentBody.containsKey('contents'), isFalse);
+      expect(sentBody.containsKey('prompt'), isFalse);
       expect(headerNames, isNot(contains('x-goog-api-key')));
       expect(sentRequest.headers.values, isNot(contains(compiledInKey)));
       expect(sentRequest.url.toString(), isNot(contains(compiledInKey)));
       expect(sentRequest.body, isNot(contains(compiledInKey)));
     });
 
-    test('the Cloud Run image is built without the key and nginx adds it per request', () {
+    test('the Cloud Run image uses the intent-only BFF without exposing GEMINI_API_KEY in nginx or build', () {
       final dockerfile = File('Dockerfile').readAsStringSync();
       final nginxTemplate = File('nginx/default.conf.template').readAsStringSync();
 
       expect(dockerfile, contains('--dart-define=GEMINI_PROXY_PATH=$geminiProxyPath'));
+      expect(dockerfile, contains('COPY nginx/judge_bff.py /opt/barista/judge_bff.py'));
+      expect(dockerfile, contains('COPY assets/editions/city_editions.json /opt/barista/city_editions.json'));
       expect(dockerfile, isNot(contains('GEMINI_API_KEY')));
       expect(nginxTemplate, contains('location = $geminiProxyPath'));
-      expect(nginxTemplate, contains(r'proxy_set_header x-goog-api-key "${GEMINI_API_KEY}";'));
+      expect(nginxTemplate, contains('proxy_pass http://127.0.0.1:8081;'));
+      expect(nginxTemplate, isNot(contains('/api/gemini/generate')));
+      expect(nginxTemplate, isNot(contains(r'${GEMINI_API_KEY}')));
+      expect(nginxTemplate, isNot(contains('x-goog-api-key')));
     });
   });
 

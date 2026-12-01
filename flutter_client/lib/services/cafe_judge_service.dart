@@ -1,12 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:backyard_barista_cloudrun/config/city_edition_controller.dart';
 import 'package:backyard_barista_cloudrun/data/ingredients_catalog.dart';
 import 'package:backyard_barista_cloudrun/models/cafe_review.dart';
+import 'package:backyard_barista_cloudrun/models/judge_outcome.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 const int _httpOkStatus = 200;
+const int _httpUnprocessableEntityStatus = 422;
+const int _httpTooManyRequestsStatus = 429;
+const int _httpGatewayTimeoutStatus = 504;
 const int _sweetBonusTipAmount = 40;
 const Duration _geminiRequestTimeout = Duration(seconds: 8);
 const Duration _offlineBundleLoadTimeout = Duration(milliseconds: 250);
@@ -41,8 +46,8 @@ final Map<String, dynamic> _localJudgeJsonSchema = <String, dynamic>{
 /// then a local Gemma 4 through Ollama when [localJudgeUrl] is set, and finally
 /// `assets/offline_fallback/mock_responses.json` when conference Wi-Fi drops.
 ///
-/// When [geminiProxyPath] is set (the Cloud Run image sets `/api/gemini/generate`), requests go to that
-/// same-origin nginx route, which adds the API key server-side, so the web build never contains the key.
+/// When [geminiProxyPath] is set (the Cloud Run image sets `/api/judge`), requests send only
+/// `{cityId, ingredientIds}` to the same-origin BFF, so prompt, schema, and API key stay on the server.
 ///
 /// [localJudgeUrl] (for example `http://localhost:11434/api/chat`) is meant for the stage laptop: Ollama
 /// accepts browser calls from a `localhost` origin and rejects the Cloud Run origin.
@@ -50,6 +55,7 @@ class CafeJudgeService {
   CafeJudgeService({
     required DateTime Function() clock,
     http.Client? httpClient,
+    JudgeCircuitBreaker? circuitBreaker,
     this.geminiApiKey = const String.fromEnvironment('GEMINI_API_KEY'),
     this.geminiModel = const String.fromEnvironment(
       'GEMINI_MODEL',
@@ -63,10 +69,12 @@ class CafeJudgeService {
       defaultValue: 'gemma4:12b-it-qat',
     ),
   })  : _clock = clock,
-        _httpClient = httpClient;
+        _httpClient = httpClient,
+        _circuitBreaker = circuitBreaker ?? JudgeCircuitBreaker(clock: clock);
 
   final DateTime Function() _clock;
   final http.Client? _httpClient;
+  final JudgeCircuitBreaker _circuitBreaker;
   final String geminiApiKey;
   final String geminiModel;
   final String geminiProxyPath;
@@ -75,6 +83,14 @@ class CafeJudgeService {
   final bool forceOfflineMode;
   final String localJudgeUrl;
   final String localJudgeModel;
+
+  JudgeAttemptResult? _lastCloudAttempt;
+
+  /// Circuit breaker governing cloud judge fallback under hall 429/timeout storms.
+  JudgeCircuitBreaker get circuitBreaker => _circuitBreaker;
+
+  /// Last typed outcome from the cloud tier (or circuit short-circuit), for observability and tests.
+  JudgeAttemptResult? get lastCloudAttempt => _lastCloudAttempt;
 
   bool get _usesServerSideProxy => geminiProxyPath.trim().isNotEmpty;
 
@@ -124,19 +140,20 @@ class CafeJudgeService {
     }
 
     if (!forceOfflineMode && (_usesServerSideProxy || geminiApiKey.trim().isNotEmpty)) {
-      final liveReview = await _tryCallGeminiStructuredJson(
-        selectedIngredients: selectedIngredients,
-        cityEdition: cityEdition,
-        containsSaltPrank: containsSaltPrank,
-        containsChiliPrank: containsChiliPrank,
-      );
-      if (liveReview != null &&
-          _verdictMatchesPranks(
-            liveReview,
-            containsSaltPrank: containsSaltPrank,
-            containsChiliPrank: containsChiliPrank,
-          )) {
-        return liveReview;
+      if (_circuitBreaker.shouldShortCircuit()) {
+        _lastCloudAttempt = JudgeAttemptCircuitOpen(retryAfter: _circuitBreaker.remainingCooldown);
+      } else {
+        final cloudAttempt = await _tryCallGeminiStructuredJson(
+          selectedIngredients: selectedIngredients,
+          cityEdition: cityEdition,
+          containsSaltPrank: containsSaltPrank,
+          containsChiliPrank: containsChiliPrank,
+        );
+        _circuitBreaker.recordOutcome(cloudAttempt);
+        _lastCloudAttempt = cloudAttempt;
+        if (cloudAttempt is JudgeAttemptSuccess) {
+          return cloudAttempt.review;
+        }
       }
     }
 
@@ -187,7 +204,7 @@ Write in $languageName only: headline at most 6 words, customerReaction one sent
 ''';
   }
 
-  Future<CafeReview?> _tryCallGeminiStructuredJson({
+  Future<JudgeAttemptResult> _tryCallGeminiStructuredJson({
     required List<CafeIngredient> selectedIngredients,
     required CityEditionConfig cityEdition,
     required bool containsSaltPrank,
@@ -198,60 +215,70 @@ Write in $languageName only: headline at most 6 words, customerReaction one sent
         : Uri.parse(
             'https://generativelanguage.googleapis.com/v1beta/models/$geminiModel:generateContent',
           );
-    final promptText = _buildJudgePrompt(
-      selectedIngredients: selectedIngredients,
-      cityEdition: cityEdition,
-      containsSaltPrank: containsSaltPrank,
-      containsChiliPrank: containsChiliPrank,
-    );
 
-    final requestBody = <String, dynamic>{
-      'contents': <Map<String, dynamic>>[
-        <String, dynamic>{
-          'parts': <Map<String, dynamic>>[
-            <String, dynamic>{'text': promptText},
-          ],
-        },
-      ],
-      'generationConfig': <String, dynamic>{
-        'responseMimeType': 'application/json',
-        'responseSchema': <String, dynamic>{
-          'type': 'OBJECT',
-          'properties': <String, dynamic>{
-            'ratingStars': <String, dynamic>{'type': 'INTEGER'},
-            'tasteVerdict': <String, dynamic>{
-              'type': 'STRING',
-              'format': 'enum',
-              'enum': TasteVerdict.modelJsonValues,
-            },
-            'customerFace': <String, dynamic>{
-              'type': 'STRING',
-              'format': 'enum',
-              'enum': CustomerFaceState.jsonValues,
-            },
-            'headline': <String, dynamic>{'type': 'STRING'},
-            'customerReaction': <String, dynamic>{'type': 'STRING'},
-            'cityBonusTip': <String, dynamic>{'type': 'INTEGER'},
+    final Map<String, dynamic> requestBody;
+    if (_usesServerSideProxy) {
+      requestBody = <String, dynamic>{
+        'cityId': cityEdition.editionId.code,
+        'ingredientIds': <String>[for (final ingredient in selectedIngredients) ingredient.id],
+      };
+    } else {
+      final promptText = _buildJudgePrompt(
+        selectedIngredients: selectedIngredients,
+        cityEdition: cityEdition,
+        containsSaltPrank: containsSaltPrank,
+        containsChiliPrank: containsChiliPrank,
+      );
+      requestBody = <String, dynamic>{
+        'contents': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'parts': <Map<String, dynamic>>[
+              <String, dynamic>{'text': promptText},
+            ],
           },
-          'required': <String>[
-            'ratingStars',
-            'tasteVerdict',
-            'customerFace',
-            'headline',
-            'customerReaction',
-            'cityBonusTip',
-          ],
+        ],
+        'generationConfig': <String, dynamic>{
+          'responseMimeType': 'application/json',
+          'thinkingConfig': <String, dynamic>{'thinkingLevel': 'MINIMAL'},
+          'responseSchema': <String, dynamic>{
+            'type': 'OBJECT',
+            'properties': <String, dynamic>{
+              'ratingStars': <String, dynamic>{'type': 'INTEGER'},
+              'tasteVerdict': <String, dynamic>{
+                'type': 'STRING',
+                'format': 'enum',
+                'enum': TasteVerdict.modelJsonValues,
+              },
+              'customerFace': <String, dynamic>{
+                'type': 'STRING',
+                'format': 'enum',
+                'enum': CustomerFaceState.jsonValues,
+              },
+              'headline': <String, dynamic>{'type': 'STRING'},
+              'customerReaction': <String, dynamic>{'type': 'STRING'},
+              'cityBonusTip': <String, dynamic>{'type': 'INTEGER'},
+            },
+            'required': <String>[
+              'ratingStars',
+              'tasteVerdict',
+              'customerFace',
+              'headline',
+              'customerReaction',
+              'cityBonusTip',
+            ],
+          },
         },
-      },
-    };
+      };
+    }
 
     final shouldCloseClient = _httpClient == null;
     final client = _httpClient ?? http.Client();
+    final stopwatch = Stopwatch()..start();
     try {
       final response = await client
           .post(
             endpointUri,
-            // The key travels in a header when calling Gemini directly, and is injected server-side in proxy mode.
+            // In proxy BFF mode the API key never leaves the Cloud Run container.
             headers: <String, String>{
               'Content-Type': 'application/json',
               if (!_usesServerSideProxy && geminiApiKey.trim().isNotEmpty) 'x-goog-api-key': geminiApiKey,
@@ -260,48 +287,95 @@ Write in $languageName only: headline at most 6 words, customerReaction one sent
           )
           .timeout(_geminiRequestTimeout);
 
+      if (response.statusCode == _httpTooManyRequestsStatus) {
+        return const JudgeAttemptRateLimited(statusCode: _httpTooManyRequestsStatus);
+      }
+      if (response.statusCode == _httpUnprocessableEntityStatus) {
+        return const JudgeAttemptGuardRejected(reason: 'server_guard_rejected');
+      }
+      if (response.statusCode == _httpGatewayTimeoutStatus) {
+        return const JudgeAttemptTimedOut(timeout: _geminiRequestTimeout);
+      }
       if (response.statusCode != _httpOkStatus) {
-        return null;
+        return JudgeAttemptTransportFailed(reason: 'http_${response.statusCode}');
       }
 
-      final payload = jsonDecode(response.body) as Map<String, dynamic>;
-      final candidates = payload['candidates'];
-      if (candidates is! List || candidates.isEmpty) {
-        return null;
+      final serverLatencyMs = int.tryParse(response.headers['x-judge-latency-ms'] ?? '');
+      final latency = serverLatencyMs != null ? Duration(milliseconds: serverLatencyMs) : stopwatch.elapsed;
+
+      final reviewJson =
+          _usesServerSideProxy ? _decodeJsonObject(response.body) : _extractDirectGeminiReviewJson(response.body);
+      if (reviewJson == null) {
+        return const JudgeAttemptSchemaInvalid(reason: 'invalid_json_payload');
       }
-      final firstCandidate = candidates.first;
-      if (firstCandidate is! Map<String, dynamic>) {
-        return null;
-      }
-      final contentNode = firstCandidate['content'];
-      if (contentNode is! Map<String, dynamic>) {
-        return null;
-      }
-      final partsNode = contentNode['parts'];
-      if (partsNode is! List || partsNode.isEmpty) {
-        return null;
-      }
-      final firstPart = partsNode.first;
-      if (firstPart is! Map<String, dynamic>) {
-        return null;
-      }
-      final rawJsonText = firstPart['text'] as String?;
-      if (rawJsonText == null || rawJsonText.isEmpty) {
-        return null;
-      }
-      final reviewJson = jsonDecode(rawJsonText) as Map<String, dynamic>;
-      return CafeReview.tryParse(
+
+      final parsedReview = CafeReview.tryParse(
         reviewJson,
         evaluatedAt: _clock(),
         source: JudgeSource.liveGemini,
       );
-    } on Object {
-      return null;
+      if (parsedReview == null) {
+        return const JudgeAttemptSchemaInvalid(reason: 'invalid_review_fields');
+      }
+
+      if (!_verdictMatchesPranks(
+        parsedReview,
+        containsSaltPrank: containsSaltPrank,
+        containsChiliPrank: containsChiliPrank,
+      )) {
+        return const JudgeAttemptGuardRejected(reason: 'client_guard_rejected');
+      }
+
+      return JudgeAttemptSuccess(review: parsedReview, latency: latency);
+    } on TimeoutException {
+      return const JudgeAttemptTimedOut(timeout: _geminiRequestTimeout);
+    } on FormatException {
+      return const JudgeAttemptSchemaInvalid(reason: 'malformed_json');
+    } on Object catch (error) {
+      return JudgeAttemptTransportFailed(reason: error.toString());
     } finally {
+      stopwatch.stop();
       if (shouldCloseClient) {
         client.close();
       }
     }
+  }
+
+  Map<String, dynamic>? _decodeJsonObject(String rawBody) {
+    final decoded = jsonDecode(rawBody);
+    return decoded is Map<String, dynamic> ? decoded : null;
+  }
+
+  Map<String, dynamic>? _extractDirectGeminiReviewJson(String rawBody) {
+    final payload = _decodeJsonObject(rawBody);
+    if (payload == null) {
+      return null;
+    }
+    final candidates = payload['candidates'];
+    if (candidates is! List || candidates.isEmpty) {
+      return null;
+    }
+    final firstCandidate = candidates.first;
+    if (firstCandidate is! Map<String, dynamic>) {
+      return null;
+    }
+    final contentNode = firstCandidate['content'];
+    if (contentNode is! Map<String, dynamic>) {
+      return null;
+    }
+    final partsNode = contentNode['parts'];
+    if (partsNode is! List || partsNode.isEmpty) {
+      return null;
+    }
+    final firstPart = partsNode.first;
+    if (firstPart is! Map<String, dynamic>) {
+      return null;
+    }
+    final rawJsonText = firstPart['text'] as String?;
+    if (rawJsonText == null || rawJsonText.isEmpty) {
+      return null;
+    }
+    return _decodeJsonObject(rawJsonText);
   }
 
   /// Ollama `/api/chat` with a JSON schema in `format`; thinking off keeps a warm verdict at 5-8.5 s instead of a minute.
