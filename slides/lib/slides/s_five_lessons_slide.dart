@@ -23,31 +23,31 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
   static const List<BoundaryItemData> _items = [
     BoundaryItemData(
       number: 1,
-      area: '1 · AI SINIRI',
+      area: 'AI SINIRI',
       question: 'Tuzlu Bomba + açık proxy: kararı kim verir?',
       color: DeckColors.googleRed,
     ),
     BoundaryItemData(
       number: 2,
-      area: '2 · ASYNC DURUM',
+      area: 'ASYNC DURUM',
       question: "Görev 3'te hızlı basışta eski kart neden yapışır?",
       color: DeckColors.googleBlue,
     ),
     BoundaryItemData(
       number: 3,
-      area: '3 · GÜVENLİK',
-      question: "Login yoksa DevTools'tan 99.999 puan nasıl kesilir?",
+      area: 'GÜVENLİK',
+      question: "Giriş yoksa DevTools'tan 99.999 puan nasıl kesilir?",
       color: DeckColors.googleGreen,
     ),
     BoundaryItemData(
       number: 4,
-      area: '4 · DAYANIKLILIK',
+      area: 'DAYANIKLILIK',
       question: "Görev 2'de rozet neden değişti? (850 telefon)",
       color: DeckColors.googleYellow,
     ),
     BoundaryItemData(
       number: 5,
-      area: '5 · EKONOMİ',
+      area: 'EKONOMİ',
       question: '3.581 çağrının faturası ve Wasm gerçeği',
       color: DeckColors.halftoneBlue,
     ),

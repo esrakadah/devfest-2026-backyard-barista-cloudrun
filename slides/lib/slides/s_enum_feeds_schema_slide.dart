@@ -1,4 +1,3 @@
-import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
 import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
 import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
@@ -6,7 +5,7 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Lesson 1, contract slide: ClosedListDiagram + compact 5-line fail-closed parser card.
+/// Lesson 1, contract slide: full-canvas ClosedListDiagram + fail-closed ProofStrip.
 class EnumFeedsSchemaSlide extends FlutterDeckSlideWidget {
   const EnumFeedsSchemaSlide({super.key})
       : super(
@@ -15,8 +14,8 @@ class EnumFeedsSchemaSlide extends FlutterDeckSlideWidget {
             title: '13. Kural 1, şema: tek kaynak ve fail-closed parser',
             speakerNotes: 'SAY\n'
                 '- BFF tek başına yetmez: modelin cevabı şema dışına çıkabiliyor.\n'
-                '- Üstte tek gerçek kaynak `TasteVerdict.modelJsonValues`: hem Python BFF hem yerel Gemma 4 şeması buradan beslenir.\n'
-                '- Altta fail-closed parser: model boş `{}` döndürürse `tryParse` null döner, sessizce 5 yıldıza tamamlamaz; bahşiş ise `clamp(0, 50)` ile sınırlıdır. A2UI 1.0 ile dinamik widget üretirken de temel aynı kapalı şema kilididir.\n'
+                '- Tek kaynak `TasteVerdict.modelJsonValues`: Dart Gemini ve yerel Gemma 4 şeması buradan beslenir, Python BFF ise aynı üç değeri `ALLOWED_VERDICTS` ile aynalar.\n'
+                '- Parser fail-closed çalışır: model boş `{}` döndürürse `tryParse` null döner, sessizce 5 yıldıza tamamlamaz; bahşiş `clamp(0, 50)` ile sınırlıdır.\n'
                 'NEXT  "Model cevabı sözleşmesini kilitledik. Peki model doğruyken uygulamanın kendi state\'i nasıl bozuluyor?"',
           ),
         );
@@ -33,24 +32,10 @@ class EnumFeedsSchemaSlide extends FlutterDeckSlideWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: ClosedListDiagram()),
-              SizedBox(height: 12),
-              LessonCodeCard(
-                expandBody: false,
-                fontSize: 23,
-                label: 'FAIL-CLOSED PARSER',
-                filePathLabel: 'cafe_review.dart',
-                accentColor: DeckColors.googleGreen,
-                lines: [
-                  CodeLine('if (verdict == null || face == null ||'),
-                  CodeLine('    ratingStars is! int || outOfRange)'),
-                  CodeLine.pointAt('  return null; // boş {} 5 yıldıza dönmez'),
-                  CodeLine('cityBonusTip: tip.clamp(0, maxCityBonusTip),'),
-                ],
-              ),
-              SizedBox(height: 12),
+              SizedBox(height: 16),
               ProofStrip(
-                testName: 'taste_verdict_test.dart + validation_test',
-                outcome: 'boş {} -> null · 0 şema drifti',
+                testName: 'taste_verdict_test.dart + model_reply_validation_test.dart',
+                outcome: 'boş {} -> null · 5 yıldıza tamamlama · bahşiş clamp(0, 50)',
               ),
             ],
           ),

@@ -14,7 +14,7 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
             speakerNotes: isTurkishDeck
                 ? 'SAY\n'
                     '- Şakayı model yazsın, kararı kodunuz versin.\n'
-                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Yedi dakikamız var, sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
+                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
                     'NEXT  "Q&A boyunca bu slaytta kal (yedek: Stage Navigator -> Demo aksadı)."'
                 : 'BEAT  Closing.\n'
                     'SAY   "My articles and how to reach me are behind this QR code. Thank you!"\n'
@@ -201,55 +201,23 @@ class _IzmirClosingLayout extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-                      child: Image.asset(
-                        'assets/images/esratech_qr.png',
-                        height: 168,
-                        filterQuality: FilterQuality.none,
-                        semanticLabel: 'esratech.com için QR kod',
-                      ),
-                    ),
-                    const SizedBox(width: 24),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'esratech.com QR',
-                            style: TextStyle(
-                              fontFamily: DeckFonts.sans,
-                              fontSize: DeckTypeScale.bodyLarge,
-                              fontWeight: FontWeight.w700,
-                              color: DeckColors.offWhite,
-                            ),
-                          ),
-                          SizedBox(height: 8),
-                          Text(
-                            'Esra Kadah · @esrakadah · Flutter & Dart GDE\nKendi görüşlerim · DevFest İzmir 2026',
-                            style: TextStyle(
-                              fontFamily: DeckFonts.sans,
-                              fontSize: DeckTypeScale.bodyMedium,
-                              color: DeckColors.mutedText,
-                            ),
-                          ),
-                          SizedBox(height: 6),
-                          Text(
-                            'Flutteristas · Flutter Berlin · Flutter Community AI Circle · GDG Cloud Berlin',
-                            style: TextStyle(
-                              fontFamily: DeckFonts.sans,
-                              fontSize: DeckTypeScale.bodySmall,
-                              fontWeight: FontWeight.w700,
-                              color: DeckColors.googleBlue,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                const Text(
+                  'Esra Kadah · @esrakadah · Flutter & Dart GDE\nKendi görüşlerim · DevFest İzmir 2026',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: DeckTypeScale.bodyMedium,
+                    color: DeckColors.mutedText,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Flutteristas · Flutter Berlin · Flutter Community AI Circle · GDG Cloud Berlin',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: DeckTypeScale.bodySmall,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.googleBlue,
+                  ),
                 ),
               ],
             ),
@@ -259,16 +227,46 @@ class _IzmirClosingLayout extends StatelessWidget {
             flex: 4,
             child: Center(
               child: Container(
+                padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: DeckColors.googleBlue.withValues(alpha: 0.45), width: 2),
+                  color: DeckColors.surfaceElevated,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.65), width: 2),
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/images/gdev_esra_profile.png',
-                  height: 760,
-                  fit: BoxFit.contain,
-                  semanticLabel: 'g.dev/esra profil ekran görüntüsü',
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                      child: Image.asset(
+                        'assets/images/esratech_qr.png',
+                        height: 390,
+                        filterQuality: FilterQuality.none,
+                        semanticLabel: 'esratech.com için QR kod',
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'esratech.com',
+                      style: TextStyle(
+                        fontFamily: DeckFonts.mono,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w700,
+                        color: DeckColors.googleYellow,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Slaytlar, makaleler ve tüm bağlantılar',
+                      style: TextStyle(
+                        fontFamily: DeckFonts.sans,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                        color: DeckColors.offWhite,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

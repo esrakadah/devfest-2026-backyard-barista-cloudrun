@@ -12,9 +12,9 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
             route: '/lesson-recap',
             title: '24. Beş kural, tek cevap',
             speakerNotes: 'SAY\n'
-                '- Beş mimari sınır tek ekranda: (1) Open Relay değil Intent-Only BFF ve tek kaynak şema, (2) non-const async lease ve write coalescing, (3) girişsiz Firestore anti-cheat ve Cloud Run sidecar, (4) tipli Circuit Breaker, NAT tek kova ve hibrit Gemma 4, (5) thinkingLevel ekonomisi ve gerçek Wasm ölçümü.\n'
-                '- Bütün bu mimari, 105 Dart ve 7 Python BFF testi sağdaki QR kodda açık kaynak.\n'
-                '- Açılıştaki sorunun net cevabı (3 sn bekle): tuzu kim yakalayacak, yapay zeka mı kod mu? Şakayı model yazar, kararı kodunuz verir.\n'
+                '- İlk üç kural: Intent-Only BFF ve tek şema, non-const async lease ve write coalescing, girişsiz Firestore anti-cheat ve sidecar.\n'
+                '- Son iki kural: tipli Circuit Breaker, NAT tek kova ve hibrit Gemma 4; üstüne MINIMAL thinking ve gerçek Wasm ölçümü.\n'
+                '- Bütün mimari 112 test ile sağdaki QR kodda açık kaynak. Şimdi tek soru: tuzu kim yakalar? Şakayı model yazar, kararı kodunuz verir.\n'
                 'NEXT  "Şimdi söz verdiğimiz podyum."',
           ),
         );

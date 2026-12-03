@@ -26,7 +26,7 @@ class CloudrunSidecarSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'KURAL 3 / 5 · CLOUD RUN SIDECAR',
-          title: "Tarayıcı silemez: reset 127.0.0.1 sidecar'da",
+          title: "Tarayıcı silemez: sıfırlama 127.0.0.1 sidecar'da",
           act: StoryAct.underTheHood,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

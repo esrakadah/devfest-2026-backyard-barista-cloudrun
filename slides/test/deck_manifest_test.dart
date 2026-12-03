@@ -30,10 +30,10 @@ const List<String> expectedWorkshopOrder = [
 /// Locked running order of the Turkish talk (`--dart-define=DECK_LANG=tr`): 26 main slides + 1 backup slide.
 const List<String> expectedTalkOrder = [
   '/title',
+  '/sweet-or-salty',
   '/about-me',
   '/tour-arc',
   '/today-plan',
-  '/sweet-or-salty',
   '/how-to-play',
   '/hall-plays',
   '/hall-leaderboard',

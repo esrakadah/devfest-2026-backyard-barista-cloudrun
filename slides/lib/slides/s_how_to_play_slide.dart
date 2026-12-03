@@ -14,7 +14,8 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
             title: '6. Oyun: üç adımda bir tepsi',
             speakerNotes: 'SAY\n'
                 "- Üç adım: tepsiyi diz, Servis Et'e bas, jüri kartını ve altındaki rozeti oku.\n"
-                '- Doğru tepsi 100 puan. [ALT-TAB: Canlı sekmede 1 tatlı + 1 tuzlu İzmir Bomba servis et -> ALT-TAB ile dön]\n'
+                '- Doğru tepsi 100 puan.\n'
+                '- [ALT-TAB: Canlı sekmede 1 tatlı + 1 tuzlu İzmir Bomba servis et -> ALT-TAB ile dön]\n'
                 'NEXT  "İki tepsiyi gördünüz. Şimdi QR ile sıra sizde!"',
           ),
         );

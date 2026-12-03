@@ -399,7 +399,7 @@ class ClosedListDiagram extends StatelessWidget {
 
   static const double _faceSize = 168;
   static const double _faceNameSize = 28;
-  static const double _faceValueSize = 17;
+  static const double _faceValueSize = 20;
   static const double _captionSize = 26;
   static const double _valueSize = 25;
   static const double _noteSize = 18;
@@ -469,7 +469,7 @@ class ClosedListDiagram extends StatelessWidget {
           flex: 7,
           child: DiagramPanel(
             label: 'MODELDEN GELEN KARAR',
-            tag: 'ÖNCE: KODDA 21 YERDE ELLE YAZILI METİN',
+            tag: 'TEK KAYNAK · FAIL-CLOSED',
             accentColor: DeckColors.googleYellow,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

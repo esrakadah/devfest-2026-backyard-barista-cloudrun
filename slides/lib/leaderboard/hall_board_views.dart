@@ -352,7 +352,121 @@ class _KonyaPrizesPhoto extends StatelessWidget {
   }
 }
 
-/// The three prizes, one row each, paired with the real prize photo.
+/// Izmir stage prize hero card (replaces Konya-badged prize photo with clean Dash + Izmir prizes).
+class _IzmirPrizesHero extends StatelessWidget {
+  const _IzmirPrizesHero({this.showPrizeRows = false});
+
+  final bool showPrizeRows;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.65), width: 1.8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: DeckColors.googleYellow.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.6)),
+                ),
+                child: const Text(
+                  'DEVFEST İZMİR · İLK 3 ÖDÜL',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.mono,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.googleYellow,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            flex: showPrizeRows ? 5 : 1,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  border: Border.all(color: DeckColors.googleYellow, width: 3),
+                ),
+                child: Image.asset(
+                  'assets/images/dash_original.png',
+                  fit: BoxFit.contain,
+                  semanticLabel: 'DevFest İzmir birincilik ödülü Dash',
+                ),
+              ),
+            ),
+          ),
+          if (showPrizeRows) ...[
+            const SizedBox(height: 12),
+            Expanded(
+              flex: 5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var index = 0; index < hallPrizes.length; index++) ...[
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: DeckColors.surfaceInset,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: hallPrizes[index].color.withValues(alpha: 0.45)),
+                        ),
+                        child: Row(
+                          children: [
+                            _PrizeVectorIcon(
+                              place: hallPrizes[index].place,
+                              color: hallPrizes[index].color,
+                              size: 32,
+                              fallback: hallPrizes[index].icon,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  '${hallPrizes[index].place}. ${hallPrizes[index].name}',
+                                  style: const TextStyle(
+                                    fontFamily: DeckFonts.sans,
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w700,
+                                    color: DeckColors.offWhite,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (index < hallPrizes.length - 1) const SizedBox(height: 8),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The three prizes, one row each, paired with the real prize photo (or Dash hero on Izmir).
 class HallPrizeList extends StatelessWidget {
   const HallPrizeList({super.key});
 
@@ -365,7 +479,10 @@ class HallPrizeList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Expanded(flex: 6, child: _KonyaPrizesPhoto(fit: BoxFit.contain)),
+        const Expanded(
+          flex: 6,
+          child: isIzmirDeck ? _IzmirPrizesHero() : _KonyaPrizesPhoto(fit: BoxFit.contain),
+        ),
         const SizedBox(height: 10),
         Expanded(
           flex: 5,
@@ -461,11 +578,14 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
   }
 
   /// A board that was never frozen is read once more, so the podium is not older than the game.
+  /// Never permanently freeze an empty board after a failed network read so stage Wi-Fi recovery works.
   Future<void> _freezeLatestStanding() async {
     if (!_board.isFrozen) {
       await _board.refresh();
     }
-    _board.freeze();
+    if (_board.entries.isNotEmpty || (_board.hasAnswer && !_board.isLastFetchFailed)) {
+      _board.freeze();
+    }
   }
 
   @override
@@ -483,10 +603,43 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
             Expanded(child: _step(place: 3, flex: _thirdPlaceFlex)),
           ],
         );
+        final canRetry = !_board.isFrozen && _board.isLastFetchFailed && _board.entries.isEmpty;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(flex: 8, child: podiumRow),
+            Expanded(
+              flex: 8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: podiumRow),
+                  if (canRetry) ...[
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        key: const ValueKey<String>('podium-retry-button'),
+                        onPressed: () => unawaited(_freezeLatestStanding()),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: DeckColors.googleYellow,
+                          side: BorderSide(color: DeckColors.googleYellow.withValues(alpha: 0.7)),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        ),
+                        icon: const Icon(Icons.refresh_rounded, size: 20),
+                        label: Text(
+                          _board.isLastFetchFailed ? 'Bağlantı koptu · Yeniden dene' : 'Skorları yenile',
+                          style: const TextStyle(
+                            fontFamily: DeckFonts.sans,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
             const SizedBox(width: _gap),
             const Expanded(
               flex: 4,
@@ -494,7 +647,7 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
                 label: 'HEDİYELER',
                 tag: 'SAHNEDE',
                 accentColor: DeckColors.googleYellow,
-                child: _KonyaPrizesPhoto(fit: BoxFit.contain),
+                child: isIzmirDeck ? _IzmirPrizesHero(showPrizeRows: true) : _KonyaPrizesPhoto(fit: BoxFit.contain),
               ),
             ),
           ],

@@ -10,7 +10,7 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/about-me',
-            title: '2. Merhaba, ben Esra',
+            title: '3. Merhaba, ben Esra',
             speakerNotes: 'SAY\n'
                 "- Berlin'de Antigua Mobile'da Tech Lead'im, Flutter ve Dart GDE'yim, Flutter Design Patterns and Best Practices kitabının yazarlarındanım.\n"
                 '- Flutteristas, Flutter Berlin, Flutter Community AI Circle ve GDG Cloud Berlin topluluklarını yürütüyorum.\n'

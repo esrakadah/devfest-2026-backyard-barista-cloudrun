@@ -52,7 +52,7 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
               lines: [
                 CodeLine('ALLOWED = frozenset({"cityId","ingredientIds"})'),
                 CodeLine('if not set(payload).issubset(ALLOWED):'),
-                CodeLine('  return 400, {"error": "invalid_schema"}'),
+                CodeLine('  return 400, "invalid_request_schema"'),
                 CodeLine.pointAt('if guarded is None: return 422, GUARD_ERR'),
                 CodeLine.comment('# 78 B istek + X-Judge-Latency-Ms'),
               ],
@@ -86,7 +86,7 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
             ),
             proof: ProofStrip(
               testName: 'test_judge_bff.py · 7/7',
-              outcome: 'serbest prompt 400 · tuz hatası 422',
+              outcome: 'allowlist + sunucu guard kontratı yeşil',
             ),
           ),
         );

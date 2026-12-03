@@ -28,7 +28,7 @@ class FallbackRuleSlide extends FlutterDeckSlideWidget {
     ('TimedOut (8 sn)', 'Devreyi açar', DeckColors.googleYellow),
     ('GuardRejected (422)', 'Açmaz', DeckColors.googleBlue),
     ('SchemaInvalid', 'Açmaz', DeckColors.googleBlue),
-    ('NetworkError', 'Ağ kesintisi', DeckColors.googleRed),
+    ('TransportFailed', 'Açmaz', DeckColors.googleRed),
     ('CircuitOpen (0 ms)', 'HTTP atlar', DeckColors.googleRed),
   ];
 
@@ -68,7 +68,9 @@ class FallbackRuleSlide extends FlutterDeckSlideWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
+              const _FallbackLadderStrip(),
+              const SizedBox(height: 12),
               const ProofStrip(
                 testName: 'judge_circuit_breaker_test.dart · 5/5',
                 outcome: '3. istekte 0 HTTP · 30 sn half-open',
@@ -77,6 +79,38 @@ class FallbackRuleSlide extends FlutterDeckSlideWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _FallbackLadderStrip extends StatelessWidget {
+  const _FallbackLadderStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.55)),
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          PillTag(label: 'A · Canlı Gemini (8 sn)'),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Icon(Icons.arrow_forward_rounded, color: DeckColors.googleYellow, size: 22),
+          ),
+          PillTag(label: 'B · Yerel Gemma 4 (15 sn)', color: DeckColors.googleGreen),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Icon(Icons.arrow_forward_rounded, color: DeckColors.googleYellow, size: 22),
+          ),
+          PillTag(label: 'C · Yerel JSON (250 ms)', color: DeckColors.googleYellow),
+        ],
+      ),
     );
   }
 }

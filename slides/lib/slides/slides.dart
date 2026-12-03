@@ -111,10 +111,10 @@ const List<FlutterDeckSlideWidget> workshopMainSlides = [
 /// recap, podium, and Q&A.
 const List<FlutterDeckSlideWidget> talkMainSlides = [
   TitleSlide(),
+  SweetOrSaltySlide(),
   AboutMeSlide(),
   TourArcSlide(),
   TodayPlanSlide(),
-  SweetOrSaltySlide(),
   HowToPlaySlide(),
   HallPlaysSlide(),
   HallLeaderboardSlide(),

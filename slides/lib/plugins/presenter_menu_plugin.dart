@@ -4,6 +4,7 @@ import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
 /// A jump target in the presenter menu.
@@ -87,12 +88,13 @@ const List<PresenterSection> workshopPresenterSections = [
 /// and the backup slide.
 const List<PresenterSection> talkPresenterSections = [
   PresenterSection(icon: Icons.title, label: '1. Başlık', route: '/title'),
-  PresenterSection(icon: Icons.person, label: '2. Merhaba, ben Esra', route: '/about-me'),
-  PresenterSection(icon: Icons.route, label: '3. Dört sahneden beş kural', route: '/tour-arc'),
-  PresenterSection(icon: Icons.how_to_vote, label: '5. Açılış: hangisi şeker?', route: '/sweet-or-salty'),
+  PresenterSection(icon: Icons.how_to_vote, label: '2. Açılış: hangisi şeker?', route: '/sweet-or-salty'),
+  PresenterSection(icon: Icons.person, label: '3. Merhaba, ben Esra', route: '/about-me'),
+  PresenterSection(icon: Icons.route, label: '4. Beş durak, beş canlı sınır', route: '/tour-arc'),
+  PresenterSection(icon: Icons.timer, label: '5. Bugün: kırk dakika', route: '/today-plan'),
   PresenterSection(icon: Icons.qr_code_2, label: '7. Salon oynuyor (QR)', route: '/hall-plays', highlighted: true),
   PresenterSection(icon: Icons.leaderboard, label: '8. Skor tablosu', route: '/hall-leaderboard'),
-  PresenterSection(icon: Icons.auto_awesome, label: '9. Bu oyun nasıl yazıldı', route: '/how-it-was-built'),
+  PresenterSection(icon: Icons.auto_awesome, label: '9. 4 araç, 112 yeşil test', route: '/how-it-was-built'),
   PresenterSection(icon: Icons.security, label: '11. Kural 1: Intent-Only BFF', route: '/guard-rule'),
   PresenterSection(icon: Icons.sync_lock, label: '14. Kural 2: kilitsiz async', route: '/order-state-rule'),
   PresenterSection(icon: Icons.shield, label: '17. Kural 3: girişsiz anti-cheat', route: '/zero-auth-anticheat'),
@@ -119,9 +121,62 @@ const List<PresenterSection> talkPresenterSections = [
 /// [deckSlides]; `deck_manifest_test.dart` asserts it.
 const List<PresenterSection> presenterSections = isTurkishDeck ? talkPresenterSections : workshopPresenterSections;
 
-/// Quick jumps across the talk sections, the keyboard cheat sheet and an on-stage talk timer.
+/// Quick jumps across the talk sections, the keyboard cheat sheet, an on-stage talk timer, and the
+/// guarded clicker/backup shortcut wrapper across both the main deck and Presenter View.
 class PresenterMenuPlugin extends FlutterDeckPlugin {
   PresenterMenuPlugin() : super();
+
+  static int? _lastReturnSlideNumber;
+  FlutterDeck? _flutterDeck;
+  bool _isHelpDialogOpen = false;
+
+  /// Toggles between `/demo-hiccup` and the slide the speaker came from.
+  static void toggleBackupSlide(FlutterDeck deck) {
+    final backupSlide = slideNumberForRoute('/demo-hiccup');
+    if (backupSlide == null) return;
+    if (deck.slideNumber == backupSlide) {
+      final target = _lastReturnSlideNumber;
+      _lastReturnSlideNumber = null;
+      deck.goToSlide(target != null && target != backupSlide ? target : 1);
+      return;
+    }
+    _lastReturnSlideNumber = deck.slideNumber;
+    deck.goToSlide(backupSlide);
+  }
+
+  /// Returns from `/demo-hiccup` to the saved slide (or Slide 1 when opened directly).
+  static void returnFromBackup(FlutterDeck deck) {
+    final backupSlide = slideNumberForRoute('/demo-hiccup');
+    final target = _lastReturnSlideNumber;
+    _lastReturnSlideNumber = null;
+    deck.goToSlide(target != null && target != backupSlide ? target : 1);
+  }
+
+  @override
+  void init(FlutterDeck flutterDeck) {
+    _flutterDeck = flutterDeck;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    final deck = _flutterDeck;
+    if (!isTurkishDeck || deck == null) {
+      return child;
+    }
+    return _TalkControlsWrapper(plugin: this, deck: deck, child: child);
+  }
+
+  Future<void> _openHelpDialog(BuildContext context, FlutterDeck deck) async {
+    _isHelpDialogOpen = true;
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => PresenterHelpDialog(deck: deck),
+      );
+    } finally {
+      _isHelpDialogOpen = false;
+    }
+  }
 
   @override
   List<Widget> buildControls(BuildContext context, FlutterDeckPluginMenuItemBuilder menuItemBuilder) {
@@ -132,16 +187,64 @@ class PresenterMenuPlugin extends FlutterDeckPlugin {
         icon: const Icon(Icons.navigation, color: DeckColors.googleYellow),
         onPressed: () {
           final deck = context.flutterDeck;
-          unawaited(
-            showDialog<void>(
-              context: context,
-              builder: (dialogContext) => PresenterHelpDialog(deck: deck),
-            ),
-          );
+          unawaited(_openHelpDialog(context, deck));
         },
       ),
     ];
   }
+}
+
+class _TalkControlsWrapper extends StatefulWidget {
+  const _TalkControlsWrapper({required this.plugin, required this.deck, required this.child});
+
+  final PresenterMenuPlugin plugin;
+  final FlutterDeck deck;
+  final Widget child;
+
+  @override
+  State<_TalkControlsWrapper> createState() => _TalkControlsWrapperState();
+}
+
+class _TalkControlsWrapperState extends State<_TalkControlsWrapper> {
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_handleKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handleKey);
+    super.dispose();
+  }
+
+  bool _handleKey(KeyEvent event) {
+    if (!mounted || event is! KeyDownEvent) {
+      return false;
+    }
+    final keyboard = HardwareKeyboard.instance;
+    if (keyboard.isControlPressed || keyboard.isMetaPressed || keyboard.isAltPressed) {
+      return false;
+    }
+    if (widget.plugin._isHelpDialogOpen || widget.deck.markerNotifier.enabled) {
+      return false;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.pageDown || event.logicalKey == LogicalKeyboardKey.arrowRight) {
+      final totalSteps = widget.deck.configuration.steps;
+      if (widget.deck.slideNumber < mainSlides.length || widget.deck.stepNumber < totalSteps) {
+        widget.deck.next();
+      }
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyB) {
+      PresenterMenuPlugin.toggleBackupSlide(widget.deck);
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The on-stage cheat sheet and rapid navigation modal.
@@ -221,83 +324,90 @@ class _PresenterHelpDialogState extends State<PresenterHelpDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final maxDialogHeight = MediaQuery.sizeOf(context).height * 0.85;
     return Dialog(
       backgroundColor: DeckColors.navy,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(_cornerRadius),
         side: const BorderSide(color: DeckColors.googleBlue, width: _borderWidth),
       ),
-      child: Container(
-        width: _dialogWidth,
-        padding: const EdgeInsets.all(_dialogPadding),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.headset_mic, color: DeckColors.googleYellow, size: _iconSize),
-                const SizedBox(width: _labelGap),
-                const Text(
-                  'Stage Navigator · Backyard Barista',
-                  style: TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: _titleSize,
-                    fontWeight: FontWeight.bold,
-                    color: DeckColors.offWhite,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: _dialogWidth, maxHeight: maxDialogHeight),
+        child: Padding(
+          padding: const EdgeInsets.all(_dialogPadding),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.headset_mic, color: DeckColors.googleYellow, size: _iconSize),
+                  const SizedBox(width: _labelGap),
+                  const Text(
+                    'Stage Navigator · Backyard Barista',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: _titleSize,
+                      fontWeight: FontWeight.bold,
+                      color: DeckColors.offWhite,
+                    ),
                   ),
-                ),
-                const Spacer(),
-                _TimerBadge(
-                  elapsed: _formatElapsed(),
-                  running: _talkStopwatch.isRunning,
-                  onToggle: _toggleTimer,
-                  onReset: () => setState(_talkStopwatch.reset),
-                  iconSize: _timerIconSize,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close, color: DeckColors.mutedText),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: _sectionGap),
-            const Divider(color: DeckColors.outline, height: 1),
-            const SizedBox(height: _sectionGap),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
+                  const Spacer(),
+                  _TimerBadge(
+                    elapsed: _formatElapsed(),
+                    running: _talkStopwatch.isRunning,
+                    onToggle: _toggleTimer,
+                    onReset: () => setState(_talkStopwatch.reset),
+                    iconSize: _timerIconSize,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: DeckColors.mutedText),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: _sectionGap),
+              const Divider(color: DeckColors.outline, height: 1),
+              const SizedBox(height: _sectionGap),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        isTurkishDeck ? 'KONUŞMA BÖLÜMLERİ' : 'WORKSHOP & VIBE LOUNGE SECTIONS',
-                        style: _labelStyle(DeckColors.halftoneBlue),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isTurkishDeck ? 'KONUŞMA BÖLÜMLERİ' : 'WORKSHOP & VIBE LOUNGE SECTIONS',
+                              style: _labelStyle(DeckColors.halftoneBlue),
+                            ),
+                            const SizedBox(height: _labelGap),
+                            for (final section in presenterSections)
+                              _SectionButton(section: section, onPressed: () => _jumpTo(section.route)),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: _labelGap),
-                      for (final section in presenterSections)
-                        _SectionButton(section: section, onPressed: () => _jumpTo(section.route)),
+                      const SizedBox(width: _columnGap),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isTurkishDeck ? 'KLAVYE KISAYOLLARI' : 'KEYBOARD CHEAT SHEET',
+                              style: _labelStyle(DeckColors.halftonePink),
+                            ),
+                            const SizedBox(height: _labelGap),
+                            const _ShortcutPanel(),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(width: _columnGap),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        isTurkishDeck ? 'KLAVYE KISAYOLLARI' : 'KEYBOARD CHEAT SHEET',
-                        style: _labelStyle(DeckColors.halftonePink),
-                      ),
-                      const SizedBox(height: _labelGap),
-                      const _ShortcutPanel(),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -458,7 +568,8 @@ class _ShortcutPanel extends StatelessWidget {
           ),
           _ShortcutRow(keyLabel: '.', action: isTurkishDeck ? 'Slayt listesi' : 'Slide navigation drawer'),
           _ShortcutRow(keyLabel: 'M', action: isTurkishDeck ? 'İşaretleyiciyi aç / kapat' : 'Toggle marker tool'),
-          if (isTurkishDeck) _ShortcutRow(keyLabel: 'B', action: 'Son slayttan Demo aksadı yedeğine geç'),
+          if (isTurkishDeck)
+            _ShortcutRow(keyLabel: 'B', action: 'Herhangi slayttan Demo aksadı yedeğine geç / geri dön'),
         ],
       ),
     );

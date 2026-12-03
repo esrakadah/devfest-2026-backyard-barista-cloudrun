@@ -11,12 +11,12 @@ class TourArcSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/tour-arc',
-            title: '3. Beş durak, beş prod sınırı',
+            title: '4. Beş durak, beş canlı sınır',
             speakerNotes: 'SAY\n'
                 '- Bu oyun tek gecelik bir demo değil: Berlin ile başlayan DevFest turunun beşinci durağı.\n'
                 "- Her sahne yeni bir sınır gösterdi: Antep atölyesi, ardından Konya'da 850 kişilik salonda 3.581 canlı Gemini çağrısı ve dakikada 341 istek zirvesi.\n"
-                "- Geçen hafta Eskişehir'deki prod derslerinden sonra bugün İzmir'de bu dört sahnenin özünü, beş kurala indirdik.\n"
-                'NEXT  "Bugünkü kırk dakikayı üç parçaya böldük."',
+                "- Geçen hafta Eskişehir'deki canlı derslerden sonra bugün İzmir'de bu dört sahnenin özünü, beş kurala indirdik.\n"
+                'NEXT  "Bugünkü kırk dakikamızı şöyle böldük."',
           ),
         );
 
@@ -46,7 +46,7 @@ class TourArcSlide extends FlutterDeckSlideWidget {
     TourStopData(
       city: 'Eskişehir',
       date: '29 KAS',
-      roleLine: 'Prod analizi',
+      roleLine: 'Canlı analiz',
       metricLine: 'Yeşil test, 5 hata',
       color: DeckColors.halftoneBlue,
     ),
@@ -66,7 +66,7 @@ class TourArcSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'DEVFEST 2026 · BEŞ DURAK',
-          title: 'Beş durak, beş prod sınırı',
+          title: 'Beş durak, beş canlı sınır',
           act: StoryAct.hook,
           child: Center(child: TourMilestoneTrack(stops: _stops)),
         );

@@ -34,42 +34,13 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _CompactHeroStat(
-                      tag: 'ÖN FİLTRE · DART',
-                      value: '0 çağrı',
-                      caption: "Eksik tepsi saf Dart'ta",
-                      color: DeckColors.googleGreen,
-                    ),
-                  ),
-                  SizedBox(width: _gap),
-                  Expanded(
-                    child: _CompactHeroStat(
-                      tag: 'STATELESS · 78 B',
-                      value: '322 token',
-                      caption: 'MINIMAL thinking · 3.581 = 1,15M',
-                      color: DeckColors.googleYellow,
-                    ),
-                  ),
-                  SizedBox(width: _gap),
-                  Expanded(
-                    child: _CompactHeroStat(
-                      tag: 'IMPLICIT CACHE 2026',
-                      value: '4.096+ eşik',
-                      caption: 'Sabit öneki başa al (%75-95 indirim)',
-                      color: DeckColors.googleBlue,
-                    ),
-                  ),
-                ],
-              ),
+              _TokenRuleBanner(),
               SizedBox(height: _gap),
               Expanded(child: TokenCacheScaleChart()),
               SizedBox(height: _gap),
               ProofStrip(
-                testName: 'tray_request_test.dart',
-                outcome: 'dizmede 0, serviste 1 çağrı',
+                testName: 'cafe_counter_test.dart',
+                outcome: 'dizmede 0 çağrı · serviste 1 çağrı (322 tok · MINIMAL)',
               ),
             ],
           ),
@@ -79,52 +50,31 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
   }
 }
 
-class _CompactHeroStat extends StatelessWidget {
-  const _CompactHeroStat({
-    required this.tag,
-    required this.value,
-    required this.caption,
-    required this.color,
-  });
-
-  final String tag;
-  final String value;
-  final String caption;
-  final Color color;
+class _TokenRuleBanner extends StatelessWidget {
+  const _TokenRuleBanner();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
       decoration: BoxDecoration(
         color: DeckColors.surfaceElevated,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.55), width: 1.6),
+        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.65), width: 1.6),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+      child: const Row(
         children: [
-          DeckBadge(label: tag, color: color),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: TextStyle(
-              fontFamily: DeckFonts.mono,
-              fontSize: 44,
-              fontWeight: FontWeight.w700,
-              color: color,
-              height: 1.05,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            caption,
-            style: const TextStyle(
-              fontFamily: DeckFonts.sans,
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-              color: DeckColors.offWhite,
+          PillTag(label: 'KARAR KURALI', color: DeckColors.googleYellow, icon: Icons.payments_rounded),
+          SizedBox(width: 18),
+          Expanded(
+            child: Text(
+              "Önce gereksiz çağrıyı Dart'ta kes (0 tok); kısa 322 tok istekte cache zorlama, 4.096+ tok olunca sabit öneki başa al.",
+              style: TextStyle(
+                fontFamily: DeckFonts.sans,
+                fontSize: 25,
+                fontWeight: FontWeight.w700,
+                color: DeckColors.offWhite,
+              ),
             ),
           ),
         ],

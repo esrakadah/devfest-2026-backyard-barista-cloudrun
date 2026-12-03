@@ -4,18 +4,18 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Proportional 40-minute agenda map: 5 min live game, 21 min tech, 10 min podium + Q&A.
+/// Proportional 40-minute agenda map: 4m opening + 6m live game + 19m tech + 11m podium & Q&A.
 class TodayPlanSlide extends FlutterDeckSlideWidget {
   const TodayPlanSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/today-plan',
-            title: '4. Bugün: üç parça, kırk dakika',
+            title: '5. Bugün: kırk dakika',
             speakerNotes: 'SAY\n'
-                '- Kırk dakikamız üç parça: önce beş dakika telefonunuzla canlı oynuyorsunuz, ilk üçe ödül var.\n'
-                '- İkinci parça yirmi bir dakika: doğrudan koda dalıp bu oyunda bulduğum beş sınırı ve beş kuralı açıyoruz; arada laptopta yerel Gemma 4 çalışacak.\n'
-                '- Son on dakika: üç dakika podyum ve ödüller, ardından yedi dakika soru-cevap.\n'
-                'NEXT  "Oyuna geçmeden önce salonla tek bir soru oynayalım."',
+                '- Kırk dakikamızı net böldük: dört dakika açılıştayız, hemen ardından altı dakika iki demo ve telefonla canlı oyun var.\n'
+                '- İkinci bölüm on dokuz dakika: doğrudan koda dalıp beş canlı sınırı açıyoruz; arada laptopta yerel Gemma 4 çalışacak.\n'
+                '- Son on bir dakika: dört dakika özet ve ödül podyumu, ardından yedi dakika soru-cevap.\n'
+                'NEXT  "Hemen oyuna geçelim: kural üç adım."',
           ),
         );
 
@@ -35,11 +35,12 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
             children: [
               RoundTimelineBar(
                 rounds: [
-                  (label: '1 · OYUN', minutes: 5, color: DeckColors.googleGreen),
-                  (label: '2 · 5 KURAL + GEMMA', minutes: 21, color: DeckColors.googleYellow),
-                  (label: '3 · PODYUM + S&C', minutes: 10, color: DeckColors.googleBlue),
+                  (label: 'AÇILIŞ', minutes: 4, color: DeckColors.halftoneBlue),
+                  (label: '1 · OYUN', minutes: 6, color: DeckColors.googleGreen),
+                  (label: '2 · 5 KURAL + GEMMA', minutes: 19, color: DeckColors.googleYellow),
+                  (label: '3 · PODYUM + S&C', minutes: 11, color: DeckColors.googleBlue),
                 ],
-                captionText: '4 dk açılış + 5 dk canlı oyun + 21 dk mimari + 10 dk podyum ve sorular',
+                captionText: '4 dk açılış + 6 dk canlı oyun + 19 dk 5 kural & Gemma + 11 dk podyum & sorular = 40 dk',
               ),
               SizedBox(height: _gap),
               Expanded(
@@ -48,19 +49,19 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
                   children: [
                     Expanded(
                       child: _HorizontalPartStrip(
-                        badge: '1 · 5 DK',
+                        badge: '1 · 6 DK',
                         icon: Icons.sports_esports_rounded,
                         title: 'Canlı oyun',
-                        scope: "QR ile katıl · İlk 3'e ödül",
+                        scope: "2 örnek + 3 dk QR yarışı · İlk 3'e ödül",
                         accentColor: DeckColors.googleGreen,
                       ),
                     ),
                     SizedBox(height: 14),
                     Expanded(
                       child: _HorizontalPartStrip(
-                        badge: '2 · 21 DK',
+                        badge: '2 · 19 DK',
                         icon: Icons.rule_rounded,
-                        title: 'Beş prod kuralı',
+                        title: 'Beş canlı mimari kural',
                         scope: 'Kod + yerel Gemma 4',
                         accentColor: DeckColors.googleYellow,
                       ),
@@ -68,10 +69,10 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
                     SizedBox(height: 14),
                     Expanded(
                       child: _HorizontalPartStrip(
-                        badge: '3 · 10 DK',
+                        badge: '3 · 11 DK',
                         icon: Icons.emoji_events_rounded,
                         title: 'Podyum ve S&C',
-                        scope: 'Ödül (3 dk) + Soru-cevap (7 dk)',
+                        scope: 'Özet & ödül (4 dk) + Soru-cevap (7 dk)',
                         accentColor: DeckColors.googleBlue,
                         trailingPills: ['Dash', 'Gözlük', 'Sticker'],
                       ),

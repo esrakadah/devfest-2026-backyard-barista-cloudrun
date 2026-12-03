@@ -789,7 +789,7 @@ class _HeapPainter extends CustomPainter {
       );
 
       final resultRect = Rect.fromLTWH(size.width - 210, size.height * 0.30, 200, 68);
-      _drawBox(canvas, resultRect, 'BAYAT CEVAP\nYAZILIR!', accent, bold: true);
+      _drawBox(canvas, resultRect, 'ESKİ CEVAP\nYAZILIR!', accent, bold: true);
       _drawArrow(
         canvas,
         Offset(sharedRect.right, sharedRect.center.dy),
@@ -814,9 +814,22 @@ class _HeapPainter extends CustomPainter {
         accent,
       );
 
-      final resultRect = Rect.fromLTWH(size.width - 210, size.height * 0.30, 200, 68);
-      _drawBox(canvas, resultRect, 'ESKİ FUTURE\nDÜŞER', accent, bold: true);
-      _drawArrow(canvas, Offset(rect2.right, rect2.center.dy), Offset(resultRect.left, resultRect.center.dy), accent);
+      final dropRect = Rect.fromLTWH(size.width - 216, size.height * 0.10, 208, 66);
+      final activeRect = Rect.fromLTWH(size.width - 216, size.height * 0.56, 208, 52);
+      _drawBox(canvas, dropRect, 'ESKİ FUTURE\nDÜŞER (!= 0x208)', DeckColors.googleYellow, bold: true);
+      _drawBox(canvas, activeRect, 'AKTİF _order', accent, filled: true, bold: true);
+      _drawArrow(
+        canvas,
+        Offset(rect1.right, rect1.center.dy),
+        Offset(dropRect.left, dropRect.center.dy),
+        DeckColors.googleYellow,
+      );
+      _drawArrow(
+        canvas,
+        Offset(rect2.right, rect2.center.dy),
+        Offset(activeRect.left, activeRect.center.dy),
+        accent,
+      );
     }
   }
 
@@ -954,9 +967,10 @@ class _SwimlanePainter extends CustomPainter {
     _paintText(
       canvas,
       'dirty flag = true (ara istek elendi)',
-      Offset(xAt(0.65), row2Y - 11),
+      Offset(xAt(0.20), row2Y - 56),
       color: DeckColors.offWhite,
-      size: 19,
+      size: 18,
+      maxWidth: size.width - xAt(0.20) - 12,
     );
 
     // Row 3: Firestore (PATCH #1 100 -> PATCH #2 300)
@@ -1011,6 +1025,7 @@ class _SwimlanePainter extends CustomPainter {
     required double size,
     bool bold = false,
     bool mono = false,
+    double? maxWidth,
   }) {
     final painter = TextPainter(
       text: TextSpan(
@@ -1023,7 +1038,7 @@ class _SwimlanePainter extends CustomPainter {
         ),
       ),
       textDirection: TextDirection.ltr,
-    )..layout();
+    )..layout(maxWidth: maxWidth ?? double.infinity);
     painter.paint(canvas, offset);
   }
 
@@ -1038,10 +1053,10 @@ class ZeroAuthFirewallDiagram extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const vectors = [
-      ('score: 99999', 'score <= rounds * 100', 'HTTP 403'),
-      ('50 tur / 10 sn', 'rounds <= 1 + elapsed/3', 'HTTP 403'),
-      ('sahte startedAt', 'startedAt değiştirilemez', 'HTTP 403'),
-      ('DELETE /scores', 'allow delete: if false', 'HTTP 403'),
+      ('score: 99999', 'Skor <= tur x 100', 'HTTP 403'),
+      ('50 tur / 10 sn', 'Hız: 1 tur / 3 sn', 'HTTP 403'),
+      ('sahte startedAt', 'Sabit başlangıç zamanı', 'HTTP 403'),
+      ('DELETE /scores', 'Tarayıcı silemez', 'HTTP 403'),
     ];
     return DiagramPanel(
       label: 'HİLE VEKTÖRLERİ VS FIRESTORE RULES',
@@ -1195,7 +1210,7 @@ class CloudRunSidecarTopology extends StatelessWidget {
                     color: DeckColors.halftoneBlue,
                     lines: const [
                       '/ -> Flutter Web',
-                      '/api/admin/* (1r/s)',
+                      '/api/leaderboard/admin/',
                       '-> 127.0.0.1:8081',
                     ],
                   ),
@@ -1209,9 +1224,9 @@ class CloudRunSidecarTopology extends StatelessWidget {
                     Icon(Icons.arrow_forward_rounded, color: DeckColors.googleYellow, size: 32),
                     SizedBox(height: 8),
                     Text(
-                      'soket bekler\n25-admin.sh',
+                      'soket bekler\n25-leaderboard-admin.sh',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontFamily: DeckFonts.mono, fontSize: 18, color: DeckColors.offWhite),
+                      style: TextStyle(fontFamily: DeckFonts.mono, fontSize: 16, color: DeckColors.offWhite),
                     ),
                   ],
                 ),
@@ -1543,7 +1558,7 @@ class NatFunnelDiagram extends StatelessWidget {
           Expanded(
             child: _FunnelBox(
               title: '1 Dış NAT IP',
-              subtitle: r'Aynı $binary_remote_addr',
+              subtitle: 'Aynı dış IP',
               icon: Icons.router_rounded,
               color: DeckColors.googleRed,
             ),
@@ -1684,18 +1699,28 @@ class KonyaTelemetryCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: DeckColors.surfaceInset,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: DeckColors.outline),
-              ),
-              child: const CustomPaint(
-                painter: _KonyaSparklinePainter(),
-                child: SizedBox.expand(),
-              ),
+          const Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _TelemetryBreakdownCard(
+                    label: 'ZİRVE DAKİKA',
+                    value: '341 / dk',
+                    detail: '21 Kas 11:54Z · Cloud Logging',
+                    color: DeckColors.googleYellow,
+                  ),
+                ),
+                SizedBox(width: 14),
+                Expanded(
+                  child: _TelemetryBreakdownCard(
+                    label: 'SABİT KOVA LİMİTİ',
+                    value: '10 r/s',
+                    detail: 'burst 20 · nodelay',
+                    color: DeckColors.googleBlue,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 14),
@@ -1710,13 +1735,15 @@ class KonyaTelemetryCard extends StatelessWidget {
               children: [
                 Icon(Icons.verified_rounded, color: DeckColors.googleYellow, size: 24),
                 SizedBox(width: 10),
-                Text(
-                  '429 gelince rozet: "Yerel JSON Şeması"',
-                  style: TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: DeckColors.offWhite,
+                Expanded(
+                  child: Text(
+                    'Limit aşılırsa 429 -> "Yerel JSON Şeması"',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
                   ),
                 ),
               ],
@@ -1728,56 +1755,66 @@ class KonyaTelemetryCard extends StatelessWidget {
   }
 }
 
-class _KonyaSparklinePainter extends CustomPainter {
-  const _KonyaSparklinePainter();
+class _TelemetryBreakdownCard extends StatelessWidget {
+  const _TelemetryBreakdownCard({
+    required this.label,
+    required this.value,
+    required this.detail,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final String detail;
+  final Color color;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    const samples = [0.06, 0.12, 0.24, 0.42, 0.78, 1.0, 0.84, 0.55, 0.34, 0.22, 0.14, 0.10];
-    final path = Path();
-    final fillPath = Path();
-    final stepX = size.width / (samples.length - 1);
-    final usableHeight = size.height - 16;
-
-    for (var index = 0; index < samples.length; index++) {
-      final point = Offset(index * stepX, 8 + usableHeight * (1 - samples[index]));
-      if (index == 0) {
-        path.moveTo(point.dx, point.dy);
-        fillPath.moveTo(point.dx, size.height);
-        fillPath.lineTo(point.dx, point.dy);
-      } else {
-        path.lineTo(point.dx, point.dy);
-        fillPath.lineTo(point.dx, point.dy);
-      }
-    }
-    fillPath.lineTo(size.width, size.height);
-    fillPath.close();
-
-    canvas.drawPath(
-      fillPath,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [DeckColors.googleGreen.withValues(alpha: 0.36), DeckColors.googleGreen.withValues(alpha: 0)],
-        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)),
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceInset,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: DeckFonts.mono,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            value,
+            style: const TextStyle(
+              fontFamily: DeckFonts.mono,
+              fontSize: 38,
+              fontWeight: FontWeight.w700,
+              color: DeckColors.offWhite,
+              height: 1.05,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            detail,
+            style: const TextStyle(
+              fontFamily: DeckFonts.sans,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: DeckColors.mutedText,
+            ),
+          ),
+        ],
+      ),
     );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = DeckColors.googleGreen
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.5
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-
-    final peak = Offset(5 * stepX, 8);
-    canvas.drawCircle(peak, 7, Paint()..color = DeckColors.googleYellow);
   }
-
-  @override
-  bool shouldRepaint(covariant _KonyaSparklinePainter oldDelegate) => false;
 }
 
 /// Proportional horizontal token vs 4,096 implicit cache threshold chart (Slide 22).
@@ -1829,10 +1866,10 @@ class _TokenRulerPainter extends CustomPainter {
     );
     canvas.drawRRect(trayRect, Paint()..color = DeckColors.googleYellow);
 
-    // 4.096 threshold vertical wall
+    // 4.096 threshold vertical wall (stops cleanly above the bottom callouts)
     canvas.drawLine(
       Offset(cacheStartX, barTop - 36),
-      Offset(cacheStartX, barTop + barHeight + 30),
+      Offset(cacheStartX, barTop + barHeight + 14),
       Paint()
         ..color = DeckColors.googleBlue
         ..strokeWidth = 3.5,
@@ -1843,7 +1880,7 @@ class _TokenRulerPainter extends CustomPainter {
       title: '0 tok',
       subtitle: 'Dart ön filtre',
       x: marginLeft,
-      y: barTop + barHeight + 18,
+      y: barTop + barHeight + 22,
       color: DeckColors.googleGreen,
     );
     _drawCallout(
@@ -1858,9 +1895,10 @@ class _TokenRulerPainter extends CustomPainter {
       canvas,
       title: '4.096 tok eşiği',
       subtitle: '2026 Implicit Cache (%75-95 indirim)',
-      x: cacheStartX - 300,
-      y: barTop + barHeight + 18,
+      x: cacheStartX - 18,
+      y: barTop + barHeight + 22,
       color: DeckColors.googleBlue,
+      alignRight: true,
     );
     _drawCallout(
       canvas,
@@ -1879,6 +1917,7 @@ class _TokenRulerPainter extends CustomPainter {
     required double x,
     required double y,
     required Color color,
+    bool alignRight = false,
   }) {
     final painter = TextPainter(
       text: TextSpan(
@@ -1893,9 +1932,11 @@ class _TokenRulerPainter extends CustomPainter {
           ),
         ],
       ),
+      textAlign: alignRight ? TextAlign.right : TextAlign.left,
       textDirection: TextDirection.ltr,
     )..layout();
-    painter.paint(canvas, Offset(x, y));
+    final drawX = alignRight ? math.max<double>(16, x - painter.width) : x;
+    painter.paint(canvas, Offset(drawX, y));
   }
 
   @override

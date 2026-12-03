@@ -16,6 +16,7 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                 '- Sıra sizde: telefonun sesini kısın, QR kodu okutun ve bir kullanıcı adı yazın; üç dakikanız var.\n'
                 '- Puanınız tabloya düşecek: birinciye Dash, ikinciye Google Cloud gözlük, üçüncüye sticker seti.\n'
                 "- Üç görev: (1) tatlı siparişe gizlice tuz atın, (2) kartın altındaki jüri rozetini okuyun, (3) hızlıysanız Servis Et'in hemen ardından Sıradaki Müşteri'ye basın.\n"
+                "- [BEKLE 3:00 -> Slayt 8'e geç]\n"
                 'NEXT  "Bakalım kim önde."',
           ),
         );
@@ -99,7 +100,7 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                     Expanded(
                       child: _TaskStripCard(
                         badge: 'GÖREV 3',
-                        title: 'Çift tıkla yarış',
+                        title: 'Hızlı geçiş yarışı',
                         detail: 'Servis Et -> anında Sıradaki Müşteri',
                         accentColor: DeckColors.googleGreen,
                         trailing: Container(
