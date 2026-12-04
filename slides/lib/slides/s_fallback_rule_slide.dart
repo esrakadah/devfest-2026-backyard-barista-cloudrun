@@ -15,10 +15,15 @@ class FallbackRuleSlide extends FlutterDeckSlideWidget {
             route: '/fallback-rule',
             title: '19. Kural 4: Tipli hata + 30 sn Circuit Breaker',
             speakerNotes: 'SAY\n'
-                '- Dördüncü kural kalabalık altında dayanıklılık: eski kodda bulut çağrısı `Future<CafeReview?>` dönüyordu; 429, timeout ve bozuk JSON tek `null` altında kayboluyordu.\n'
-                '- Solda yedi dallı `sealed class JudgeAttemptResult` var: her sonucun tipi ayrı. Önemli ayrım, HTTP 422 guard reddi altyapı arızası olmadığı için devreyi açmaz.\n'
-                '- Sağda 30 saniyelik Circuit Breaker: ardışık 2 adet 429 veya 8 sn timeout sonrası 3. istek 0 milisaniyede B veya C planına atlar; 30 sn sonra tek probe ile bulutu yoklar.\n'
-                'NEXT  "Şimdi bulut kapalıyken B planını bu laptopta canlı görelim."',
+                '- [1:20] [EL KALDIRT] Görev 2\'de rozetini aklında tutanlar: kimde "Canlı Gemini" yazdı, kimde "Yerel JSON Şeması" çıktı?\n'
+                '- [DURAKSA 2 sn] Eski kod tüm hataları `null` yapıp yutuyordu. Oysa her hata aynı şeye benzemez.\n'
+                '- Espresso makinesi arızalanınca 850 kez aynı tuşa basmazsın. 30 saniye şalteri indirip hazır demliğe geçersin.\n'
+                '- Ama müşteri kahveye tuz attı diye makineyi kapatmazsın!\n'
+                '- [SOLA İŞARET ET] `sealed JudgeAttemptResult` 7 dalda hatayı ayırır. `429` ve `8 sn` timeout devreyi açar.\n'
+                '- [SAĞA İŞARET ET] 3. istek `0 ms` içinde B veya C planına atlar. 30 sn sonra `HALF-OPEN` tek probe atar.\n'
+                '- Kritik ayrım: `422` tuz guard reddi iş kuralıdır, devreyi ASLA açmaz.\n'
+                "- Kural: Hataları null'a gömme; yalnız altyapı arızasında şalteri indir, iş kuralında indirme.\n"
+                'NEXT  "Şalter indiğinde devreye giren B planı gerçekten canlı çalışıyor mu? Şimdi burada, bu laptopta görelim."',
           ),
         );
 

@@ -14,10 +14,13 @@ class WriteCoalescingSlide extends FlutterDeckSlideWidget {
             route: '/write-coalescing',
             title: '16. Kural 2, kod: write coalescing',
             speakerNotes: 'SAY\n'
-                '- İkinci yarış skor tablosundaydı: art arda hızlı servis yapınca Firestore PATCH istekleri birbirini ezmeye çalışıyordu.\n'
-                '- Solda `_isSending` + `_hasUnsentTotals` dirty-flag deseni: ağ meşgulken yeni tur gelirse ikinci istek atılmaz, yalnız bayrak kalkar ve uçuş bitince en güncel toplam tek idempotent PATCH ile gider.\n'
-                '- Not: `LeaderboardSessionSnapshot` da sayfa yenilense 3 dakikalık pencereyi korur.\n'
-                'NEXT  "Şimdi üçüncü kurala geçelim: giriş olmadan 850 kişiyi hileden nasıl koruduk?"',
+                "- [1:00] Görev 3'te ikinci bir gizli yarış daha vardı: skor tablosu.\n"
+                '- Bunu bir garson gibi düşünün. Garson mutfağa giderken masadan iki kahve daha istenir.\n'
+                '- Arkadan iki garson daha koşmaz. İlk garson dönünce tek seferde en güncel toplamı götürür.\n'
+                '- Solda `_isSending` ve `_hasUnsentTotals` deseni var. Ağ meşgulken yeni istek atılmaz.\n'
+                '- Yalnızca bayrak kalkar. Uçuş bitince son toplam tek idempotent `:commit` çağrısıyla gider.\n'
+                '- Pazartesi kuralı: Ağ meşgulken istek atma; bayrağı kaldır, uçuş bitince son toplamı yolla.\n'
+                'NEXT  "Kendi ekranımızı ve ağ yarışını kilitledik. Peki ya salondan biri DevTools\'u açıp kendine 99.999 puan yazarsa?"',
           ),
         );
 
@@ -27,7 +30,7 @@ class WriteCoalescingSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'KURAL 2 / 5 · WRITE COALESCING',
-          title: 'Hızlı serviste tek PATCH: write coalescing',
+          title: 'Hızlı serviste tek commit: write coalescing',
           act: StoryAct.realNumbers,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,9 +51,11 @@ class WriteCoalescingSlide extends FlutterDeckSlideWidget {
                           lines: [
                             CodeLine('bool _isSending = false;'),
                             CodeLine('bool _hasUnsentTotals = false;'),
-                            CodeLine('void recordRound(int score) {'),
-                            CodeLine.pointAt('  if (_isSending) { _hasUnsentTotals = true; }'),
-                            CodeLine('  unawaited(_flush(sendTimeout: 3));'),
+                            CodeLine('void recordRound(int pointsGained) {'),
+                            CodeLine.pointAt('  _hasUnsentTotals = true; // kuyruk yok'),
+                            CodeLine('  if (!_isSending) {'),
+                            CodeLine('    unawaited(_sendLatestTotals());'),
+                            CodeLine('  }'),
                             CodeLine('}'),
                           ],
                         ),
@@ -64,7 +69,7 @@ class WriteCoalescingSlide extends FlutterDeckSlideWidget {
               SizedBox(height: 16),
               ProofStrip(
                 testName: 'leaderboard_service_test.dart',
-                outcome: 'eşzamanlı serviste 1 idempotent PATCH',
+                outcome: 'eşzamanlı serviste 1 idempotent commit',
               ),
             ],
           ),

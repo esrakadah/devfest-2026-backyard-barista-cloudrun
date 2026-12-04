@@ -15,10 +15,13 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
             route: '/guard-before-after',
             title: "12. Kural 1, kod: Nginx proxy'den Intent-Only BFF'e",
             speakerNotes: 'SAY\n'
-                "- Solda eski nginx şablonumuz var: tarayıcıdan gelen gövdeyi doğrudan Gemini endpoint'ine paslıyor, anahtarı config içine gömüyordu.\n"
-                '- Sağda yeni judge_bff.py: yalnız `cityId` ve `ingredientIds` alıyor; yabancı alan gören istek HTTP 400 yiyor.\n'
-                '- Model tuzlu İzmir Bomba için 5 yıldız dönse bile sunucu tarafındaki guard yakalayıp HTTP 422 ile kesiyor; 78 B istekte süre header olarak dönüyor.\n'
-                'NEXT  "İstek kapısını kilitledik. Peki modelden dönen JSON cevabı nasıl kilitli?"',
+                "- [1:25] [SOLA İŞARET ET] Eski nginx şablonumuz. İstemciden gelen 1.583 byte ham promptu doğrudan Gemini'ye paslıyordu.\n"
+                '- Kural istemcideydi, anahtar config içindeydi. Dışarıdan gelen serbest bir isteği durduracak tek bir kapı yoktu.\n'
+                "- [SAĞA İŞARET ET] Yeni judge_bff.py ise yalnız şehir ve malzeme ID'si alır. Yaklaşık 78 byte.\n"
+                '- Listede olmayan tek bir alan gelirse kapıdan HTTP 400 ile döner.\n'
+                "- Kıdemli mühendis detayı şurada. Gemini tuzlu İzmir Bomba'ya 5 yıldız dönse bile sunucu kuralı HTTP 422 ile keser.\n"
+                '- Yani iş kuralı modelin keyfine değil, sunucudaki deterministik kontrole bağlıdır.\n'
+                'NEXT  "İstek kapısını kilitledik. Peki model boş {} ya da serbest metin dönerse?"',
           ),
         );
 

@@ -13,10 +13,11 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
             route: '/how-it-was-built',
             title: '9. 4 araç, 112 yeşil test',
             speakerNotes: 'SAY\n'
-                '- Dört araç: AI Studio ilk prototipi çıkardı, Antigravity dosya yapısını ve testleri yazdı, Flame + Flutter sahneyi kurdu, Cloud Run yayına aldı.\n'
-                '- Bugün repoda 105 Dart ve 7 Python testi yeşil; tek container üzerinde çalışıyor.\n'
-                '- Testler yemyeşil. Peki 850 kişilik canlı salona çıkınca bu beş katmanda neler oldu?\n'
-                'NEXT  "Bu beş prod sınırını tek haritada görelim."',
+                '- [0:50] Dört araçla kurduk: AI Studio ilk prototipi çıkardı, Antigravity mimariyi ve testleri yazdı.\n'
+                '- Flame ve Flutter sahneyi 60fps kurdu, Cloud Run tek container ile yayına aldı.\n'
+                '- Repoda 105 Dart, 7 Python, toplam 112 test yeşil. [DURAKSA 2 sn]\n'
+                '- Testler yeşil. Peki canlı salon aynı fikirde mi?\n'
+                'NEXT  "Şimdi bu dört katmanda bizi durduran beş soruyu dedektif tahtasına açalım."',
           ),
         );
 
@@ -67,7 +68,7 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
           child: BuildPipelineFlow(
             stages: _stages,
             testLabel: '112 / 112 test yeşil',
-            pivotLine: 'Peki 850 kişilik salon aynı fikirde mi?',
+            pivotLine: 'Testler yeşil. Canlı salon aynı fikirde mi?',
           ),
         );
       },

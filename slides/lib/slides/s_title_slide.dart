@@ -15,10 +15,10 @@ class TitleSlide extends FlutterDeckSlideWidget {
             speakerNotes: isTurkishDeck
                 ? (isIzmirDeck
                     ? 'SAY\n'
-                        '- Merhaba İzmir, hoş geldiniz! Ben Esra Kadah.\n'
-                        '- Ekranda 112 yeşil test yazıyor ama işin sırrı orada bitmiyor: canlı 850 kişilik salonda beş gerçek üretim sınırı bulduk.\n'
-                        '- Birazdan telefonlarınızla birlikte oynayacağız, sonra kodu açıp o sınırlardan çıkardığım beş kuralı konuşacağız.\n'
-                        'NEXT  "Konuşmaya başlamadan önce salonla tek bir oylama yapalım."'
+                        '- [0:40] Merhaba İzmir! [DURAKSA 2 sn] Ben Esra Kadah.\n'
+                        '- 112 yeşil testle canlıya çıktık. Peki 850 kişilik salonda ne kırıldı?\n'
+                        '- Birazdan telefonlarınızla birlikte oynayacağız. Sonra kodu açıp beş canlı kuralı çıkaracağız.\n'
+                        'NEXT  "Önce salonla tek bir hızlı oylama yapalım."'
                     : 'SAY\n'
                         '- Merhaba Konya, hoş geldiniz! Ben Esra Kadah.\n'
                         '- Bugün başlıkta "yap ve canlıya al" yazıyor ama işin sırrı orada bitmiyor: AI araçlarıyla oyunu yazdım, testler yeşildi, yine de canlıda beş gerçek hata buldum.\n'

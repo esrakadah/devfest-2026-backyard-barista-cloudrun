@@ -13,10 +13,11 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
             route: '/today-plan',
             title: '5. Bugün: kırk dakika',
             speakerNotes: 'SAY\n'
-                '- Kırk dakikamızı net böldük: dört dakika açılıştayız, hemen ardından altı dakika iki demo ve telefonla canlı oyun var.\n'
-                '- İkinci bölüm on dokuz dakika: doğrudan koda dalıp beş canlı sınırı açıyoruz; arada laptopta yerel Gemma 4 çalışacak.\n'
-                '- Son on bir dakika: dört dakika özet ve ödül podyumu, ardından yedi dakika soru-cevap.\n'
-                'NEXT  "Hemen oyuna geçelim: kural üç adım."',
+                '- [0:50] Sözleşmemiz kırk dakika: 4 dakika açılış, 6 dakika canlı oyun, 19 dakika teknik bölüm, 11 dakika kapanış.\n'
+                '- İlk üç oyuncuya ödül var: Dash, Google Cloud gözlük ve sticker seti.\n'
+                '- Teknik bölümde beş canlı kuralı açacağız. Arada laptopta yerel Gemma 4 de canlı çalışacak.\n'
+                '- Sonda 4 dakika podyum ve ödül, 7 dakika da soru-cevap yapacağız.\n'
+                'NEXT  "Hemen oyuna geçelim: sadece üç adım."',
           ),
         );
 

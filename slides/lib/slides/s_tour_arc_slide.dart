@@ -13,10 +13,10 @@ class TourArcSlide extends FlutterDeckSlideWidget {
             route: '/tour-arc',
             title: '4. Beş durak, beş canlı sınır',
             speakerNotes: 'SAY\n'
-                '- Bu oyun tek gecelik bir demo değil: Berlin ile başlayan DevFest turunun beşinci durağı.\n'
-                "- Her sahne yeni bir sınır gösterdi: Antep atölyesi, ardından Konya'da 850 kişilik salonda 3.581 canlı Gemini çağrısı ve dakikada 341 istek zirvesi.\n"
-                "- Geçen hafta Eskişehir'deki canlı derslerden sonra bugün İzmir'de bu dört sahnenin özünü, beş kurala indirdik.\n"
-                'NEXT  "Bugünkü kırk dakikamızı şöyle böldük."',
+                '- [1:00] Bu oyun tek gecelik demo değil: Berlin prototipinden Gaziantep atölyesine dört sahneden geçti.\n'
+                "- [İŞARET ET: Konya] Konya'da 850 telefon aynı anda bağlandı: 3.581 Gemini çağrısı, dakikada 341 istek.\n"
+                "- Geçen hafta Eskişehir'de son pürüzleri yakaladık. Bugün İzmir'de o dört duraktan süzülen beş kuralı konuşuyoruz.\n"
+                'NEXT  "Kırk dakikamızı nasıl böldüğümüze bakalım, sonra hemen oyuna geçiyoruz."',
           ),
         );
 

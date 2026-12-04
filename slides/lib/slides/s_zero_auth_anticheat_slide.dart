@@ -14,10 +14,14 @@ class ZeroAuthAnticheatSlide extends FlutterDeckSlideWidget {
             route: '/zero-auth-anticheat',
             title: '17. Kural 3: girişsiz anti-cheat',
             speakerNotes: 'SAY\n'
-                '- Üçüncü kural sıfır girişli çok oyunculu güvenlik: konferansta OAuth ekranı koysam katılım yarıya düşerdi.\n'
-                "- Login yok ama tarayıcı DevTools'tan score: 99999 ya da 10 saniyede 50 tur basmaya kalkarsanız veritabanı sınırında HTTP 403 yersiniz.\n"
-                '- Kurallar istemci saatine değil `request.time` sunucu saatine, sabit `startedAt` çıpasına ve fiziksel hız sınırına (`1 tur / 3 sn`) kilitli.\n'
-                'NEXT  "İyi de tarayıcıya delete: false dedik; sahne öncesi tabloyu kim temizleyecek?"',
+                "- [1:20] [EL KALDIRT] Az önce oynarken içinizden DevTools'u açıp skoru 99.999 yapmayı geçirenler? [DURAKSA 2 sn]\n"
+                '- Konferansta OAuth ekranı koysam katılım yarıya düşerdi. O yüzden giriş sormadık.\n'
+                '- Ama tezgahta fizik kuralı var. Bir kahve en az 3 saniyede pişer.\n'
+                '- 10 saniyede 50 kahve sattım diyen biri kasadan HTTP 403 ile döner.\n'
+                '- [SAĞA İŞARET ET] 59 satırlık `firestore.rules` burada devreye girer. `request.time` sunucu saatini ve sabit `startedAt` çıpasını kontrol eder.\n'
+                '- Hız sınırı `1 tur / 3 sn`, silme ise `allow delete: if false` ile tamamen kapalı.\n'
+                '- Pazartesi kuralı: Giriş yoksa istemci saatine değil, sunucu zamanına ve fizik sınırına güven.\n'
+                'NEXT  "İyi de tarayıcıya silme ve dondurma kapalıysa, ben sahne öncesi tabloyu nasıl sıfırladım?"',
           ),
         );
 

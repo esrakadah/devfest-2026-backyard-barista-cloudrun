@@ -14,10 +14,13 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
             route: '/wifi-off-gemma',
             title: '20. Canlı B planı: Gemma 4 ve 2026 hibrit',
             speakerNotes: 'SAY\n'
-                '- B planı canlı: `OFFLINE_MODE=true` sekmesine geçiyoruz; bulut çağrısı koddan kapalı ama Wi-Fi açık kalıyor, böylece podyum bağlantısı kopmuyor.\n'
-                '- [ALT-TAB: OFFLINE_MODE=true sekmesinde Tuzlu İzmir Bomba gönder -> think: false ile 60 sn yerine ~5-8 sn sonucu göster -> ALT-TAB ile dön]\n'
-                '- Gerçek 2026 ürün haritası: laptoptaki Ollama yalnızca sahne demosu; kullanıcı cihazında LiteRT-LM (E2B/E4B, 0,8-1,5 GB) ya da `@litert-lm/core` WebGPU, sunucuda ise scale-to-zero Cloud Run L4 GPU çalışır.\n'
-                'NEXT  "İşte Konya\'da 850 kişiyi aynı Wi-Fi\'da görünce yakaladığımız sürpriz ve bugünkü oyunun arkasındaki Nginx kuralı:"',
+                '- [2:10] Şimdi bulutu koddan kapatıp B planını canlı çalıştırıyoruz. Podyum bağlantısı kopmasın diye Wi-Fi açık.\n'
+                '- [ALT-TAB] `OFFLINE_MODE=true` sekmesine geç. Tuzlu İzmir Bomba gönder. `gemma4:12b-it-qat` yerelde yanıtlıyor.\n'
+                '- `think: false` sayesinde 60 saniye yerine yaklaşık 5-8 saniyede dönüyor. Ekranda "Yerel Gemma 4" rozetini göster.\n'
+                '- [ALT-TAB ile dön] Şimdi önemli gerçek: laptoptaki Ollama yalnızca sahne demosu için.\n'
+                '- [SAĞA İŞARET ET] 2026 ürün haritası ikiye ayrılır. Telefonda LiteRT-LM (E2B/E4B, 0,8-1,5 GB) veya WebGPU çalışır.\n'
+                '- Sunucuda ise scale-to-zero Cloud Run L4 GPU var.\n'
+                'NEXT  "Peki aynı anda 850 kişi tek salon Wi-Fi\'ından yüklenince ne oldu? Konya\'da bizi şaşırtan keşif:"',
           ),
         );
 
@@ -35,7 +38,7 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
               Expanded(
                 flex: 7,
                 child: DiagramPanel(
-                  label: 'SAHNE DEMOSU · WI-FI AÇIK',
+                  label: 'B PLANI · BULUT KAPALI',
                   tag: 'CANLI SEKME',
                   accentColor: DeckColors.googleYellow,
                   child: Row(

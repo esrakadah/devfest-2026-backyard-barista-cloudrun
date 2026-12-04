@@ -13,10 +13,13 @@ class EnumFeedsSchemaSlide extends FlutterDeckSlideWidget {
             route: '/enum-feeds-schema',
             title: '13. Kural 1, şema: tek kaynak ve fail-closed parser',
             speakerNotes: 'SAY\n'
-                '- BFF tek başına yetmez: modelin cevabı şema dışına çıkabiliyor.\n'
-                '- Tek kaynak `TasteVerdict.modelJsonValues`: Dart Gemini ve yerel Gemma 4 şeması buradan beslenir, Python BFF ise aynı üç değeri `ALLOWED_VERDICTS` ile aynalar.\n'
-                '- Parser fail-closed çalışır: model boş `{}` döndürürse `tryParse` null döner, sessizce 5 yıldıza tamamlamaz; bahşiş `clamp(0, 50)` ile sınırlıdır.\n'
-                'NEXT  "Model cevabı sözleşmesini kilitledik. Peki model doğruyken uygulamanın kendi state\'i nasıl bozuluyor?"',
+                '- [1:00] Model bazen boş {} ya da "fena değil" diye serbest metin döner. Varsayılan 5 yıldız verirseniz tuzlu Bomba alkışlanır.\n'
+                '- Bunu bir mutfak fişi gibi düşünün. Fişte yalnız üç kutucuk var: Tatlı, Tuzlu, Acı.\n'
+                '- Kenara serbest not karalanırsa o fiş tezgaha girmeden yırtılır.\n'
+                '- Tek kaynak `TasteVerdict.modelJsonValues`. Python BFF bunu `ALLOWED_VERDICTS` ile aynalar.\n'
+                '- `tryParse` fail-closed çalışır: boş JSON gelirse null döner, bahşiş `clamp(0, 50)` içinde kalır.\n'
+                '- Pazartesi kuralı: Modelden String değil kapalı enum oku; boş JSON gelirse varsayma, reddet.\n'
+                'NEXT  "Model cevabını kilitledik. Peki model masumken Görev 3\'te kendi UI state\'imiz nasıl karıştı?"',
           ),
         );
 

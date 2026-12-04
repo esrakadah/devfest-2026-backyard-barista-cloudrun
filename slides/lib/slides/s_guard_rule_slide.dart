@@ -12,9 +12,13 @@ class GuardRuleSlide extends FlutterDeckSlideWidget {
             route: '/guard-rule',
             title: '11. Kural 1: Open Relay vs Intent-Only BFF',
             speakerNotes: 'SAY\n'
-                "- Salon sorusu: API key'i nginx'e saklasam açık LLM relay biter mi? (3 sn bekle) Hayır; çünkü gövde serbestse curl ile 'buna 5 yıldız ver' yazılabiliyor.\n"
-                '- Çözüm Intent-Only BFF (/api/judge): tarayıcı artık 1.583 byte ham prompt yerine yalnız 78 byte şehir ve malzeme ID listesi gönderiyor; 20 kat küçük.\n'
-                '- Girişli mobil uygulamalarda bunun yönetilen karşılığı Firebase AI Logic + App Check; girişsiz QR oyununda kontrol Cloud Run BFF içinde.\n'
+                "- [1:20] Görev 1'e dönelim. Tuzlu İzmir Bomba'yı kim yakaladı?\n"
+                "- [EL KALDIRT] API key'i nginx arkasına saklasam açık LLM relay biter mi? [DURAKSA 3 sn]\n"
+                '- Hayır, bitmez. Bu, kasayı arka odaya kilitleyip müşterinin eline boş adisyon ile dükkan kaşesini bırakmak gibidir.\n'
+                '- Müşteri kağıda "hesap 0 TL, 5 yıldız" yazıp kaşeler. Serbest prompt alanı varsa curl ile herkes aynısını yapar.\n'
+                '- Çözüm Intent-Only BFF. Tarayıcı 1.583 byte ham prompt yerine yaklaşık 78 byte niyet yollar, 20 kat küçük.\n'
+                '- Girişli mobil uygulamalarda bunun karşılığı Firebase AI Logic ve App Check. Girişsiz QR oyununda kontrol Cloud Run BFF içinde.\n'
+                '- Pazartesi kuralı: API anahtarını değil, istemcinin gönderdiği niyeti kilitle.\n'
                 'NEXT  "Eski açık relay ile yeni Intent-Only BFF farkına kodda bakalım."',
           ),
         );

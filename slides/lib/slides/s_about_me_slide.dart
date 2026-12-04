@@ -13,10 +13,10 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
             route: '/about-me',
             title: '3. Merhaba, ben Esra',
             speakerNotes: 'SAY\n'
-                "- Berlin'de Antigua Mobile'da Tech Lead'im, Flutter ve Dart GDE'yim, Flutter Design Patterns and Best Practices kitabının yazarlarındanım.\n"
-                '- Flutteristas, Flutter Berlin, Flutter Community AI Circle ve GDG Cloud Berlin topluluklarını yürütüyorum.\n'
-                '- Bugün söylediklerim tamamen kendi mühendislik görüşlerim, Google adına konuşmuyorum.\n'
-                'NEXT  "Peki bu oyun nereden geldi? Beş duraklık hikayesi var."',
+                "- [0:30] Berlin'de Antigua Mobile'da Tech Lead'im. Flutter ve Dart alanında Google Developer Expert'im.\n"
+                '- Flutter Design Patterns kitabının yazarlarındanım. Berlin ve global Flutter topluluklarını yürütüyorum.\n'
+                '- Bugün anlattıklarım kendi mühendislik deneyimlerim, Google adına konuşmuyorum.\n'
+                'NEXT  "Peki bu oyun neden beş şehir gezdi?"',
           ),
         );
 

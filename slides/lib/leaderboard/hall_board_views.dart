@@ -151,7 +151,7 @@ class _HallBoardViewState extends State<HallBoardView> {
     if (_board.isLastFetchFailed) {
       return 'BAĞLANTI BEKLENİYOR';
     }
-    return '3 DAKİKA · PUANI KOD VERİR';
+    return '3 DAKİKA · CANLI';
   }
 }
 

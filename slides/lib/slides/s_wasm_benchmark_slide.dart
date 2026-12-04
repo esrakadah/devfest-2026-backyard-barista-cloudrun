@@ -13,10 +13,14 @@ class WasmBenchmarkSlide extends FlutterDeckSlideWidget {
             route: '/wasm-benchmark',
             title: '23. Kural 5, ölçüm: Flutter Web --wasm',
             speakerNotes: 'SAY\n'
-                '- Kapanıştan önce bir 2026 mühendislik ölçümü: bu oyunun kendisini hem JS/CanvasKit hem de `--wasm` (Skwasm) ile derleyip ölçtüm.\n'
-                "- Sıfır paket engeliyle Wasm derlendi ve ham dosya %11,3 küçüldü (2,61 MiB vs 2,94 MiB). Ama sürpriz gzip'te çıktı: JS metni daha iyi sıkıştığı için Wasm gzip ile +82 KiB daha ağır kaldı (984 KiB vs 902 KiB).\n"
-                "- Ayrıca çok iş parçacıklı skwasm için COOP/COEP header gerekir; bu da çapraz kaynak Firestore istekleriyle çakışabilir. Konferans Wi-Fi'ında JS/CanvasKit bilinçli bir seçim.\n"
-                'NEXT  "Beş mimari sınırı tek ekranda toparlayalım."',
+                '- [1:20] Son ölçüm Flutter Web `--wasm`. Bu oyunu hem JS/CanvasKit hem Wasm ile derleyip ölçtüm.\n'
+                '- İlk bakışta Wasm kazanıyor: ham paket yüzde 11,3 küçülüyor (`2,61 MiB` vs `2,94 MiB`).\n'
+                '- [DURAKSA 2 sn] Ama sürpriz tarayıcıya inerken çıkıyor. JS metni gzip ile daha iyi sıkışıyor.\n'
+                '- Bu yüzden Wasm kullanıcıya +82 KiB daha ağır gidiyor (`984 KiB` vs `902 KiB`).\n'
+                '- Vakum poşeti gibi: kutu rafta küçük, kargoda ağır. Üstüne gümrükte iki mühür (`COOP/COEP`) istiyor.\n'
+                '- `64,2 sn` derleme, `+3,4 MiB` yedek ve `COOP/COEP` yüzünden çapraz kaynak Firestore riski doğuyor.\n'
+                '- Kural: Hype ile derleme bayrağı açma; hedef ağda gzip boyutunu kendin ölç.\n'
+                'NEXT  "Beş duvarı da ördük. Şimdi ilk dakikada sorduğumuz o tek soruya dönelim."',
           ),
         );
 

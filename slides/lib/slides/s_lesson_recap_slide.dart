@@ -13,10 +13,13 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
             route: '/lesson-recap',
             title: '24. Beş kural, tek cevap',
             speakerNotes: 'SAY\n'
-                '- İlk üç kural: Intent-Only BFF ve tek şema, non-const async lease ve write coalescing, girişsiz Firestore anti-cheat ve sidecar.\n'
-                '- Son iki kural: tipli Circuit Breaker, NAT tek kova ve hibrit Gemma 4; üstüne MINIMAL thinking ve gerçek Wasm ölçümü.\n'
-                '- Bütün mimari 112 test ile sağdaki QR kodda açık kaynak. Şimdi tek soru: tuzu kim yakalar? Şakayı model yazar, kararı kodunuz verir.\n'
-                'NEXT  "Şimdi söz verdiğimiz podyum."',
+                '- [1:15] Beş duvarı iki kümede toplayalım.\n'
+                '- [SOLA İŞARET ET] İlk iki kural AI ve durum kilidi: Intent-Only BFF ile non-const yarış kilidi.\n'
+                '- Son üç kural kalabalık ve ekonomi: girişsiz anti-cheat, Circuit Breaker ile NAT kova ve MINIMAL token.\n'
+                '- [SAĞA İŞARET ET] Tüm kod ve 112 test sağdaki QR kodda açık kaynak.\n'
+                "- [DURAKSA 2 sn] Konuşmanın başında tek bir soru sormuştuk: İzmir Bomba'daki tuzu kim yakalar?\n"
+                '- Şakayı model yazar, kararı kodunuz verir.\n'
+                'NEXT  "Şimdi söz verdiğimiz podyum!"',
           ),
         );
 
@@ -24,7 +27,7 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
 
   static const List<(int, String, Color)> _rules = [
     (1, 'Intent-Only BFF (78 B) + tek şema', DeckColors.googleRed),
-    (2, 'Non-const lease + PATCH coalescing', DeckColors.googleBlue),
+    (2, 'Non-const lease + commit coalescing', DeckColors.googleBlue),
     (3, 'Zero-auth kurallar + 127.0.0.1 sidecar', DeckColors.googleGreen),
     (4, 'Circuit Breaker + NAT kova + Gemma 4', DeckColors.googleYellow),
     (5, 'MINIMAL thinking + --wasm ölçümü', DeckColors.halftoneBlue),

@@ -13,10 +13,13 @@ class CloudrunSidecarSlide extends FlutterDeckSlideWidget {
             route: '/cloudrun-sidecar',
             title: '18. Kural 3, mimari: Cloud Run sidecar',
             speakerNotes: 'SAY\n'
-                "- Tarayıcıya silme izni vermediğimiz için tabloyu dondurma ve sıfırlama işi Cloud Run içindeki 127.0.0.1 sidecar'da çalışıyor.\n"
-                "- Container içinde statik servis hesabı JSON dosyası yok: sidecar kısa ömürlü OAuth token'ını doğrudan GCP metadata sunucusundan Workload Identity ile alıyor; `25-leaderboard-admin.sh` soket açılana dek bekleyip 502'yi önlüyor.\n"
-                "- Admin anahtarı Secret Manager'dan belleğe geliyor ve `hmac.compare_digest` ile sabit zamanda doğrulanıyor.\n"
-                'NEXT  "Güvenlik ve veri tutarlılığı tamam. Peki 850 telefon aynı anda hata alırsa ne olur?"',
+                "- [1:00] Az önce Slayt 8'de tek tıkla tabloyu dondurdum. Tarayıcıya silme kapalıysa o tuş nasıl çalıştı?\n"
+                '- Kasa sıfırlama düğmesi müşteri salonunda değildir. Tezgah altındaki kilitli çekmecededir ve anahtar duvarda asılı değildir.\n'
+                "- İş, Cloud Run konteynerinin içindeki `127.0.0.1:8081` adresli `admin_api.py` sidecar'da çalışır.\n"
+                '- İmajda sıfır statik JSON anahtarı var. Kısa ömürlü token doğrudan Workload Identity metadata sunucusundan alınır.\n'
+                "- Admin anahtarı Secret Manager'dan belleğe gelir, `hmac.compare_digest` ile doğrulanır. `25-leaderboard-admin.sh` soketi bekleyip soğuk başlangıç 502'sini önler.\n"
+                "- Pazartesi kuralı: Tarayıcıya delete verme; admin işini statik anahtarsız 127.0.0.1 sidecar'a taşı.\n"
+                'NEXT  "Kötü niyetliyi 403 ile durdurduk. Ya kimse hile yapmıyorken, bu salondaki herkes aynı anda Servis Et\'e bastığı için bulut 429 dönerse?"',
           ),
         );
 

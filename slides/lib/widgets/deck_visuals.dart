@@ -1396,12 +1396,12 @@ class _SwimlanePainter extends CustomPainter {
       );
     }
 
-    // Row 3: Firestore (PATCH #1 100 -> PATCH #2 300)
+    // Row 3: Firestore (commit #1 100 -> commit #2 300)
     final row3Y = rowHeight * 2.65;
-    _drawEventPill(canvas, Offset(xAt(0.10), row3Y), 'PATCH #1 (100)', DeckColors.googleGreen, unlock(0.08));
+    _drawEventPill(canvas, Offset(xAt(0.10), row3Y), 'commit #1 (100)', DeckColors.googleGreen, unlock(0.08));
     _drawCross(canvas, Offset(xAt(0.28), row3Y), DeckColors.googleRed, drop1);
     _drawCross(canvas, Offset(xAt(0.48), row3Y), DeckColors.googleRed, drop2);
-    _drawEventPill(canvas, Offset(xAt(0.76), row3Y), 'PATCH #2 (300 toplam)', DeckColors.googleGreen, unlock(0.72));
+    _drawEventPill(canvas, Offset(xAt(0.76), row3Y), 'commit #2 (300 toplam)', DeckColors.googleGreen, unlock(0.72));
   }
 
   void _drawEventPill(Canvas canvas, Offset center, String text, Color color, double rawProgress) {
@@ -1771,7 +1771,7 @@ class CloudRunSidecarTopology extends StatelessWidget {
                           offset: const Offset(DeckMotion.slideNudge, 0),
                           child: _gcpTarget(
                             title: 'Firestore DB',
-                            detail: 'batch 300 + is_paused',
+                            detail: 'batch 300 + isPaused',
                             color: DeckColors.googleGreen,
                             icon: Icons.storage_rounded,
                           ),

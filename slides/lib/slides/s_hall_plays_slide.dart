@@ -14,11 +14,11 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
             route: '/hall-plays',
             title: "7. QR'ı okut, 3 görevi dene",
             speakerNotes: 'SAY\n'
-                '- Sıra sizde: telefonun sesini kısın, QR kodu okutun ve bir kullanıcı adı yazın; üç dakikanız var.\n'
-                '- Puanınız tabloya düşecek: birinciye Dash, ikinciye Google Cloud gözlük, üçüncüye sticker seti.\n'
-                "- Üç görev: (1) tatlı siparişe gizlice tuz atın, (2) kartın altındaki jüri rozetini okuyun, (3) hızlıysanız Servis Et'in hemen ardından Sıradaki Müşteri'ye basın.\n"
-                "- [BEKLE 3:00 -> Slayt 8'e geç]\n"
-                'NEXT  "Bakalım kim önde."',
+                '- [3:15] [ZAMANLAYICIYI BAŞLAT 3:00] Telefonun sesini kısın, QR kodu okutun, kullanıcı adı yazın.\n'
+                '- [İlk 35 sn tararken anlat] Birinciye Dash, ikinciye Google Cloud gözlük, üçüncüye sticker seti var.\n'
+                '- Görev 1: ${isIzmirDeck ? "İzmir Bomba'ya" : "tatlıya"} tuz atın. Görev 2: altındaki Jüri: rozetini aklınızda tutun.\n'
+                "- Görev 3: hızlıysanız Servis Et'ten hemen sonra Sıradaki Müşteri'ye basın. [Süre bitince Slayt 8]\n"
+                'NEXT  "Bakalım canlı tabloda kim önde."',
           ),
         );
 
@@ -99,7 +99,7 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                         child: _TaskStripCard(
                           badge: 'GÖREV 2',
                           title: 'Jüri rozetini oku',
-                          detail: '"Jüri:" etiketini aklında tut',
+                          detail: 'Altındaki "Jüri:" rozetini sakla',
                           accentColor: DeckColors.googleBlue,
                           trailing: PillTag(label: 'Jüri: ???', icon: Icons.verified),
                         ),

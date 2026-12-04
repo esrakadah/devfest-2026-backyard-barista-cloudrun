@@ -14,9 +14,11 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: isTurkishDeck
                 ? 'SAY\n'
-                    '- Şakayı model yazsın, kararı kodunuz versin.\n'
-                    '- ${isIzmirDeck ? "Tüm yazılarım, açık kaynak repo ve iletişim kanallarım g.dev/esra ile esratech.com üzerinde. Sorularınızı alabilirim. Çok teşekkürler İzmir!" : "Yazılarım, kodlarım ve iletişim bilgilerim ekrandaki QR kodda, esratech.com ve g.dev/esra adresinde. Hemen dışarıda, fuayede olacağım; gelin tanışalım. Çok teşekkürler Konya!"}\n'
-                    'NEXT  "Q&A boyunca bu slaytta kal (yedek: Stage Navigator -> Demo aksadı)."'
+                    '- [7:00] (0:30 kapanış + 6:30 Q&A) Tek cümleyle bitirelim: şakayı model yazsın, kararı kodunuz versin.\n'
+                    '- [SAĞA İŞARET ET] Tüm yazılar, açık kaynak kodlar ve 112 test `esratech.com` QR kodunda.\n'
+                    '- [SOLA İŞARET ET] Tüm linklerim `g.dev/esra` ve `esratech.com` adreslerinde.\n'
+                    '- ${isIzmirDeck ? "Çok teşekkürler İzmir! Şimdi sorularınızı alabilirim." : "Çok teşekkürler Konya! Fuayede görüşürüz, sorularınızı alabilirim."}\n'
+                    'NEXT  "Q&A boyunca bu slaytta kal (demo yedeği gerekirse B tuşu)."'
                 : 'BEAT  Closing.\n'
                     'SAY   "My articles and how to reach me are behind this QR code. Thank you!"\n'
                     'HOLD  Leave this slide on screen after the questions.\n'

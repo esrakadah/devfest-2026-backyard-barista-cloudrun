@@ -13,10 +13,11 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
             route: '/five-lessons',
             title: '10. Yeşil teste rağmen 5 canlı sınır',
             speakerNotes: 'SAY\n'
-                '- Az önce oynadığınız oyunda testler yeşilken karşımıza beş canlı soru çıktı.\n'
-                '- Bir: tatlıya tuz attığınızda ya da bir curl isteği geldiğinde kararı kim verir? İki: hızlı ardışık basışta eski kart yeni müşteriye neden yapışır?\n'
-                '- Üç: giriş yoksa skor hilesi nasıl durdurulur? Dört: 850 telefonda rozet neden değişti? Beş: 3.581 çağrının faturası ve Wasm gerçeği.\n'
-                'NEXT  "İlk soruyla başlayalım: Görev 1\'deki tuzu model mi, kod mu yakaladı?"',
+                '- [0:55] Az önce oynadığınız oyunda beş ipucu vardı. Bu pano o beş dedektif ipucunun haritası.\n'
+                "- Bir: Görev 1. Tuzlu Bomba'ya kim karar verir? İki: Görev 3. Hızlı basışta eski kart neden yapışır?\n"
+                '- Üç: liderlik tablosu ortada. Giriş yoksa skor hilesini ne durdurur?\n'
+                "- Dört: Görev 2'deki o rozet. 850 telefonda neden değişti? Beş: Konya yükü, Wi-Fi kesilmesi ve Wasm gerçeği.\n"
+                'NEXT  "İlk ipucuyla açalım: Görev 1\'deki tuzu yapay zeka mı yakaladı, sunucu mu?"',
           ),
         );
 
@@ -24,7 +25,7 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
     BoundaryItemData(
       number: 1,
       area: 'AI SINIRI',
-      question: 'Tuzlu Bomba + açık proxy: kararı kim verir?',
+      question: 'Görev 1: Tuzlu Bomba kararını kim verir?',
       color: DeckColors.googleRed,
     ),
     BoundaryItemData(
@@ -58,7 +59,7 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'BUGÜN NE GÖRECEĞİZ',
+          eyebrow: 'AZ ÖNCE OYNADIKLARINIZ',
           title: 'Yeşil teste rağmen 5 canlı sınır',
           act: StoryAct.realNumbers,
           child: BoundaryMapList(items: _items),
