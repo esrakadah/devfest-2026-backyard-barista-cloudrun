@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
@@ -41,29 +42,41 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: _DemoNode(
-                          step: '1',
-                          title: 'OFFLINE_MODE=true',
-                          detail: 'Bulut kapalı, podyum açık',
-                          color: DeckColors.googleRed,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 100),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '1',
+                            title: 'OFFLINE_MODE=true',
+                            detail: 'Bulut kapalı, podyum açık',
+                            color: DeckColors.googleRed,
+                          ),
                         ),
                       ),
-                      _HorizontalArrow(),
+                      _HorizontalArrow(delay: Duration(milliseconds: 180)),
                       Expanded(
-                        child: _DemoNode(
-                          step: '2',
-                          title: 'gemma4:12b-it-qat',
-                          detail: 'localhost:11434 · think: false',
-                          color: DeckColors.googleYellow,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 240),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '2',
+                            title: 'gemma4:12b-it-qat',
+                            detail: 'localhost:11434 · think: false',
+                            color: DeckColors.googleYellow,
+                          ),
                         ),
                       ),
-                      _HorizontalArrow(),
+                      _HorizontalArrow(delay: Duration(milliseconds: 320)),
                       Expanded(
-                        child: _DemoNode(
-                          step: '3',
-                          title: 'Rozet + 1 yıldız',
-                          detail: '"Yerel Gemma 4 (çevrimdışı)"',
-                          color: DeckColors.googleGreen,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 380),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '3',
+                            title: 'Rozet + 1 yıldız',
+                            detail: '"Yerel Gemma 4 (çevrimdışı)"',
+                            color: DeckColors.googleGreen,
+                          ),
                         ),
                       ),
                     ],
@@ -71,7 +84,10 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
                 ),
               ),
               SizedBox(height: 16),
-              _CompactHybridFooter(),
+              DeckReveal(
+                delay: Duration(milliseconds: 520),
+                child: _CompactHybridFooter(),
+              ),
             ],
           ),
         );
@@ -190,13 +206,23 @@ class _DemoNode extends StatelessWidget {
 }
 
 class _HorizontalArrow extends StatelessWidget {
-  const _HorizontalArrow();
+  const _HorizontalArrow({required this.delay});
+
+  final Duration delay;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      child: Center(child: Icon(Icons.arrow_forward_rounded, color: DeckColors.googleYellow, size: 32)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Center(
+        child: DeckReveal(
+          delay: delay,
+          offset: const Offset(12, 0),
+          child: const DeckFlowConnector(
+            color: DeckColors.googleYellow,
+          ),
+        ),
+      ),
     );
   }
 }

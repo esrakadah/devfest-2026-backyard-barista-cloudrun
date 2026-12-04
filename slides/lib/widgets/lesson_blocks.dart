@@ -1,4 +1,5 @@
 import 'package:backyard_barista_deck/theme.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:flutter/material.dart';
 
 /// Building blocks for the lesson slides of the Turkish talk: one new word with its definition,
@@ -194,29 +195,44 @@ class LessonCodeCard extends StatelessWidget {
       CodeLineKind.pointAt => DeckColors.googleYellow,
       CodeLineKind.comment => DeckColors.mutedText,
     };
-    return Container(
-      key: isPointAt ? const ValueKey<String>('code-line-point-at') : null,
-      padding: const EdgeInsets.symmetric(horizontal: _lineHorizontalPadding, vertical: _lineVerticalPadding),
-      decoration: isPointAt
-          ? BoxDecoration(
-              color: DeckColors.googleYellow.withValues(alpha: _pointAtFillOpacity),
-              border: const Border(left: BorderSide(color: DeckColors.googleYellow, width: _markerWidth)),
-            )
-          : null,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Text(
-          line.text.isEmpty ? ' ' : line.text,
-          softWrap: false,
-          style: TextStyle(
-            fontFamily: DeckFonts.mono,
-            fontSize: fontSize,
-            height: _lineHeight,
-            fontWeight: isPointAt ? FontWeight.w700 : FontWeight.w400,
-            color: textColor,
+    final lineText = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Text(
+        line.text.isEmpty ? ' ' : line.text,
+        softWrap: false,
+        style: TextStyle(
+          fontFamily: DeckFonts.mono,
+          fontSize: fontSize,
+          height: _lineHeight,
+          fontWeight: isPointAt ? FontWeight.w700 : FontWeight.w400,
+          color: textColor,
+        ),
+      ),
+    );
+    if (!isPointAt) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: _lineHorizontalPadding, vertical: _lineVerticalPadding),
+        child: lineText,
+      );
+    }
+    return DeckProgressSweep(
+      key: const ValueKey<String>('code-line-point-at'),
+      ratio: 1,
+      delay: const Duration(milliseconds: 260),
+      duration: const Duration(milliseconds: 420),
+      builder: (context, animatedRatio) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: _lineHorizontalPadding, vertical: _lineVerticalPadding),
+        decoration: BoxDecoration(
+          color: DeckColors.googleYellow.withValues(alpha: _pointAtFillOpacity * animatedRatio),
+          border: Border(
+            left: BorderSide(
+              color: DeckColors.googleYellow.withValues(alpha: 0.35 + 0.65 * animatedRatio),
+              width: _markerWidth,
+            ),
           ),
         ),
+        child: lineText,
       ),
     );
   }

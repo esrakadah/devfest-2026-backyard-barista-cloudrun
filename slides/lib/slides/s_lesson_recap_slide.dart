@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -46,33 +47,43 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (var index = 0; index < _rules.length; index++) ...[
-                      Expanded(child: _RecapRow(rule: _rules[index])),
+                      Expanded(
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 60 + index * 65),
+                          offset: const Offset(18, 0),
+                          child: _RecapRow(rule: _rules[index]),
+                        ),
+                      ),
                       const SizedBox(height: 10),
                     ],
                     const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-                      decoration: BoxDecoration(
-                        color: DeckColors.googleYellow.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: DeckColors.googleYellow, width: 2.2),
-                      ),
-                      child: const Row(
-                        children: [
-                          Icon(Icons.auto_awesome_rounded, color: DeckColors.googleYellow, size: 34),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Text(
-                              'Şakayı model yazar, kararı kodunuz verir.',
-                              style: TextStyle(
-                                fontFamily: DeckFonts.sans,
-                                fontSize: 34,
-                                fontWeight: FontWeight.w800,
-                                color: DeckColors.googleYellow,
+                    DeckReveal(
+                      delay: const Duration(milliseconds: 480),
+                      initialScale: 0.97,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+                        decoration: BoxDecoration(
+                          color: DeckColors.googleYellow.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: DeckColors.googleYellow, width: 2.2),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(Icons.auto_awesome_rounded, color: DeckColors.googleYellow, size: 34),
+                            SizedBox(width: 14),
+                            Expanded(
+                              child: Text(
+                                'Şakayı model yazar, kararı kodunuz verir.',
+                                style: TextStyle(
+                                  fontFamily: DeckFonts.sans,
+                                  fontSize: 34,
+                                  fontWeight: FontWeight.w800,
+                                  color: DeckColors.googleYellow,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -80,11 +91,15 @@ class LessonRecapSlide extends FlutterDeckSlideWidget {
               ),
               const SizedBox(width: 24),
               const Center(
-                child: QrCodeCard(
-                  assetPath: 'assets/images/starter_repo_qr.png',
-                  caption: 'Kod + 112 test',
-                  url: 'github.com/esrakadah/devfest-2026-backyard-barista-cloudrun',
-                  size: _qrSize,
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 200),
+                  initialScale: 0.95,
+                  child: QrCodeCard(
+                    assetPath: 'assets/images/starter_repo_qr.png',
+                    caption: 'Kod + 112 test',
+                    url: 'github.com/esrakadah/devfest-2026-backyard-barista-cloudrun',
+                    size: _qrSize,
+                  ),
                 ),
               ),
             ],

@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:flutter/material.dart';
 
 /// The pictures of the five rule slides. Each rule is told as one drawing the speaker can point at:
@@ -12,7 +13,14 @@ const double _gap = 18;
 
 /// A titled dark plate holding one part of a diagram.
 class DiagramPanel extends StatelessWidget {
-  const DiagramPanel({required this.label, required this.accentColor, required this.child, this.tag, super.key});
+  const DiagramPanel({
+    required this.label,
+    required this.accentColor,
+    required this.child,
+    this.tag,
+    this.leading,
+    super.key,
+  });
 
   static const double _padding = 22;
   static const double _labelSize = 20;
@@ -23,10 +31,13 @@ class DiagramPanel extends StatelessWidget {
   final Color accentColor;
   final Widget child;
   final String? tag;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 320),
+      curve: DeckMotion.smooth,
       padding: const EdgeInsets.all(_padding),
       decoration: BoxDecoration(
         color: DeckColors.surface,
@@ -38,6 +49,10 @@ class DiagramPanel extends StatelessWidget {
         children: [
           Row(
             children: [
+              if (leading != null) ...[
+                leading!,
+                const SizedBox(width: 10),
+              ],
               Expanded(
                 child: Text(
                   label,
@@ -53,7 +68,9 @@ class DiagramPanel extends StatelessWidget {
                 ),
               ),
               if (tag != null)
-                Container(
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 320),
+                  curve: DeckMotion.smooth,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                   decoration: BoxDecoration(
                     color: DeckColors.surfaceInset,
@@ -195,6 +212,8 @@ class _FlowArrow extends StatelessWidget {
   const _FlowArrow({this.color = DeckColors.mutedText, this.label, this.isBlocked = false});
 
   static const double _width = 96;
+  static const double _connectorWidth = 76;
+  static const double _connectorHeight = 34;
   static const double _iconSize = 52;
   static const double _labelSize = 18;
 
@@ -209,7 +228,10 @@ class _FlowArrow extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(isBlocked ? Icons.block_rounded : Icons.arrow_forward_rounded, size: _iconSize, color: color),
+          if (isBlocked)
+            Icon(Icons.block_rounded, size: _iconSize, color: color)
+          else
+            DeckFlowConnector(color: color, width: _connectorWidth, height: _connectorHeight),
           if (label != null)
             Text(
               label!,
@@ -311,69 +333,117 @@ class GuardFlowDiagram extends StatelessWidget {
 
   Widget _lane({required bool isGuarded}) {
     final laneColor = isGuarded ? DeckColors.googleGreen : DeckColors.googleRed;
+    final baseDelayMs = isGuarded ? 160 : 40;
+    const stepMs = 55;
+    Duration delayFor(int step) => Duration(milliseconds: baseDelayMs + step * stepMs);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _LaneLabel(isGuarded ? 'SONRA' : 'ÖNCE', color: laneColor),
+        DeckReveal(
+          delay: delayFor(0),
+          offset: const Offset(DeckMotion.slideNudge, 0),
+          child: _LaneLabel(isGuarded ? 'SONRA' : 'ÖNCE', color: laneColor),
+        ),
         const SizedBox(width: _gap),
-        const Expanded(
+        Expanded(
           flex: 5,
-          child: _FlowNode(
-            title: 'Tepsi',
-            line: 'Tatlı sipariş, içinde gizli tuz',
-            accentColor: DeckColors.googleYellow,
-            visual: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _CafePicture('espresso.png', size: _trayPictureSize),
-                SizedBox(width: _trayPictureGap),
-                _CafePicture(isIzmirDeck ? 'izmir_bomba.png' : 'baklava.png', size: _trayPictureSize),
-                SizedBox(width: _trayPictureGap),
-                _CafePicture('salt_shaker.png', size: _trayPictureSize),
-              ],
+          child: DeckReveal(
+            delay: delayFor(1),
+            offset: const Offset(DeckMotion.slideNudge, 0),
+            child: const _FlowNode(
+              title: 'Tepsi',
+              line: 'Tatlı sipariş, içinde gizli tuz',
+              accentColor: DeckColors.googleYellow,
+              visual: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _CafePicture('espresso.png', size: _trayPictureSize),
+                  SizedBox(width: _trayPictureGap),
+                  _CafePicture(isIzmirDeck ? 'izmir_bomba.png' : 'baklava.png', size: _trayPictureSize),
+                  SizedBox(width: _trayPictureGap),
+                  _CafePicture('salt_shaker.png', size: _trayPictureSize),
+                ],
+              ),
             ),
           ),
         ),
-        const Center(child: _FlowArrow()),
-        const Expanded(
+        Center(
+          child: DeckReveal(
+            delay: delayFor(2),
+            offset: const Offset(DeckMotion.slideNudge, 0),
+            child: const _FlowArrow(),
+          ),
+        ),
+        Expanded(
           flex: 4,
-          child: _FlowNode(
-            title: 'Gemini',
-            line: 'Tuzu kaçırırsa:\n"5 yıldız, tatlı!"',
-            accentColor: DeckColors.googleBlue,
-            visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+          child: DeckReveal(
+            delay: delayFor(3),
+            offset: const Offset(DeckMotion.slideNudge, 0),
+            child: const _FlowNode(
+              title: 'Gemini',
+              line: 'Tuzu kaçırırsa:\n"5 yıldız, tatlı!"',
+              accentColor: DeckColors.googleBlue,
+              visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+            ),
           ),
         ),
         if (isGuarded) ...[
-          const Center(child: _FlowArrow()),
-          const Expanded(
-            flex: 4,
-            child: _FlowNode(
-              title: 'Guard (kod)',
-              line: 'Tepside tuz var.\nKarar uymuyor.',
-              accentColor: DeckColors.googleGreen,
-              visual: _IconBadge(Icons.shield_rounded, color: DeckColors.googleGreen),
+          Center(
+            child: DeckReveal(
+              delay: delayFor(4),
+              offset: const Offset(DeckMotion.slideNudge, 0),
+              child: const _FlowArrow(),
             ),
           ),
-          const Center(child: _FlowArrow(color: DeckColors.googleGreen, label: 'cevap atılır', isBlocked: true)),
+          Expanded(
+            flex: 4,
+            child: DeckReveal(
+              delay: delayFor(5),
+              offset: const Offset(DeckMotion.slideNudge, 0),
+              child: const _FlowNode(
+                title: 'Guard (kod)',
+                line: 'Tepside tuz var.\nKarar uymuyor.',
+                accentColor: DeckColors.googleGreen,
+                visual: _IconBadge(Icons.shield_rounded, color: DeckColors.googleGreen),
+              ),
+            ),
+          ),
+          Center(
+            child: DeckReveal(
+              delay: delayFor(6),
+              offset: const Offset(DeckMotion.slideNudge, 0),
+              child: const _FlowArrow(color: DeckColors.googleGreen, label: 'cevap atılır', isBlocked: true),
+            ),
+          ),
         ] else
-          const Center(child: _FlowArrow(color: DeckColors.googleRed, label: 'kontrol yok')),
+          Center(
+            child: DeckReveal(
+              delay: delayFor(4),
+              offset: const Offset(DeckMotion.slideNudge, 0),
+              child: const _FlowArrow(color: DeckColors.googleRed, label: 'kontrol yok'),
+            ),
+          ),
         Expanded(
           flex: 4,
-          child: _FlowNode(
-            title: isGuarded ? 'Ekranda 1 yıldız' : 'Ekranda 5 yıldız',
-            line: isGuarded ? 'Hazır yanıt devrede' : 'Tuzlu tepsi ödül aldı',
-            accentColor: laneColor,
-            visual: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _CafePicture(
-                  isGuarded ? 'customer_salty_disgusted.png' : 'customer_happy.png',
-                  size: _facePictureSize,
-                ),
-                const SizedBox(width: _trayPictureGap),
-                _StarRow(filled: isGuarded ? _rightStars : _wrongStars, color: laneColor),
-              ],
+          child: DeckReveal(
+            delay: delayFor(isGuarded ? 7 : 5),
+            offset: const Offset(DeckMotion.slideNudge, 0),
+            child: _FlowNode(
+              title: isGuarded ? 'Ekranda 1 yıldız' : 'Ekranda 5 yıldız',
+              line: isGuarded ? 'Hazır yanıt devrede' : 'Tuzlu tepsi ödül aldı',
+              accentColor: laneColor,
+              visual: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _CafePicture(
+                    isGuarded ? 'customer_salty_disgusted.png' : 'customer_happy.png',
+                    size: _facePictureSize,
+                  ),
+                  const SizedBox(width: _trayPictureGap),
+                  _StarRow(filled: isGuarded ? _rightStars : _wrongStars, color: laneColor),
+                ],
+              ),
             ),
           ),
         ),
@@ -440,11 +510,26 @@ class ClosedListDiagram extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _VerdictFace('customer_happy.png', name: 'Tatlı', value: 'sweet_perfection'),
+                        DeckReveal(
+                          delay: Duration(milliseconds: 100),
+                          initialScale: 0.92,
+                          curve: DeckMotion.pop,
+                          child: _VerdictFace('customer_happy.png', name: 'Tatlı', value: 'sweet_perfection'),
+                        ),
                         SizedBox(width: 24),
-                        _VerdictFace('customer_salty_disgusted.png', name: 'Tuzlu', value: 'salty_sabotage'),
+                        DeckReveal(
+                          delay: Duration(milliseconds: 190),
+                          initialScale: 0.92,
+                          curve: DeckMotion.pop,
+                          child: _VerdictFace('customer_salty_disgusted.png', name: 'Tuzlu', value: 'salty_sabotage'),
+                        ),
                         SizedBox(width: 24),
-                        _VerdictFace('customer_shocked.png', name: 'Acı', value: 'spicy_chaos'),
+                        DeckReveal(
+                          delay: Duration(milliseconds: 280),
+                          initialScale: 0.92,
+                          curve: DeckMotion.pop,
+                          child: _VerdictFace('customer_shocked.png', name: 'Acı', value: 'spicy_chaos'),
+                        ),
                       ],
                     ),
                     SizedBox(height: 16),
@@ -482,9 +567,15 @@ class ClosedListDiagram extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: _rowGap),
-                for (final verdictCase in _cases) ...[
-                  Expanded(child: _caseRow(verdictCase)),
-                  if (verdictCase != _cases.last) const SizedBox(height: _rowGap),
+                for (var index = 0; index < _cases.length; index++) ...[
+                  Expanded(
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 180 + index * 65),
+                      offset: const Offset(DeckMotion.slideNudge, 0),
+                      child: _caseRow(_cases[index]),
+                    ),
+                  ),
+                  if (index < _cases.length - 1) const SizedBox(height: _rowGap),
                 ],
               ],
             ),
@@ -711,9 +802,15 @@ class OrderStateDiagram extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final combination in _combinations) ...[
-                  Expanded(child: _combinationRow(combination)),
-                  if (combination != _combinations.last) const SizedBox(height: _rowGap),
+                for (var index = 0; index < _combinations.length; index++) ...[
+                  Expanded(
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 60 + index * 50),
+                      offset: const Offset(DeckMotion.slideNudge, 0),
+                      child: _combinationRow(_combinations[index]),
+                    ),
+                  ),
+                  if (index < _combinations.length - 1) const SizedBox(height: _rowGap),
                 ],
               ],
             ),
@@ -726,7 +823,9 @@ class OrderStateDiagram extends StatelessWidget {
             label: 'SONRA · sealed class OrderState',
             tag: showsSealedPanel ? '3 HAL' : 'BİRAZDAN',
             accentColor: showsSealedPanel ? DeckColors.googleGreen : DeckColors.mutedText,
-            child: showsSealedPanel ? const _SealedOrderStatePanel() : _waitingRightPanel(),
+            child: showsSealedPanel
+                ? const _SealedOrderStatePanel(key: ValueKey<String>('sealed-order-state-panel'))
+                : _waitingRightPanel(),
           ),
         ),
       ],
@@ -794,7 +893,9 @@ class OrderStateDiagram extends StatelessWidget {
             ),
         ],
         const SizedBox(height: 12),
-        Container(
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 320),
+          curve: DeckMotion.smooth,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           decoration: BoxDecoration(
             color: accent.withValues(alpha: 0.14),
@@ -818,193 +919,187 @@ class OrderStateDiagram extends StatelessWidget {
   }
 
   Widget _combinationRow(_OrderCombination combination) {
+    final isValid = combination.makesSense;
+    final blockedColor = DeckColors.googleRed.withValues(alpha: _blockedTintOpacity);
+
+    final Color fillColor;
+    final Color borderColor;
+    final double borderWidth;
+    final IconData icon;
+    final Color iconColor;
+    final TextStyle variablesStyle;
+    final String rightLabel;
+    final TextStyle rightLabelStyle;
+
     switch (step) {
       case OrderStateStep.allCombinations:
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: DeckColors.surfaceElevated,
-            borderRadius: BorderRadius.circular(_rowRadius),
-            border: Border.all(color: DeckColors.outlineLight.withValues(alpha: _rowBorderOpacity)),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.help_outline_rounded, size: _rowIconSize, color: DeckColors.googleYellow),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  combination.variables,
-                  style: const TextStyle(
-                    fontFamily: DeckFonts.mono,
-                    fontSize: _variablesSize,
-                    color: DeckColors.offWhite,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                combination.meaning,
-                style: const TextStyle(
-                  fontFamily: DeckFonts.sans,
-                  fontSize: _meaningSize,
-                  fontWeight: FontWeight.w600,
-                  color: DeckColors.offWhite,
-                ),
-              ),
-            ],
-          ),
+        fillColor = DeckColors.surfaceElevated;
+        borderColor = DeckColors.outlineLight.withValues(alpha: _rowBorderOpacity);
+        borderWidth = 1;
+        icon = Icons.help_outline_rounded;
+        iconColor = DeckColors.googleYellow;
+        variablesStyle = const TextStyle(
+          fontFamily: DeckFonts.mono,
+          fontSize: _variablesSize,
+          color: DeckColors.offWhite,
+        );
+        rightLabel = combination.meaning;
+        rightLabelStyle = const TextStyle(
+          fontFamily: DeckFonts.sans,
+          fontSize: _meaningSize,
+          fontWeight: FontWeight.w600,
+          color: DeckColors.offWhite,
         );
 
       case OrderStateStep.invalidHighlighted:
-        final isValid = combination.makesSense;
         final rowColor = isValid ? DeckColors.googleGreen : DeckColors.googleRed;
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: rowColor.withValues(alpha: isValid ? _rowFillOpacity : _invalidHighlightFillOpacity),
-            borderRadius: BorderRadius.circular(_rowRadius),
-            border: Border.all(
-              color: rowColor.withValues(alpha: isValid ? _rowBorderOpacity : _invalidHighlightBorderOpacity),
-              width: isValid ? 1 : 1.5,
-            ),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                isValid ? Icons.check_circle_rounded : Icons.error_rounded,
-                size: _rowIconSize,
-                color: rowColor,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  combination.variables,
-                  style: const TextStyle(
-                    fontFamily: DeckFonts.mono,
-                    fontSize: _variablesSize,
-                    color: DeckColors.offWhite,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                combination.meaning,
-                style: TextStyle(
-                  fontFamily: DeckFonts.sans,
-                  fontSize: _meaningSize,
-                  fontWeight: FontWeight.w700,
-                  color: rowColor,
-                ),
-              ),
-            ],
-          ),
+        fillColor = rowColor.withValues(alpha: isValid ? _rowFillOpacity : _invalidHighlightFillOpacity);
+        borderColor = rowColor.withValues(alpha: isValid ? _rowBorderOpacity : _invalidHighlightBorderOpacity);
+        borderWidth = isValid ? 1 : 1.5;
+        icon = isValid ? Icons.check_circle_rounded : Icons.error_rounded;
+        iconColor = rowColor;
+        variablesStyle = const TextStyle(
+          fontFamily: DeckFonts.mono,
+          fontSize: _variablesSize,
+          color: DeckColors.offWhite,
+        );
+        rightLabel = combination.meaning;
+        rightLabelStyle = TextStyle(
+          fontFamily: DeckFonts.sans,
+          fontSize: _meaningSize,
+          fontWeight: FontWeight.w700,
+          color: rowColor,
         );
 
       case OrderStateStep.sealedStates:
-        if (combination.makesSense) {
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: DeckColors.googleGreen.withValues(alpha: _rowFillOpacity),
-              borderRadius: BorderRadius.circular(_rowRadius),
-              border: Border.all(color: DeckColors.googleGreen.withValues(alpha: _rowBorderOpacity)),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.check_circle_rounded, size: _rowIconSize, color: DeckColors.googleGreen),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    combination.variables,
-                    style: const TextStyle(
-                      fontFamily: DeckFonts.mono,
-                      fontSize: _variablesSize,
-                      color: DeckColors.offWhite,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  combination.meaning,
-                  style: const TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: _meaningSize,
-                    fontWeight: FontWeight.w700,
-                    color: DeckColors.googleGreen,
-                  ),
-                ),
-              ],
-            ),
+        if (isValid) {
+          fillColor = DeckColors.googleGreen.withValues(alpha: _rowFillOpacity);
+          borderColor = DeckColors.googleGreen.withValues(alpha: _rowBorderOpacity);
+          borderWidth = 1;
+          icon = Icons.check_circle_rounded;
+          iconColor = DeckColors.googleGreen;
+          variablesStyle = const TextStyle(
+            fontFamily: DeckFonts.mono,
+            fontSize: _variablesSize,
+            color: DeckColors.offWhite,
+          );
+          rightLabel = combination.meaning;
+          rightLabelStyle = const TextStyle(
+            fontFamily: DeckFonts.sans,
+            fontSize: _meaningSize,
+            fontWeight: FontWeight.w700,
+            color: DeckColors.googleGreen,
+          );
+        } else {
+          fillColor = DeckColors.surfaceInset;
+          borderColor = DeckColors.outline;
+          borderWidth = 1;
+          icon = Icons.block_rounded;
+          iconColor = blockedColor;
+          variablesStyle = TextStyle(
+            fontFamily: DeckFonts.mono,
+            fontSize: _variablesSize,
+            color: DeckColors.mutedText,
+            decoration: TextDecoration.lineThrough,
+            decorationColor: blockedColor,
+            decorationThickness: 2.2,
+          );
+          rightLabel = 'YAZILAMAZ';
+          rightLabelStyle = TextStyle(
+            fontFamily: DeckFonts.mono,
+            fontSize: _meaningSize - 2,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+            color: blockedColor,
           );
         }
-
-        final blockedColor = DeckColors.googleRed.withValues(alpha: _blockedTintOpacity);
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: DeckColors.surfaceInset,
-            borderRadius: BorderRadius.circular(_rowRadius),
-            border: Border.all(color: DeckColors.outline),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.block_rounded, size: _rowIconSize, color: blockedColor),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  combination.variables,
-                  style: TextStyle(
-                    fontFamily: DeckFonts.mono,
-                    fontSize: _variablesSize,
-                    color: DeckColors.mutedText,
-                    decoration: TextDecoration.lineThrough,
-                    decorationColor: blockedColor,
-                    decorationThickness: 2.2,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'YAZILAMAZ',
-                style: TextStyle(
-                  fontFamily: DeckFonts.mono,
-                  fontSize: _meaningSize - 2,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.6,
-                  color: blockedColor,
-                ),
-              ),
-            ],
-          ),
-        );
     }
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 320),
+      curve: DeckMotion.smooth,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: fillColor,
+        borderRadius: BorderRadius.circular(_rowRadius),
+        border: Border.all(color: borderColor, width: borderWidth),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: _rowIconSize, color: iconColor),
+          const SizedBox(width: 12),
+          Expanded(child: Text(combination.variables, style: variablesStyle)),
+          const SizedBox(width: 12),
+          Text(rightLabel, style: rightLabelStyle),
+        ],
+      ),
+    );
   }
 }
 
 class _SealedOrderStatePanel extends StatelessWidget {
-  const _SealedOrderStatePanel();
+  const _SealedOrderStatePanel({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(child: _OrderStateChip(Icons.storefront_rounded, name: 'Boşta', type: 'OrderIdle')),
-        Icon(Icons.arrow_downward_rounded, size: OrderStateDiagram._stateArrowSize, color: DeckColors.googleGreen),
-        Expanded(child: _OrderStateChip(Icons.hourglass_top_rounded, name: 'Jüride', type: 'OrderEvaluating')),
-        Icon(Icons.arrow_downward_rounded, size: OrderStateDiagram._stateArrowSize, color: DeckColors.googleGreen),
         Expanded(
-          child: _OrderStateChip(Icons.reviews_rounded, name: 'Servis edildi', type: 'OrderServed + kart'),
+          child: DeckReveal(
+            key: ValueKey<String>('sealed-state-idle'),
+            delay: Duration(milliseconds: 60),
+            child: _OrderStateChip(Icons.storefront_rounded, name: 'Boşta', type: 'OrderIdle'),
+          ),
+        ),
+        DeckReveal(
+          key: ValueKey<String>('sealed-arrow-1'),
+          delay: Duration(milliseconds: 140),
+          offset: Offset(0, 10),
+          child: Icon(
+            Icons.arrow_downward_rounded,
+            size: OrderStateDiagram._stateArrowSize,
+            color: DeckColors.googleGreen,
+          ),
+        ),
+        Expanded(
+          child: DeckReveal(
+            key: ValueKey<String>('sealed-state-evaluating'),
+            delay: Duration(milliseconds: 180),
+            child: _OrderStateChip(Icons.hourglass_top_rounded, name: 'Jüride', type: 'OrderEvaluating'),
+          ),
+        ),
+        DeckReveal(
+          key: ValueKey<String>('sealed-arrow-2'),
+          delay: Duration(milliseconds: 260),
+          offset: Offset(0, 10),
+          child: Icon(
+            Icons.arrow_downward_rounded,
+            size: OrderStateDiagram._stateArrowSize,
+            color: DeckColors.googleGreen,
+          ),
+        ),
+        Expanded(
+          child: DeckReveal(
+            key: ValueKey<String>('sealed-state-served'),
+            delay: Duration(milliseconds: 300),
+            child: _OrderStateChip(Icons.reviews_rounded, name: 'Servis edildi', type: 'OrderServed + kart'),
+          ),
         ),
         SizedBox(height: 10),
-        Text(
-          'Dördüncü hal yok: yazmaya kalkarsan derlenmez.',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: DeckFonts.sans,
-            fontSize: OrderStateDiagram._closingSize,
-            fontWeight: FontWeight.w600,
-            color: DeckColors.offWhite,
+        DeckReveal(
+          key: ValueKey<String>('sealed-state-closing'),
+          delay: Duration(milliseconds: 400),
+          offset: Offset(0, 12),
+          child: Text(
+            'Dördüncü hal yok: yazmaya kalkarsan derlenmez.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: DeckFonts.sans,
+              fontSize: OrderStateDiagram._closingSize,
+              fontWeight: FontWeight.w600,
+              color: DeckColors.offWhite,
+            ),
           ),
         ),
       ],
@@ -1143,9 +1238,9 @@ class FallbackTimelineDiagram extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final plan in _plans) ...[
-            Expanded(child: _planRow(plan)),
-            if (plan != _plans.last) _handOver(),
+          for (var index = 0; index < _plans.length; index++) ...[
+            Expanded(child: _planRow(_plans[index], index)),
+            if (index < _plans.length - 1) _handOver(),
           ],
           _axis(),
         ],
@@ -1153,49 +1248,53 @@ class FallbackTimelineDiagram extends StatelessWidget {
     );
   }
 
-  Widget _planRow(_FallbackPlan plan) {
+  Widget _planRow(_FallbackPlan plan, int index) {
     return Row(
       children: [
         SizedBox(
           width: _labelColumnWidth,
-          child: Row(
-            children: [
-              Text(
-                plan.letter,
-                style: TextStyle(
-                  fontFamily: DeckFonts.sans,
-                  fontSize: _letterSize,
-                  fontWeight: FontWeight.w700,
-                  color: plan.color,
+          child: DeckReveal(
+            delay: Duration(milliseconds: 60 + index * 90),
+            offset: const Offset(DeckMotion.slideNudge, 0),
+            child: Row(
+              children: [
+                Text(
+                  plan.letter,
+                  style: TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: _letterSize,
+                    fontWeight: FontWeight.w700,
+                    color: plan.color,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      plan.name,
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: _nameSize,
-                        fontWeight: FontWeight.w700,
-                        color: DeckColors.offWhite,
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        plan.name,
+                        style: const TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: _nameSize,
+                          fontWeight: FontWeight.w700,
+                          color: DeckColors.offWhite,
+                        ),
                       ),
-                    ),
-                    Text(
-                      plan.where,
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: _whereSize,
-                        color: DeckColors.mutedText,
+                      Text(
+                        plan.where,
+                        style: const TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: _whereSize,
+                          color: DeckColors.mutedText,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -1205,40 +1304,53 @@ class FallbackTimelineDiagram extends StatelessWidget {
               final limitWidth = (plan.limitSeconds * pixelsPerSecond).clamp(_minimumBarWidth, constraints.maxWidth);
               final measuredFrom = plan.measuredFromSeconds;
               final measuredTo = plan.measuredToSeconds;
-              return Stack(
-                alignment: Alignment.centerLeft,
-                children: [
-                  Container(
-                    width: limitWidth,
-                    height: _barHeight,
-                    decoration: BoxDecoration(
-                      color: plan.color.withValues(alpha: measuredFrom == null ? 1 : _limitFillOpacity),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: plan.color, width: 2),
-                    ),
-                  ),
-                  if (measuredFrom != null && measuredTo != null)
-                    Positioned(
-                      left: measuredFrom * pixelsPerSecond,
-                      child: Container(
-                        width: (measuredTo - measuredFrom) * pixelsPerSecond,
+              return DeckProgressSweep(
+                ratio: 1,
+                delay: Duration(milliseconds: 140 + index * 110),
+                builder: (context, sweep) {
+                  final animatedLimitWidth = _minimumBarWidth + (limitWidth - _minimumBarWidth) * sweep;
+                  final measuredWidth = (measuredFrom != null && measuredTo != null)
+                      ? (measuredTo - measuredFrom) * pixelsPerSecond * sweep
+                      : 0.0;
+                  return Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      Container(
+                        width: animatedLimitWidth,
                         height: _barHeight,
-                        decoration: BoxDecoration(color: plan.color, borderRadius: BorderRadius.circular(10)),
+                        decoration: BoxDecoration(
+                          color: plan.color.withValues(alpha: measuredFrom == null ? 1 : _limitFillOpacity),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: plan.color, width: 2),
+                        ),
                       ),
-                    ),
-                  Positioned(
-                    left: limitWidth + 14,
-                    child: Text(
-                      plan.measuredLabel == null ? plan.limitLabel : '${plan.limitLabel} · ${plan.measuredLabel}',
-                      style: TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: _barLabelSize,
-                        fontWeight: FontWeight.w700,
-                        color: plan.color,
+                      if (measuredFrom != null && measuredTo != null)
+                        Positioned(
+                          left: measuredFrom * pixelsPerSecond,
+                          child: Container(
+                            width: measuredWidth,
+                            height: _barHeight,
+                            decoration: BoxDecoration(color: plan.color, borderRadius: BorderRadius.circular(10)),
+                          ),
+                        ),
+                      Positioned(
+                        left: limitWidth + 14,
+                        child: Opacity(
+                          opacity: sweep.clamp(0.0, 1.0),
+                          child: Text(
+                            plan.measuredLabel == null ? plan.limitLabel : '${plan.limitLabel} · ${plan.measuredLabel}',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: _barLabelSize,
+                              fontWeight: FontWeight.w700,
+                              color: plan.color,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ],
+                    ],
+                  );
+                },
               );
             },
           ),
@@ -1304,25 +1416,43 @@ class KeyProxyDiagram extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _LaneLabel('YANLIŞ', color: DeckColors.googleRed),
+              DeckReveal(
+                delay: Duration(milliseconds: 40),
+                offset: Offset(DeckMotion.slideNudge, 0),
+                child: _LaneLabel('YANLIŞ', color: DeckColors.googleRed),
+              ),
               SizedBox(width: _gap),
               Expanded(
                 flex: 5,
-                child: _FlowNode(
-                  title: 'Tarayıcı',
-                  line: 'Anahtar sayfanın içinde:\nherkes okur',
-                  accentColor: DeckColors.googleRed,
-                  visual: _KeyedBadge(Icons.phone_iphone_rounded, color: DeckColors.googleRed, hasKey: true),
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 110),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowNode(
+                    title: 'Tarayıcı',
+                    line: 'Anahtar sayfanın içinde:\nherkes okur',
+                    accentColor: DeckColors.googleRed,
+                    visual: _KeyedBadge(Icons.phone_iphone_rounded, color: DeckColors.googleRed, hasKey: true),
+                  ),
                 ),
               ),
-              Center(child: _FlowArrow(color: DeckColors.googleRed)),
+              Center(
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 180),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowArrow(color: DeckColors.googleRed),
+                ),
+              ),
               Expanded(
                 flex: 4,
-                child: _FlowNode(
-                  title: 'Gemini',
-                  line: 'Fatura sizin',
-                  accentColor: DeckColors.googleBlue,
-                  visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 240),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowNode(
+                    title: 'Gemini',
+                    line: 'Fatura sizin',
+                    accentColor: DeckColors.googleBlue,
+                    visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+                  ),
                 ),
               ),
             ],
@@ -1333,35 +1463,63 @@ class KeyProxyDiagram extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _LaneLabel('OYUNDA', color: DeckColors.googleGreen),
+              DeckReveal(
+                delay: Duration(milliseconds: 180),
+                offset: Offset(DeckMotion.slideNudge, 0),
+                child: _LaneLabel('OYUNDA', color: DeckColors.googleGreen),
+              ),
               SizedBox(width: _gap),
               Expanded(
                 flex: 4,
-                child: _FlowNode(
-                  title: 'Telefonunuz',
-                  line: 'Anahtar yok',
-                  accentColor: DeckColors.googleYellow,
-                  visual: _KeyedBadge(Icons.phone_iphone_rounded, color: DeckColors.googleYellow, hasKey: false),
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 250),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowNode(
+                    title: 'Telefonunuz',
+                    line: 'Anahtar yok',
+                    accentColor: DeckColors.googleYellow,
+                    visual: _KeyedBadge(Icons.phone_iphone_rounded, color: DeckColors.googleYellow, hasKey: false),
+                  ),
                 ),
               ),
-              Center(child: _FlowArrow()),
+              Center(
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 320),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowArrow(),
+                ),
+              ),
               Expanded(
                 flex: 4,
-                child: _FlowNode(
-                  title: 'Proxy',
-                  line: 'Cloud Run:\nanahtarı o ekler',
-                  accentColor: DeckColors.googleGreen,
-                  visual: _KeyedBadge(Icons.dns_rounded, color: DeckColors.googleGreen, hasKey: true),
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 380),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowNode(
+                    title: 'Proxy',
+                    line: 'Cloud Run:\nanahtarı o ekler',
+                    accentColor: DeckColors.googleGreen,
+                    visual: _KeyedBadge(Icons.dns_rounded, color: DeckColors.googleGreen, hasKey: true),
+                  ),
                 ),
               ),
-              Center(child: _FlowArrow(color: DeckColors.googleGreen)),
+              Center(
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 450),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowArrow(color: DeckColors.googleGreen),
+                ),
+              ),
               Expanded(
                 flex: 3,
-                child: _FlowNode(
-                  title: 'Gemini',
-                  line: 'Cevap',
-                  accentColor: DeckColors.googleBlue,
-                  visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 510),
+                  offset: Offset(DeckMotion.slideNudge, 0),
+                  child: _FlowNode(
+                    title: 'Gemini',
+                    line: 'Cevap',
+                    accentColor: DeckColors.googleBlue,
+                    visual: _IconBadge(Icons.auto_awesome, color: DeckColors.googleBlue),
+                  ),
                 ),
               ),
             ],

@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -48,33 +49,42 @@ class TodayPlanSlide extends FlutterDeckSlideWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: _HorizontalPartStrip(
-                        badge: '1 · 6 DK',
-                        icon: Icons.sports_esports_rounded,
-                        title: 'Canlı oyun',
-                        scope: "2 örnek + 3 dk QR yarışı · İlk 3'e ödül",
-                        accentColor: DeckColors.googleGreen,
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 220),
+                        child: _HorizontalPartStrip(
+                          badge: '1 · 6 DK',
+                          icon: Icons.sports_esports_rounded,
+                          title: 'Canlı oyun',
+                          scope: "2 örnek + 3 dk QR yarışı · İlk 3'e ödül",
+                          accentColor: DeckColors.googleGreen,
+                        ),
                       ),
                     ),
                     SizedBox(height: 14),
                     Expanded(
-                      child: _HorizontalPartStrip(
-                        badge: '2 · 19 DK',
-                        icon: Icons.rule_rounded,
-                        title: 'Beş canlı mimari kural',
-                        scope: 'Kod + yerel Gemma 4',
-                        accentColor: DeckColors.googleYellow,
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 310),
+                        child: _HorizontalPartStrip(
+                          badge: '2 · 19 DK',
+                          icon: Icons.rule_rounded,
+                          title: 'Beş canlı mimari kural',
+                          scope: 'Kod + yerel Gemma 4',
+                          accentColor: DeckColors.googleYellow,
+                        ),
                       ),
                     ),
                     SizedBox(height: 14),
                     Expanded(
-                      child: _HorizontalPartStrip(
-                        badge: '3 · 11 DK',
-                        icon: Icons.emoji_events_rounded,
-                        title: 'Podyum ve S&C',
-                        scope: 'Özet & ödül (4 dk) + Soru-cevap (7 dk)',
-                        accentColor: DeckColors.googleBlue,
-                        trailingPills: ['Dash', 'Gözlük', 'Sticker'],
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 400),
+                        child: _HorizontalPartStrip(
+                          badge: '3 · 11 DK',
+                          icon: Icons.emoji_events_rounded,
+                          title: 'Podyum ve S&C',
+                          scope: 'Özet & ödül (4 dk) + Soru-cevap (7 dk)',
+                          accentColor: DeckColors.googleBlue,
+                          trailingPills: ['Dash', 'Gözlük', 'Sticker'],
+                        ),
                       ),
                     ),
                   ],

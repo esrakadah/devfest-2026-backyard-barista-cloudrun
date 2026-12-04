@@ -1,6 +1,7 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -46,14 +47,28 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(child: _PollJar(letter: 'A', assetFileName: 'sugar_jar.png', size: _jarSize)),
+              Center(
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 100),
+                  initialScale: 0.95,
+                  offset: Offset(0, 24),
+                  child: _PollJar(letter: 'A', assetFileName: 'sugar_jar.png', size: _jarSize),
+                ),
+              ),
               SizedBox(width: _gap),
               Center(
-                child: _PollJar(
-                  letter: 'B',
-                  assetFileName: 'salt_shaker.png',
-                  size: _jarSize,
-                  tightenFraming: true,
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 200),
+                  initialScale: 0.95,
+                  offset: Offset(0, 24),
+                  child: DeckPlayfulWiggle(
+                    child: _PollJar(
+                      letter: 'B',
+                      assetFileName: 'salt_shaker.png',
+                      size: _jarSize,
+                      tightenFraming: true,
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: _gap * 1.5),
@@ -62,38 +77,49 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Outcome(
-                      assetFileName: 'customer_salty_disgusted.png',
-                      size: _faceSize,
-                      stars: 1,
-                      headline: isTurkishDeck
-                          ? (isIzmirDeck ? "İzmir Bomba'ya tuz" : 'Baklavaya tuz')
-                          : 'Salt in the baklava',
-                      verdict: isTurkishDeck ? null : 'tasteVerdict: "salty_sabotage"',
-                      color: DeckColors.googleRed,
+                    DeckReveal(
+                      delay: Duration(milliseconds: 280),
+                      offset: Offset(20, 0),
+                      child: _Outcome(
+                        assetFileName: 'customer_salty_disgusted.png',
+                        size: _faceSize,
+                        stars: 1,
+                        headline: isTurkishDeck
+                            ? (isIzmirDeck ? "İzmir Bomba'ya tuz" : 'Baklavaya tuz')
+                            : 'Salt in the baklava',
+                        verdict: isTurkishDeck ? null : 'tasteVerdict: "salty_sabotage"',
+                        color: DeckColors.googleRed,
+                      ),
                     ),
                     SizedBox(height: _gap),
-                    _Outcome(
-                      assetFileName: 'customer_happy.png',
-                      size: _faceSize,
-                      stars: 5,
-                      headline: isTurkishDeck ? 'Şeker, siparişteki gibi' : 'Sugar, as ordered',
-                      verdict: isTurkishDeck ? null : 'tasteVerdict: "sweet_perfection"',
-                      color: DeckColors.googleGreen,
+                    DeckReveal(
+                      delay: Duration(milliseconds: 380),
+                      offset: Offset(20, 0),
+                      child: _Outcome(
+                        assetFileName: 'customer_happy.png',
+                        size: _faceSize,
+                        stars: 5,
+                        headline: isTurkishDeck ? 'Şeker, siparişteki gibi' : 'Sugar, as ordered',
+                        verdict: isTurkishDeck ? null : 'tasteVerdict: "sweet_perfection"',
+                        color: DeckColors.googleGreen,
+                      ),
                     ),
                     SizedBox(height: _gap),
-                    DeckCard(
-                      padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-                      backgroundColor: DeckColors.surfaceElevated,
-                      borderColor: DeckColors.googleYellow,
-                      child: Text(
-                        isTurkishDeck ? 'Bir tepsi. Bir karar.' : 'One tray. One JSON verdict.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: DeckFonts.sans,
-                          fontSize: DeckTypeScale.title,
-                          fontWeight: FontWeight.w700,
-                          color: DeckColors.onGroundAccent,
+                    DeckReveal(
+                      delay: Duration(milliseconds: 480),
+                      child: DeckCard(
+                        padding: EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+                        backgroundColor: DeckColors.surfaceElevated,
+                        borderColor: DeckColors.googleYellow,
+                        child: Text(
+                          isTurkishDeck ? 'Bir tepsi. Bir karar.' : 'One tray. One JSON verdict.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: DeckFonts.sans,
+                            fontSize: DeckTypeScale.title,
+                            fontWeight: FontWeight.w700,
+                            color: DeckColors.onGroundAccent,
+                          ),
                         ),
                       ),
                     ),

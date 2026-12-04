@@ -1,6 +1,7 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -26,7 +27,6 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
   static const double _bannerTextSize = 34;
   static const double _bannerRadius = 18;
   static const double _bannerBorderOpacity = 0.7;
-  static const double _arrowSize = 52;
 
   @override
   FlutterDeckSlide build(BuildContext context) {
@@ -45,56 +45,78 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: _StepCard(
-                        step: 'ADIM 1',
-                        title: 'Raftan seç',
-                        line: isIzmirDeck ? 'Kahve + İzmir Bomba + şeker' : 'Kahve + tatlı + şeker',
-                        accentColor: DeckColors.googleYellow,
-                        visual: _TrayVisual(),
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 80),
+                        offset: Offset(DeckMotion.slideNudge, 0),
+                        child: _StepCard(
+                          step: 'ADIM 1',
+                          title: 'Raftan seç',
+                          line: isIzmirDeck ? 'Kahve + İzmir Bomba + şeker' : 'Kahve + tatlı + şeker',
+                          accentColor: DeckColors.googleYellow,
+                          visual: _TrayVisual(),
+                        ),
                       ),
                     ),
-                    _StepArrow(),
+                    _StepArrow(delay: Duration(milliseconds: 160)),
                     Expanded(
-                      child: _StepCard(
-                        step: 'ADIM 2',
-                        title: 'Servis Et',
-                        line: 'Tepsiyi gönder',
-                        accentColor: DeckColors.googleBlue,
-                        visual: _ServeButtonMockup(),
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 220),
+                        offset: Offset(DeckMotion.slideNudge, 0),
+                        child: _StepCard(
+                          step: 'ADIM 2',
+                          title: 'Servis Et',
+                          line: 'Tepsiyi gönder',
+                          accentColor: DeckColors.googleBlue,
+                          visual: DeckPulseHalo(
+                            color: DeckColors.coreBlue,
+                            shape: BoxShape.rectangle,
+                            borderRadius: BorderRadius.all(Radius.circular(999)),
+                            maxScale: 1.22,
+                            child: _ServeButtonMockup(),
+                          ),
+                        ),
                       ),
                     ),
-                    _StepArrow(),
+                    _StepArrow(delay: Duration(milliseconds: 300)),
                     Expanded(
-                      child: _StepCard(
-                        step: 'ADIM 3',
-                        title: 'Jüri kartı',
-                        line: 'Yıldız + rozet',
-                        accentColor: DeckColors.googleGreen,
-                        visual: _ReviewCardReplica(),
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 360),
+                        offset: Offset(DeckMotion.slideNudge, 0),
+                        child: _StepCard(
+                          step: 'ADIM 3',
+                          title: 'Jüri kartı',
+                          line: 'Yıldız + rozet',
+                          accentColor: DeckColors.googleGreen,
+                          visual: _ReviewCardReplica(),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: _gap),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: _bannerPaddingHorizontal,
-                  vertical: _bannerPaddingVertical,
-                ),
-                decoration: BoxDecoration(
-                  color: DeckColors.surfaceElevated,
-                  borderRadius: BorderRadius.circular(_bannerRadius),
-                  border: Border.all(color: DeckColors.googleYellow.withValues(alpha: _bannerBorderOpacity), width: 2),
-                ),
-                child: const Text(
-                  'Doğru tepsi = 100 puan',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: DeckFonts.sans,
-                    fontSize: _bannerTextSize,
-                    fontWeight: FontWeight.w700,
-                    color: DeckColors.googleYellow,
+              DeckReveal(
+                delay: const Duration(milliseconds: 480),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: _bannerPaddingHorizontal,
+                    vertical: _bannerPaddingVertical,
+                  ),
+                  decoration: BoxDecoration(
+                    color: DeckColors.surfaceElevated,
+                    borderRadius: BorderRadius.circular(_bannerRadius),
+                    border:
+                        Border.all(color: DeckColors.googleYellow.withValues(alpha: _bannerBorderOpacity), width: 2),
+                  ),
+                  child: const Text(
+                    'Doğru tepsi = 100 puan',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: _bannerTextSize,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.googleYellow,
+                    ),
                   ),
                 ),
               ),
@@ -303,13 +325,24 @@ class _ReviewCardReplica extends StatelessWidget {
 }
 
 class _StepArrow extends StatelessWidget {
-  const _StepArrow();
+  const _StepArrow({required this.delay});
+
+  final Duration delay;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6),
-      child: Icon(Icons.arrow_forward_rounded, size: HowToPlaySlide._arrowSize, color: DeckColors.onGroundAccent),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: DeckReveal(
+          delay: delay,
+          offset: const Offset(12, 0),
+          child: const DeckFlowConnector(
+            color: DeckColors.onGroundAccent,
+            width: 44,
+          ),
+        ),
+      ),
     );
   }
 }

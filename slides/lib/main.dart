@@ -3,6 +3,7 @@ import 'package:backyard_barista_deck/plugins/presenter_menu_plugin.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/demo_hiccup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,7 +35,7 @@ class BackyardBaristaDeckApp extends StatelessWidget {
       client: _presenterClient,
       configuration: FlutterDeckConfiguration(
         slideSize: DeckCanvas.slideSize,
-        transition: const FlutterDeckTransition.fade(),
+        transition: const FlutterDeckTransition.custom(transitionBuilder: DeckSlideTransitionBuilder()),
         progressIndicator: PresentationTheme.progressIndicator,
         background: const FlutterDeckBackgroundConfiguration(
           light: FlutterDeckBackground.custom(child: DeckBackdrop()),
@@ -45,9 +46,7 @@ class BackyardBaristaDeckApp extends StatelessWidget {
         // In the Turkish deck, PresenterMenuPlugin owns nextSlide + B across both main and Presenter View,
         // so PageDown stops cleanly on Slide 26 and tap gestures cannot spill into /demo-hiccup.
         controls: const FlutterDeckControlsConfiguration(
-          gestures: isTurkishDeck
-              ? FlutterDeckGesturesConfiguration.disabled()
-              : FlutterDeckGesturesConfiguration(),
+          gestures: isTurkishDeck ? FlutterDeckGesturesConfiguration.disabled() : FlutterDeckGesturesConfiguration(),
           shortcuts: FlutterDeckShortcutsConfiguration(
             nextSlide: isTurkishDeck
                 ? <ShortcutActivator>{}

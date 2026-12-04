@@ -1,6 +1,7 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -40,47 +41,52 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-                      decoration: BoxDecoration(
-                        color: DeckColors.googleYellow.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: DeckColors.googleYellow, width: 1.8),
-                      ),
-                      child: const Row(
-                        children: [
-                          Icon(Icons.volume_off_rounded, color: DeckColors.googleYellow, size: 28),
-                          SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              'Sesi kıs · Kullanıcı adı yaz · Süre: 3 dk',
-                              style: TextStyle(
-                                fontFamily: DeckFonts.sans,
-                                fontSize: 25,
-                                fontWeight: FontWeight.w700,
-                                color: DeckColors.googleYellow,
+                    DeckReveal(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                        decoration: BoxDecoration(
+                          color: DeckColors.googleYellow.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: DeckColors.googleYellow, width: 1.8),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(Icons.volume_off_rounded, color: DeckColors.googleYellow, size: 28),
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                'Sesi kıs · Kullanıcı adı yaz · Süre: 3 dk',
+                                style: TextStyle(
+                                  fontFamily: DeckFonts.sans,
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.w700,
+                                  color: DeckColors.googleYellow,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: _gap),
                     Expanded(
-                      child: _TaskStripCard(
-                        badge: 'GÖREV 1',
-                        title: 'Tatlıya tuz at',
-                        detail: isIzmirDeck ? 'Kahve + Bomba + Tuz -> Servis Et' : 'Kahve + Tatlı + Tuz -> Servis Et',
-                        accentColor: DeckColors.googleYellow,
-                        trailing: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: SizedBox(
-                            width: 88,
-                            height: 88,
-                            child: Transform.scale(
-                              scale: 1.24,
-                              alignment: const Alignment(0, -0.35),
-                              child: Image.asset('assets/cafe/salt_shaker.png', fit: BoxFit.cover),
+                      child: DeckReveal(
+                        delay: const Duration(milliseconds: 100),
+                        child: _TaskStripCard(
+                          badge: 'GÖREV 1',
+                          title: 'Tatlıya tuz at',
+                          detail: isIzmirDeck ? 'Kahve + Bomba + Tuz -> Servis Et' : 'Kahve + Tatlı + Tuz -> Servis Et',
+                          accentColor: DeckColors.googleYellow,
+                          trailing: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: SizedBox(
+                              width: 88,
+                              height: 88,
+                              child: Transform.scale(
+                                scale: 1.24,
+                                alignment: const Alignment(0, -0.35),
+                                child: Image.asset('assets/cafe/salt_shaker.png', fit: BoxFit.cover),
+                              ),
                             ),
                           ),
                         ),
@@ -88,31 +94,37 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                     ),
                     const SizedBox(height: 14),
                     const Expanded(
-                      child: _TaskStripCard(
-                        badge: 'GÖREV 2',
-                        title: 'Jüri rozetini oku',
-                        detail: '"Jüri:" etiketini aklında tut',
-                        accentColor: DeckColors.googleBlue,
-                        trailing: PillTag(label: 'Jüri: ???', icon: Icons.verified),
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 180),
+                        child: _TaskStripCard(
+                          badge: 'GÖREV 2',
+                          title: 'Jüri rozetini oku',
+                          detail: '"Jüri:" etiketini aklında tut',
+                          accentColor: DeckColors.googleBlue,
+                          trailing: PillTag(label: 'Jüri: ???', icon: Icons.verified),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
                     Expanded(
-                      child: _TaskStripCard(
-                        badge: 'GÖREV 3',
-                        title: 'Hızlı geçiş yarışı',
-                        detail: 'Servis Et -> anında Sıradaki Müşteri',
-                        accentColor: DeckColors.googleGreen,
-                        trailing: Container(
-                          width: 84,
-                          height: 84,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: DeckColors.googleGreen.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.55)),
+                      child: DeckReveal(
+                        delay: const Duration(milliseconds: 260),
+                        child: _TaskStripCard(
+                          badge: 'GÖREV 3',
+                          title: 'Hızlı geçiş yarışı',
+                          detail: 'Servis Et -> anında Sıradaki Müşteri',
+                          accentColor: DeckColors.googleGreen,
+                          trailing: Container(
+                            width: 84,
+                            height: 84,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: DeckColors.googleGreen.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.55)),
+                            ),
+                            child: const Icon(Icons.touch_app_rounded, color: DeckColors.googleGreen, size: 42),
                           ),
-                          child: const Icon(Icons.touch_app_rounded, color: DeckColors.googleGreen, size: 42),
                         ),
                       ),
                     ),
@@ -121,14 +133,18 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
               ),
               const SizedBox(width: 24),
               const Center(
-                child: QrCodeCard(
-                  assetPath: isIzmirDeck
-                      ? 'assets/images/backyard_barista_cloudrun_qr.png'
-                      : 'assets/images/backyard_barista_konya_qr.png',
-                  caption: isIzmirDeck ? 'Canlı kafeyi oyna' : 'Konya kafesini oyna',
-                  url: isIzmirDeck ? 'backyard-barista-389486729482\n.europe-west3.run.app' : '',
-                  size: _qrSize,
-                  accentColor: DeckColors.googleGreen,
+                child: DeckReveal(
+                  delay: Duration(milliseconds: 160),
+                  initialScale: 0.94,
+                  child: QrCodeCard(
+                    assetPath: isIzmirDeck
+                        ? 'assets/images/backyard_barista_cloudrun_qr.png'
+                        : 'assets/images/backyard_barista_konya_qr.png',
+                    caption: isIzmirDeck ? 'Canlı kafeyi oyna' : 'Konya kafesini oyna',
+                    url: isIzmirDeck ? 'backyard-barista-389486729482\n.europe-west3.run.app' : '',
+                    size: _qrSize,
+                    accentColor: DeckColors.googleGreen,
+                  ),
                 ),
               ),
             ],

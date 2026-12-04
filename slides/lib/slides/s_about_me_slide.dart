@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -43,13 +44,24 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: _PhotoCard(assetPath: 'assets/images/about_photos.png', caption: 'Sahnede ve toplulukta'),
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 80),
+                        initialScale: 0.97,
+                        offset: Offset(0, 22),
+                        child:
+                            _PhotoCard(assetPath: 'assets/images/about_photos.png', caption: 'Sahnede ve toplulukta'),
+                      ),
                     ),
                     SizedBox(width: _gap),
                     Expanded(
-                      child: _PhotoCard(
-                        assetPath: 'assets/images/about_communities.png',
-                        caption: 'Yürüttüğüm topluluklar ve kitap',
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 170),
+                        initialScale: 0.97,
+                        offset: Offset(0, 22),
+                        child: _PhotoCard(
+                          assetPath: 'assets/images/about_communities.png',
+                          caption: 'Yürüttüğüm topluluklar ve kitap',
+                        ),
                       ),
                     ),
                   ],
@@ -60,17 +72,26 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
                 children: [
                   Expanded(
                     flex: _shortFactFlex,
-                    child: _FactChip(label: 'GOOGLE DEVELOPER EXPERT', value: 'Flutter ve Dart'),
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 260),
+                      child: _FactChip(label: 'GOOGLE DEVELOPER EXPERT', value: 'Flutter ve Dart'),
+                    ),
                   ),
                   SizedBox(width: _gap),
                   Expanded(
                     flex: _shortFactFlex,
-                    child: _FactChip(label: 'TECH LEAD', value: 'Antigua Mobile, Berlin'),
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 330),
+                      child: _FactChip(label: 'TECH LEAD', value: 'Antigua Mobile, Berlin'),
+                    ),
                   ),
                   SizedBox(width: _gap),
                   Expanded(
                     flex: _bookFactFlex,
-                    child: _FactChip(label: 'KİTAP', value: 'Flutter Design Patterns and Best Practices'),
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 400),
+                      child: _FactChip(label: 'KİTAP', value: 'Flutter Design Patterns and Best Practices'),
+                    ),
                   ),
                 ],
               ),
