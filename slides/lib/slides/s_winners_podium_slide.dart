@@ -14,11 +14,14 @@ class WinnersPodiumSlide extends FlutterDeckSlideWidget {
             steps: _stepCount,
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- [STEP 1] Podyuma geçiyoruz. İsminiz açıldığı an sahneye doğru yürümeye başlayın!\n'
+                '- [2:45] [STEP 1] En hızlı üç baristamız sahneye geliyor! İsminiz ekrana düştüğü an yürümeye başlayın.\n'
                 '- [CLICK 1 -> 3.] Üçüncü sırada sticker seti kazanan...\n'
+                '- [DURAKSA 2 sn] Alkışlar üçüncümüz için!\n'
                 '- [CLICK 2 -> 2.] İkinci sırada Google Cloud gözlük kazanan...\n'
-                '- [CLICK 3 -> 1.] Ve birinci sırada Dash kazanan! Üçünüzü de fotoğraf için sahneye bekliyorum.\n'
-                'NEXT  "Ve son sözüm, sorularınız."',
+                '- [DURAKSA 2 sn] Tebrikler!\n'
+                '- [CLICK 3 -> 1.] Ve birinci sırada Dash kazanan baristamız!\n'
+                '- Konfetiler patlarken üçünüzü de sahneye, toplu fotoğraf için bekliyorum!\n'
+                'NEXT  "Ödüller sahiplerini buldu. Şimdi son söz ve sorularınız."',
           ),
         );
 

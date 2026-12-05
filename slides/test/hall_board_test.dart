@@ -198,5 +198,17 @@ void main() {
       expect(find.text('tek'), findsOneWidget);
       expect(find.text('Henüz kimse yok'), findsNWidgets(2));
     });
+
+    testWidgets('a podium does not permanently freeze an empty board when the fetch fails', (tester) async {
+      final board = _boardAnswering(() => http.Response('offline', 503));
+
+      await _pumpOnSlideCanvas(tester, WinnersPodiumView(revealedPlaces: 3, board: board));
+      await tester.pumpAndSettle();
+
+      expect(board.isLastFetchFailed, isTrue);
+      expect(board.isFrozen, isFalse);
+      expect(find.byKey(const ValueKey<String>('podium-retry-button')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

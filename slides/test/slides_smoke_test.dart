@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/main.dart';
+import 'package:backyard_barista_deck/plugins/presenter_menu_plugin.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
@@ -35,7 +36,7 @@ void main() {
 
   group('the lesson slides of the Turkish talk', () {
     const ruleSentences = <String, FlutterDeckSlideWidget>{
-      'Key gizlemek yetmez: Open Relay açığı': GuardRuleSlide(),
+      'Anahtarı gizlemek yetmez: Open Relay açığı': GuardRuleSlide(),
       'Geçersiz async durum derlenemesin': OrderStateRuleSlide(),
       '322 token vs 4.096 cache eşiği': CostHonestSlide(),
     };
@@ -53,7 +54,6 @@ void main() {
 
     const codeSlides = <FlutterDeckSlideWidget>[
       GuardBeforeAfterSlide(),
-      EnumFeedsSchemaSlide(),
       SealedOrderSlide(),
       WriteCoalescingSlide(),
       ZeroAuthAnticheatSlide(),
@@ -88,6 +88,7 @@ void main() {
       HowItWasBuiltSlide(),
       FiveLessonsSlide(),
       GuardRuleSlide(),
+      EnumFeedsSchemaSlide(),
       CloudrunSidecarSlide(),
       FallbackRuleSlide(),
       WifiOffGemmaSlide(),
@@ -229,7 +230,7 @@ void main() {
   });
 
   if (isTurkishDeck) {
-    testWidgets('PageDown and ArrowRight stay on Slide 26 while B jumps to /demo-hiccup', (tester) async {
+    testWidgets('PageDown and ArrowRight stay on Slide 26 while B toggles /demo-hiccup and back', (tester) async {
       tester.view.physicalSize = const Size(2560, 1440);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
@@ -253,6 +254,31 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
       await tester.pumpAndSettle();
       expect(deck.slideNumber, slideNumberForRoute('/demo-hiccup'));
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+      await tester.pumpAndSettle();
+      expect(deck.slideNumber, mainSlides.length);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('PresenterHelpDialog scrolls cleanly on a 1280x720 laptop viewport without overflow', (tester) async {
+      tester.view.physicalSize = const Size(1280, 720);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(const BackyardBaristaDeckApp());
+      await tester.pumpAndSettle();
+
+      final deck = tester.element(find.byType(TitleSlide)).flutterDeck;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: PresentationTheme.darkTheme.materialTheme,
+          home: Scaffold(body: PresenterHelpDialog(deck: deck)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Demo aksadı (çevrimdışı yedek)'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

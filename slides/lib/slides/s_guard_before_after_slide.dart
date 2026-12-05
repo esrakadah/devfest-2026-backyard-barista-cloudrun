@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/lesson_blocks.dart';
 import 'package:backyard_barista_deck/widgets/lesson_layouts.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
@@ -14,10 +15,13 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
             route: '/guard-before-after',
             title: "12. Kural 1, kod: Nginx proxy'den Intent-Only BFF'e",
             speakerNotes: 'SAY\n'
-                "- Solda eski nginx şablonumuz var: tarayıcıdan gelen gövdeyi doğrudan Gemini endpoint'ine paslıyor, anahtarı config içine gömüyordu.\n"
-                '- Sağda yeni judge_bff.py: yalnız `cityId` ve `ingredientIds` alıyor; yabancı alan gören istek HTTP 400 yiyor.\n'
-                '- Model tuzlu İzmir Bomba için 5 yıldız dönse bile sunucu tarafındaki guard yakalayıp HTTP 422 ile kesiyor; 78 B istekte süre header olarak dönüyor.\n'
-                'NEXT  "İstek kapısını kilitledik. Peki modelden dönen JSON cevabı nasıl kilitli?"',
+                "- [1:25] [SOLA İŞARET ET] Eski nginx şablonumuz. İstemciden gelen 1.583 byte ham promptu doğrudan Gemini'ye paslıyordu.\n"
+                '- Kural istemcideydi, anahtar config içindeydi. Dışarıdan gelen serbest bir isteği durduracak tek bir kapı yoktu.\n'
+                "- [SAĞA İŞARET ET] Yeni judge_bff.py ise yalnız şehir ve malzeme ID'si alır. Yaklaşık 78 byte.\n"
+                '- Listede olmayan tek bir alan gelirse kapıdan HTTP 400 ile döner.\n'
+                "- Kıdemli mühendis detayı şurada. Gemini tuzlu İzmir Bomba'ya 5 yıldız dönse bile sunucu kuralı HTTP 422 ile keser.\n"
+                '- Yani iş kuralı modelin keyfine değil, sunucudaki deterministik kontrole bağlıdır.\n'
+                'NEXT  "İstek kapısını kilitledik. Peki model boş {} ya da serbest metin dönerse?"',
           ),
         );
 
@@ -31,62 +35,88 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
           act: StoryAct.realNumbers,
           child: LessonCodeBody(
             expandPanels: false,
-            left: LessonCodeCard(
-              expandBody: false,
-              label: 'ÖNCE · OPEN RELAY',
-              filePathLabel: 'nginx/default.conf.template',
-              accentColor: DeckColors.googleRed,
-              lines: [
-                CodeLine('location = /api/gemini/generate {'),
-                CodeLine.pointAt('  proxy_pass https://.../generateContent;'),
-                CodeLine('  proxy_set_header x-goog-api-key'),
-                CodeLine(r'      "${GEMINI_API_KEY}";'),
-                CodeLine.comment('} // 1.583 B ham prompt: kural istemcide'),
-              ],
+            left: DeckReveal(
+              delay: Duration(milliseconds: 80),
+              offset: Offset(0, 20),
+              child: LessonCodeCard(
+                expandBody: false,
+                label: 'ÖNCE · OPEN RELAY',
+                filePathLabel: 'nginx/default.conf.template',
+                accentColor: DeckColors.googleRed,
+                lines: [
+                  CodeLine('location = /api/gemini/generate {'),
+                  CodeLine.pointAt('  proxy_pass https://.../generateContent;'),
+                  CodeLine('  proxy_set_header x-goog-api-key'),
+                  CodeLine(r'      "${GEMINI_API_KEY}";'),
+                  CodeLine.comment('} // 1.583 B ham prompt: kural istemcide'),
+                ],
+              ),
             ),
-            right: LessonCodeCard(
-              expandBody: false,
-              label: 'SONRA · INTENT-ONLY BFF',
-              filePathLabel: 'nginx/judge_bff.py',
-              accentColor: DeckColors.googleGreen,
-              lines: [
-                CodeLine('ALLOWED = frozenset({"cityId","ingredientIds"})'),
-                CodeLine('if not set(payload).issubset(ALLOWED):'),
-                CodeLine('  return 400, {"error": "invalid_schema"}'),
-                CodeLine.pointAt('if guarded is None: return 422, GUARD_ERR'),
-                CodeLine.comment('# 78 B istek + X-Judge-Latency-Ms'),
-              ],
+            right: DeckReveal(
+              delay: Duration(milliseconds: 180),
+              offset: Offset(0, 20),
+              child: LessonCodeCard(
+                expandBody: false,
+                label: 'SONRA · INTENT-ONLY BFF',
+                filePathLabel: 'nginx/judge_bff.py',
+                accentColor: DeckColors.googleGreen,
+                lines: [
+                  CodeLine('ALLOWED = frozenset({"cityId","ingredientIds"})'),
+                  CodeLine('if not set(payload).issubset(ALLOWED):'),
+                  CodeLine('  return 400, "invalid_request_schema"'),
+                  CodeLine.pointAt('if guarded is None: return 422, GUARD_ERR'),
+                  CodeLine.comment('# 78 B istek + X-Judge-Latency-Ms'),
+                ],
+              ),
             ),
-            middleStrip: Row(
+            middleStrip: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: _StatusBanner(
-                    code: '400',
-                    text: 'serbest prompt reddedilir',
-                    color: DeckColors.googleRed,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 320),
+                        child: _StatusBanner(
+                          code: '400',
+                          text: 'serbest prompt reddedilir',
+                          color: DeckColors.googleRed,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 14),
+                    Expanded(
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 400),
+                        child: _StatusBanner(
+                          code: '422',
+                          text: 'tuz guard yakalar',
+                          color: DeckColors.googleYellow,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 14),
+                    Expanded(
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 480),
+                        child: _StatusBanner(
+                          code: '200',
+                          text: '78 B + X-Judge-Latency-Ms',
+                          color: DeckColors.googleGreen,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(width: 14),
-                Expanded(
-                  child: _StatusBanner(
-                    code: '422',
-                    text: 'tuz guard yakalar',
-                    color: DeckColors.googleYellow,
-                  ),
-                ),
-                SizedBox(width: 14),
-                Expanded(
-                  child: _StatusBanner(
-                    code: '200',
-                    text: '78 B + X-Judge-Latency-Ms',
-                    color: DeckColors.googleGreen,
+                SizedBox(height: 18),
+                DeckReveal(
+                  delay: Duration(milliseconds: 560),
+                  child: ProofStrip(
+                    testName: 'test_judge_bff.py · 7/7',
+                    outcome: 'allowlist + sunucu guard kontratı yeşil',
                   ),
                 ),
               ],
-            ),
-            proof: ProofStrip(
-              testName: 'test_judge_bff.py · 7/7',
-              outcome: 'serbest prompt 400 · tuz hatası 422',
             ),
           ),
         );

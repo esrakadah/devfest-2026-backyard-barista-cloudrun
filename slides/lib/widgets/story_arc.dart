@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:flutter/material.dart';
 
 /// The five acts of the deck. Every `SlideFrame` names its act, and the strip in its header
@@ -39,7 +40,9 @@ class StoryArcStrip extends StatelessWidget {
         children: [
           for (final act in StoryAct.values) ...[
             if (act.index > 0) const SizedBox(width: 6),
-            Container(
+            AnimatedContainer(
+              duration: DeckMotion.fast,
+              curve: DeckMotion.smooth,
               width: 10,
               height: 10,
               decoration: BoxDecoration(
@@ -53,7 +56,9 @@ class StoryArcStrip extends StatelessWidget {
             ),
           ],
           const SizedBox(width: 10),
-          Container(
+          AnimatedContainer(
+            duration: DeckMotion.fast,
+            curve: DeckMotion.smooth,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
               color: current.color,

@@ -3,6 +3,7 @@ import 'package:backyard_barista_deck/plugins/presenter_menu_plugin.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/demo_hiccup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,11 +12,12 @@ import 'package:flutter_deck_web_client/flutter_deck_web_client.dart';
 
 void main() {
   ErrorWidget.builder = (details) {
-    return DemoHiccupScreen(
+    debugPrint('Deck ErrorWidget: ${details.exceptionAsString()}');
+    return const DemoHiccupScreen(
       ground: true,
       message: isTurkishDeck
-          ? 'Sayfayı yenile ya da --dart-define=OFFLINE_MODE=true ile çalıştır.\n${details.exceptionAsString()}'
-          : 'Reload or run with --dart-define=OFFLINE_MODE=true.\n${details.exceptionAsString()}',
+          ? 'Slayt yüklenemedi. Yedek PDF hazır.'
+          : 'Slide failed to render. Offline PDF backup is ready.',
     );
   };
   runApp(const BackyardBaristaDeckApp());
@@ -33,16 +35,18 @@ class BackyardBaristaDeckApp extends StatelessWidget {
       client: _presenterClient,
       configuration: FlutterDeckConfiguration(
         slideSize: DeckCanvas.slideSize,
-        transition: const FlutterDeckTransition.fade(),
+        transition: const FlutterDeckTransition.custom(transitionBuilder: DeckSlideTransitionBuilder()),
         progressIndicator: PresentationTheme.progressIndicator,
         background: const FlutterDeckBackgroundConfiguration(
-          light: FlutterDeckBackground.custom(child: _GuardedDeckBackdrop()),
-          dark: FlutterDeckBackground.custom(child: _GuardedDeckBackdrop()),
+          light: FlutterDeckBackground.custom(child: DeckBackdrop()),
+          dark: FlutterDeckBackground.custom(child: DeckBackdrop()),
         ),
         footer: const FlutterDeckFooterConfiguration(showSlideNumbers: true, showSocialHandle: true),
         // Presentation clickers (e.g. Baseus) send PageDown and PageUp rather than arrow keys.
-        // In the Turkish deck, _GuardedDeckBackdrop owns nextSlide so PageDown stops cleanly on Slide 26.
+        // In the Turkish deck, PresenterMenuPlugin owns nextSlide + B across both main and Presenter View,
+        // so PageDown stops cleanly on Slide 26 and tap gestures cannot spill into /demo-hiccup.
         controls: const FlutterDeckControlsConfiguration(
+          gestures: isTurkishDeck ? FlutterDeckGesturesConfiguration.disabled() : FlutterDeckGesturesConfiguration(),
           shortcuts: FlutterDeckShortcutsConfiguration(
             nextSlide: isTurkishDeck
                 ? <ShortcutActivator>{}
@@ -64,58 +68,4 @@ class BackyardBaristaDeckApp extends StatelessWidget {
       slides: deckSlides,
     );
   }
-}
-
-/// Backdrop host that guards linear PageDown / ArrowRight advancing past the last main slide in the
-/// Turkish deck, while mapping `B` directly to `/demo-hiccup`.
-class _GuardedDeckBackdrop extends StatefulWidget {
-  const _GuardedDeckBackdrop();
-
-  @override
-  State<_GuardedDeckBackdrop> createState() => _GuardedDeckBackdropState();
-}
-
-class _GuardedDeckBackdropState extends State<_GuardedDeckBackdrop> {
-  @override
-  void initState() {
-    super.initState();
-    if (isTurkishDeck) {
-      HardwareKeyboard.instance.addHandler(_handleKey);
-    }
-  }
-
-  @override
-  void dispose() {
-    if (isTurkishDeck) {
-      HardwareKeyboard.instance.removeHandler(_handleKey);
-    }
-    super.dispose();
-  }
-
-  bool _handleKey(KeyEvent event) {
-    if (!mounted || event is! KeyDownEvent) {
-      return false;
-    }
-    if (ModalRoute.of(context)?.isCurrent == false) {
-      return false;
-    }
-    final deck = context.flutterDeck;
-    if (event.logicalKey == LogicalKeyboardKey.pageDown || event.logicalKey == LogicalKeyboardKey.arrowRight) {
-      if (deck.slideNumber < mainSlides.length) {
-        deck.next();
-      }
-      return true;
-    }
-    if (event.logicalKey == LogicalKeyboardKey.keyB) {
-      final backupSlide = slideNumberForRoute('/demo-hiccup');
-      if (backupSlide != null) {
-        deck.goToSlide(backupSlide);
-        return true;
-      }
-    }
-    return false;
-  }
-
-  @override
-  Widget build(BuildContext context) => const DeckBackdrop();
 }

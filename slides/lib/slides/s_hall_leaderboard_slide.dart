@@ -16,9 +16,10 @@ class HallLeaderboardSlide extends FlutterDeckSlideWidget {
             steps: _stepCount,
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- [STEP 1] Puanı Gemini değil kod veriyor, o yüzden tablo adil. (30 sn canlı izle)\n'
-                '- [CLICK -> STEP 2: TABLO DONDU] Süre doldu, tablo dondu: kapanışta ilk üç sahneye! Telefonlar cebe; sadece rozetinizi aklınızda tutun.\n'
-                'NEXT  "Peki bu oyun nasıl yazıldı?"',
+                '- [1:00] [STEP 1 · 0:30] Bakın isimler nasıl akıyor, zirve saniyeler içinde değişiyor! [30 sn canlı izle]\n'
+                '- [CLICK -> STEP 2: TABLO DONDU] Süre doldu, tablo dondu. Kapanışta ilk üç sahneye gelecek.\n'
+                '- Telefonlar cebe; sadece iki ipucunu aklınızda tutun: aldığınız jüri rozetini ve hızlı bastığınızda ekranda ne olduğunu.\n'
+                'NEXT  "Tablo kilitli, ödüller sona kaldı. Az önce oynadığınız oyun 112 yeşil testle yayındaydı; şimdi perde arkasında nelerin kırıldığına bakalım."',
           ),
         );
 

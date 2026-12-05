@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 /// The screen the audience sees when something throws on stage or when conference Wi-Fi drops.
 class DemoHiccupScreen extends StatelessWidget {
-  const DemoHiccupScreen({required this.message, required this.ground, super.key});
+  const DemoHiccupScreen({required this.message, required this.ground, this.onReturnPressed, super.key});
 
   static const double _iconSize = 68;
   static const double _titleSize = 52;
@@ -18,6 +18,9 @@ class DemoHiccupScreen extends StatelessWidget {
   /// Paints its own dark ground. Off when the slide backdrop is already behind it.
   final bool ground;
 
+  /// Optional callback to return to the slide that triggered the backup screen.
+  final VoidCallback? onReturnPressed;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -25,74 +28,99 @@ class DemoHiccupScreen extends StatelessWidget {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(_padding),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1460),
-            child: DeckCard(
-              padding: const EdgeInsets.all(40),
-              backgroundColor: DeckColors.surfaceElevated,
-              borderColor: DeckColors.googleRed.withValues(alpha: 0.55),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.wifi_tethering_error, color: DeckColors.googleRed, size: _iconSize),
-                      SizedBox(width: 16),
-                      PillTag(
-                        label: isTurkishDeck ? 'ÇEVRİMDIŞI YEDEK HAZIR' : 'DETERMINISTIC OFFLINE FALLBACK READY',
-                        color: DeckColors.googleYellow,
-                        icon: Icons.bolt,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1460),
+              child: DeckCard(
+                padding: const EdgeInsets.all(40),
+                backgroundColor: DeckColors.surfaceElevated,
+                borderColor: DeckColors.googleRed.withValues(alpha: 0.55),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.wifi_tethering_error, color: DeckColors.googleRed, size: _iconSize),
+                        SizedBox(width: 16),
+                        PillTag(
+                          label: isTurkishDeck ? 'ÇEVRİMDIŞI YEDEK HAZIR' : 'DETERMINISTIC OFFLINE FALLBACK READY',
+                          color: DeckColors.googleYellow,
+                          icon: Icons.bolt,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: _gap),
+                    const Text(
+                      isTurkishDeck ? 'Demo aksadı · B planı aktif' : 'Demo Hiccup · Offline Fallback Ready',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: DeckFonts.sans,
+                        color: DeckColors.offWhite,
+                        fontSize: _titleSize,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (isTurkishDeck) ...[
+                      const SizedBox(height: _gap),
+                      const _FailoverChainStrip(),
+                    ],
+                    const SizedBox(height: _gap),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: DeckColors.surfaceInset,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: DeckColors.outlineLight),
+                      ),
+                      child: Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontFamily: DeckFonts.mono,
+                          color: DeckColors.googleYellow,
+                          fontSize: _messageSize,
+                          height: 1.45,
+                        ),
+                      ),
+                    ),
+                    if (isTurkishDeck) ...[
+                      const SizedBox(height: 18),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Geri dön: B tuşu / Stage Navigator',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.mono,
+                              fontSize: 20,
+                              color: DeckColors.offWhite.withValues(alpha: 0.72),
+                            ),
+                          ),
+                          if (onReturnPressed != null) ...[
+                            const SizedBox(width: 18),
+                            OutlinedButton.icon(
+                              onPressed: onReturnPressed,
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: DeckColors.googleYellow,
+                                side: const BorderSide(color: DeckColors.googleYellow),
+                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                              ),
+                              icon: const Icon(Icons.arrow_back_rounded, size: 22),
+                              label: const Text(
+                                'Slayta dön (B)',
+                                style: TextStyle(fontFamily: DeckFonts.sans, fontSize: 20, fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ],
-                  ),
-                  const SizedBox(height: _gap),
-                  const Text(
-                    isTurkishDeck ? 'Demo aksadı · B planı aktif' : 'Demo Hiccup · Offline Fallback Ready',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      color: DeckColors.offWhite,
-                      fontSize: _titleSize,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  if (isTurkishDeck) ...[
-                    const SizedBox(height: _gap),
-                    const _FailoverChainStrip(),
                   ],
-                  const SizedBox(height: _gap),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: DeckColors.surfaceInset,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: DeckColors.outlineLight),
-                    ),
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.mono,
-                        color: DeckColors.googleYellow,
-                        fontSize: _messageSize,
-                        height: 1.45,
-                      ),
-                    ),
-                  ),
-                  if (isTurkishDeck) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      'Geri dön: Stage Navigator / Esc',
-                      style: TextStyle(
-                        fontFamily: DeckFonts.mono,
-                        fontSize: 20,
-                        color: DeckColors.offWhite.withValues(alpha: 0.72),
-                      ),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),

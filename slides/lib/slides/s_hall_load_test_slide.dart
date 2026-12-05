@@ -14,13 +14,15 @@ class HallLoadTestSlide extends FlutterDeckSlideWidget {
             route: '/hall-load-test',
             title: '21. Kural 4, kanıt: Konya canlı yük testi',
             speakerNotes: 'SAY\n'
-                "- Görev 2'de rozetini aklında tutanlar: kimde 'Yerel JSON Şeması' yazdı? Salonda 850 telefon tek NAT IP'den çıkınca bu kural devreye girer.\n"
-                r'- Klasik örnekler `$binary_remote_addr` kullanır; oysa salonda herkes dışarı tek IP ile çıkar. '
-                "Nginx'te bu yüzden `map "
-                r'"" $gemini_bucket` ile sabit kova kurduk.'
+                "- [1:10] Konya'da 850 kişiyi aynı Wi-Fi'da görünce acı bir gerçekle tanıştık.\n"
+                r'- 850 kişi salondan tek dış turnikeyle çıkıyor. `$binary_remote_addr` kurarsan bir kişi değil bütün salon kapıda kalır.'
                 '\n'
-                "- Gerçek kanıt Konya'dan: Cloud Logging üzerinde doğrulanmış 3.581 canlı çağrı, 21 Kasım 11:54Z zirvede dakikada 341 istek ve 0 HTTP hatası.\n"
-                'NEXT  "Konya\'daki 3.581 çağrı bizi iki ekonomik soruyla baş başa bıraktı: AI faturası ve tarayıcı paketi. Önce token:"',
+                r'- [SOLA İŞARET ET] Bu yüzden `map "" $gemini_bucket` ile sabit kova kurduk: `10r/s` ve `burst=20`.'
+                '\n'
+                '- Taşan istek `429` alır, devre açılır, telefon anında "Yerel JSON Şeması" rozetine düşer.\n'
+                '- [SAĞA İŞARET ET] Konya kanıtı: 3.581 canlı çağrı, dakikada 341 zirve istek ve 0 sunucu hatası.\n'
+                "- Kural: Salon Wi-Fi tek IP'dir; sabit kova kur, taşanı yerel yedekle karşıla.\n"
+                'NEXT  "Sistem ayakta kaldı. Peki 3.581 çağrının token faturası bizi neden cache tuzağına düşürmedi?"',
           ),
         );
 

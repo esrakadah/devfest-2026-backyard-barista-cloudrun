@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/leaderboard/hall_board.dart';
 import 'package:backyard_barista_deck/theme.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:flutter/material.dart';
 
@@ -99,21 +100,42 @@ class _HallBoardViewState extends State<HallBoardView> {
           children: [
             Expanded(
               flex: 7,
-              child: DiagramPanel(
-                label: widget.isFrozen ? 'SÜRE DOLDU · SON DURUM' : 'CANLI · İLK $_visibleRows',
-                tag: _statusTag(),
-                accentColor: widget.isFrozen ? DeckColors.googleYellow : DeckColors.googleGreen,
-                child: HallBoardTable(entries: _board.entries, hasAnswer: _board.hasAnswer),
+              child: DeckReveal(
+                delay: const Duration(milliseconds: 60),
+                child: DiagramPanel(
+                  label: widget.isFrozen ? 'SÜRE DOLDU · SON DURUM' : 'CANLI · İLK $_visibleRows',
+                  tag: _statusTag(),
+                  accentColor: widget.isFrozen ? DeckColors.googleYellow : DeckColors.googleGreen,
+                  leading: widget.isFrozen
+                      ? null
+                      : DeckPulseHalo(
+                          color: DeckColors.googleGreen,
+                          maxScale: 2,
+                          active: !widget.isFrozen && DeckMotion.ambientEnabled(context),
+                          child: Container(
+                            width: 10,
+                            height: 10,
+                            decoration: const BoxDecoration(
+                              color: DeckColors.googleGreen,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
+                  child: HallBoardTable(entries: _board.entries, hasAnswer: _board.hasAnswer),
+                ),
               ),
             ),
             const SizedBox(width: _gap),
             const Expanded(
               flex: 4,
-              child: DiagramPanel(
-                label: 'ÖDÜLLER',
-                tag: 'KAPANIŞTA SAHNEDE',
-                accentColor: DeckColors.googleYellow,
-                child: HallPrizeList(),
+              child: DeckReveal(
+                delay: Duration(milliseconds: 150),
+                child: DiagramPanel(
+                  label: 'ÖDÜLLER',
+                  tag: 'KAPANIŞTA SAHNEDE',
+                  accentColor: DeckColors.googleYellow,
+                  child: HallPrizeList(),
+                ),
               ),
             ),
           ],
@@ -129,7 +151,7 @@ class _HallBoardViewState extends State<HallBoardView> {
     if (_board.isLastFetchFailed) {
       return 'BAĞLANTI BEKLENİYOR';
     }
-    return '3 DAKİKA · PUANI KOD VERİR';
+    return '3 DAKİKA · CANLI';
   }
 }
 
@@ -210,7 +232,15 @@ class HallBoardTable extends StatelessWidget {
     return Column(
       children: [
         for (var index = 0; index < _visibleRows; index++) ...[
-          Expanded(child: index < visible.length ? _row(index + 1, visible[index]) : const SizedBox.shrink()),
+          Expanded(
+            child: index < visible.length
+                ? DeckReveal(
+                    delay: Duration(milliseconds: 60 + index * 45),
+                    offset: const Offset(DeckMotion.slideNudge, 0),
+                    child: _row(index + 1, visible[index]),
+                  )
+                : const SizedBox.shrink(),
+          ),
           if (index < _visibleRows - 1) const SizedBox(height: _rowGap),
         ],
       ],
@@ -352,7 +382,126 @@ class _KonyaPrizesPhoto extends StatelessWidget {
   }
 }
 
-/// The three prizes, one row each, paired with the real prize photo.
+/// Izmir stage prize hero card (replaces Konya-badged prize photo with clean Dash + Izmir prizes).
+class _IzmirPrizesHero extends StatelessWidget {
+  const _IzmirPrizesHero({this.showPrizeRows = false});
+
+  final bool showPrizeRows;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.65), width: 1.8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: DeckColors.googleYellow.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.6)),
+                ),
+                child: const Text(
+                  'DEVFEST İZMİR · İLK 3 ÖDÜL',
+                  style: TextStyle(
+                    fontFamily: DeckFonts.mono,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.googleYellow,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            flex: showPrizeRows ? 5 : 1,
+            child: Center(
+              child: DeckPulseHalo(
+                color: DeckColors.googleYellow,
+                maxScale: 1.18,
+                active: DeckMotion.ambientEnabled(context),
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                    border: Border.all(color: DeckColors.googleYellow, width: 3),
+                  ),
+                  child: Image.asset(
+                    'assets/images/dash_original.png',
+                    fit: BoxFit.contain,
+                    semanticLabel: 'DevFest İzmir birincilik ödülü Dash',
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (showPrizeRows) ...[
+            const SizedBox(height: 12),
+            Expanded(
+              flex: 5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var index = 0; index < hallPrizes.length; index++) ...[
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: DeckColors.surfaceInset,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: hallPrizes[index].color.withValues(alpha: 0.45)),
+                        ),
+                        child: Row(
+                          children: [
+                            _PrizeVectorIcon(
+                              place: hallPrizes[index].place,
+                              color: hallPrizes[index].color,
+                              size: 32,
+                              fallback: hallPrizes[index].icon,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  '${hallPrizes[index].place}. ${hallPrizes[index].name}',
+                                  style: const TextStyle(
+                                    fontFamily: DeckFonts.sans,
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w700,
+                                    color: DeckColors.offWhite,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (index < hallPrizes.length - 1) const SizedBox(height: 8),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The three prizes, one row each, paired with the real prize photo (or Dash hero on Izmir).
 class HallPrizeList extends StatelessWidget {
   const HallPrizeList({super.key});
 
@@ -365,7 +514,10 @@ class HallPrizeList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Expanded(flex: 6, child: _KonyaPrizesPhoto(fit: BoxFit.contain)),
+        const Expanded(
+          flex: 6,
+          child: isIzmirDeck ? _IzmirPrizesHero() : _KonyaPrizesPhoto(fit: BoxFit.contain),
+        ),
         const SizedBox(height: 10),
         Expanded(
           flex: 5,
@@ -461,11 +613,14 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
   }
 
   /// A board that was never frozen is read once more, so the podium is not older than the game.
+  /// Never permanently freeze an empty board after a failed network read so stage Wi-Fi recovery works.
   Future<void> _freezeLatestStanding() async {
     if (!_board.isFrozen) {
       await _board.refresh();
     }
-    _board.freeze();
+    if (_board.entries.isNotEmpty || (_board.hasAnswer && !_board.isLastFetchFailed)) {
+      _board.freeze();
+    }
   }
 
   @override
@@ -483,18 +638,64 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
             Expanded(child: _step(place: 3, flex: _thirdPlaceFlex)),
           ],
         );
+        final podiumStack = Stack(
+          children: [
+            podiumRow,
+            Positioned.fill(
+              child: DeckCelebrationBurst(
+                trigger: widget.revealedPlaces >= 3 && _board.entries.isNotEmpty,
+              ),
+            ),
+          ],
+        );
+        final canRetry = !_board.isFrozen && _board.isLastFetchFailed && _board.entries.isEmpty;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(flex: 8, child: podiumRow),
+            Expanded(
+              flex: 8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: podiumStack),
+                  if (canRetry) ...[
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        key: const ValueKey<String>('podium-retry-button'),
+                        onPressed: () => unawaited(_freezeLatestStanding()),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: DeckColors.googleYellow,
+                          side: BorderSide(color: DeckColors.googleYellow.withValues(alpha: 0.7)),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        ),
+                        icon: const Icon(Icons.refresh_rounded, size: 20),
+                        label: Text(
+                          _board.isLastFetchFailed ? 'Bağlantı koptu · Yeniden dene' : 'Skorları yenile',
+                          style: const TextStyle(
+                            fontFamily: DeckFonts.sans,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
             const SizedBox(width: _gap),
             const Expanded(
               flex: 4,
-              child: DiagramPanel(
-                label: 'HEDİYELER',
-                tag: 'SAHNEDE',
-                accentColor: DeckColors.googleYellow,
-                child: _KonyaPrizesPhoto(fit: BoxFit.contain),
+              child: DeckReveal(
+                delay: Duration(milliseconds: 220),
+                child: DiagramPanel(
+                  label: 'HEDİYELER',
+                  tag: 'SAHNEDE',
+                  accentColor: DeckColors.googleYellow,
+                  child: isIzmirDeck ? _IzmirPrizesHero(showPrizeRows: true) : _KonyaPrizesPhoto(fit: BoxFit.contain),
+                ),
               ),
             ),
           ],
@@ -509,44 +710,116 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
   Widget _step({required int place, required int flex}) {
     final entry = place <= _board.entries.length ? _board.entries[place - 1] : null;
     final prize = hallPrizes.firstWhere((candidate) => candidate.place == place);
+    final delayMs = switch (place) {
+      3 => 120,
+      2 => 220,
+      _ => 320,
+    };
     return Column(
       children: [
         if (flex < _totalFlex) Spacer(flex: _totalFlex - flex),
         Expanded(
           flex: flex,
-          child: _PodiumStep(prize: prize, entry: _isRevealed(place) ? entry : null, isRevealed: _isRevealed(place)),
+          child: DeckReveal(
+            delay: Duration(milliseconds: delayMs),
+            offset: const Offset(0, 36),
+            child: _PodiumStep(prize: prize, entry: _isRevealed(place) ? entry : null, isRevealed: _isRevealed(place)),
+          ),
         ),
       ],
     );
   }
 }
 
-class _PodiumStep extends StatelessWidget {
+class _PodiumStep extends StatefulWidget {
   const _PodiumStep({required this.prize, required this.entry, required this.isRevealed});
 
   static const double _radius = 20;
   static const double _fillOpacity = 0.16;
+  static const double _unrevealedFillOpacity = 0.08;
   static const double _placeSize = 64;
   static const double _nameSize = 48;
   static const double _scoreSize = 28;
   static const double _prizeSize = 34;
   static const double _prizeIconSize = 60;
   static const double _hiddenSize = 104;
+  static const Duration _revealDuration = Duration(milliseconds: 420);
 
   final HallPrize prize;
   final HallBoardEntry? entry;
   final bool isRevealed;
 
   @override
+  State<_PodiumStep> createState() => _PodiumStepState();
+}
+
+class _PodiumStepState extends State<_PodiumStep> with SingleTickerProviderStateMixin {
+  late final AnimationController _revealController;
+  late final Animation<double> _revealScale;
+  late final Animation<double> _revealOpacity;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _revealController = AnimationController(vsync: this, duration: _PodiumStep._revealDuration);
+    _revealScale = Tween<double>(begin: 0.84, end: 1).animate(
+      CurvedAnimation(parent: _revealController, curve: DeckMotion.pop),
+    );
+    _revealOpacity = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _revealController, curve: const Interval(0, 0.65, curve: DeckMotion.smooth)),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    if (widget.isRevealed && DeckMotion.shouldAnimate(context)) {
+      unawaited(_revealController.forward(from: 0));
+    } else {
+      _revealController.value = 1;
+    }
+  }
+
+  @override
+  void didUpdateWidget(_PodiumStep oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isRevealed && widget.isRevealed) {
+      if (DeckMotion.shouldAnimate(context)) {
+        unawaited(_revealController.forward(from: 0));
+      } else {
+        _revealController.value = 1;
+      }
+    } else if (oldWidget.isRevealed && !widget.isRevealed) {
+      _revealController.value = 1;
+    }
+  }
+
+  @override
+  void dispose() {
+    _revealController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final winner = entry;
-    return Container(
+    final prize = widget.prize;
+    final winner = widget.entry;
+    final isRevealed = widget.isRevealed;
+    final fillOpacity = isRevealed ? _PodiumStep._fillOpacity : _PodiumStep._unrevealedFillOpacity;
+    final borderColor = isRevealed ? prize.color : prize.color.withValues(alpha: 0.65);
+
+    return AnimatedContainer(
       key: ValueKey<String>('podium-step-${prize.place}'),
+      duration: const Duration(milliseconds: 320),
+      curve: DeckMotion.smooth,
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: Color.alphaBlend(prize.color.withValues(alpha: _fillOpacity), DeckColors.surfaceElevated),
-        borderRadius: BorderRadius.circular(_radius),
-        border: Border.all(color: prize.color, width: 2.5),
+        color: Color.alphaBlend(prize.color.withValues(alpha: fillOpacity), DeckColors.surfaceElevated),
+        borderRadius: BorderRadius.circular(_PodiumStep._radius),
+        border: Border.all(color: borderColor, width: isRevealed ? 2.5 : 2),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -555,7 +828,7 @@ class _PodiumStep extends StatelessWidget {
             '${prize.place}.',
             style: TextStyle(
               fontFamily: DeckFonts.sans,
-              fontSize: _placeSize,
+              fontSize: _PodiumStep._placeSize,
               fontWeight: FontWeight.w700,
               height: 1,
               color: prize.color,
@@ -569,7 +842,7 @@ class _PodiumStep extends StatelessWidget {
                   '?',
                   style: TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: _hiddenSize,
+                    fontSize: _PodiumStep._hiddenSize,
                     fontWeight: FontWeight.w700,
                     height: 1,
                     color: prize.color,
@@ -588,35 +861,46 @@ class _PodiumStep extends StatelessWidget {
               ],
             )
           else
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(
-                children: [
-                  Text(
-                    winner == null ? 'Henüz kimse yok' : hallBoardDisplayName(winner.name),
-                    style: const TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      fontSize: _nameSize,
-                      fontWeight: FontWeight.w700,
-                      color: DeckColors.offWhite,
-                    ),
-                  ),
-                  if (winner != null)
-                    Text(
-                      '${winner.score} puan · ${winner.rounds} tur',
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.mono,
-                        fontSize: _scoreSize,
-                        color: DeckColors.googleYellow,
+            FadeTransition(
+              opacity: _revealOpacity,
+              child: ScaleTransition(
+                scale: _revealScale,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
+                        winner == null ? 'Henüz kimse yok' : hallBoardDisplayName(winner.name),
+                        style: const TextStyle(
+                          fontFamily: DeckFonts.sans,
+                          fontSize: _PodiumStep._nameSize,
+                          fontWeight: FontWeight.w700,
+                          color: DeckColors.offWhite,
+                        ),
                       ),
-                    ),
-                ],
+                      if (winner != null)
+                        Text(
+                          '${winner.score} puan · ${winner.rounds} tur',
+                          style: const TextStyle(
+                            fontFamily: DeckFonts.mono,
+                            fontSize: _PodiumStep._scoreSize,
+                            color: DeckColors.googleYellow,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _PrizeVectorIcon(place: prize.place, color: prize.color, size: _prizeIconSize, fallback: prize.icon),
+              _PrizeVectorIcon(
+                place: prize.place,
+                color: prize.color,
+                size: _PodiumStep._prizeIconSize,
+                fallback: prize.icon,
+              ),
               const SizedBox(width: 14),
               Flexible(
                 child: FittedBox(
@@ -625,7 +909,7 @@ class _PodiumStep extends StatelessWidget {
                     prize.name,
                     style: const TextStyle(
                       fontFamily: DeckFonts.sans,
-                      fontSize: _prizeSize,
+                      fontSize: _PodiumStep._prizeSize,
                       fontWeight: FontWeight.w700,
                       color: DeckColors.offWhite,
                     ),

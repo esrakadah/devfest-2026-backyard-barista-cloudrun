@@ -14,10 +14,13 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
             title: '14. Kural 2: geçersiz async durum derlenemesin',
             steps: _stepCount,
             speakerNotes: 'SAY\n'
-                "- [STEP 1] Görev 3'te Servis Et'ten hemen sonra Sıradaki Müşteri'ye bastınız. Eski üç değişken bu beş satıra izin veriyordu: hangileri mantıksız?\n"
-                '- [CLICK -> STEP 2] Kod bu iki kırmızı satırı engellemiyordu; unutulan tek sıfırlama satırı yeni müşteriye beş yıldız basıyordu.\n'
-                '- [CLICK -> STEP 3] `sealed class OrderState` ile o iki satır artık derlenemez.\n'
-                'NEXT  "Buradaki sinsi Dart tuzağını kodda görelim: `const` neden tehlikeli?"',
+                "- [1:25] [STEP 1] Görev 3'e geldik. Servis Et'e bastınız, hemen ardından Sıradaki Müşteri dediniz.\n"
+                '- Ekrandaki eski üç değişken şu beş kombinasyona izin veriyordu. Sizce hangileri mantıksız? [DURAKSA 2 sn]\n'
+                '- [CLICK -> STEP 2] [İŞARET ET] Şu iki kırmızı satır. Boş tepsiye 5 yıldız ya da jürideyken kartın ekranda kalması.\n'
+                '- Unutulan tek bir sıfırlama satırı, önceki müşterinin kartını yeni müşteriye yapıştırıyordu.\n'
+                '- [CLICK -> STEP 3] `sealed class OrderState` ile artık bu iki satır hiç yazılamaz.\n'
+                '- Dördüncü bir ihtimali denerseniz kod daha derlenirken durur.\n'
+                'NEXT  "Peki tek başına sealed class yeter mi? Dart\'ın sinsi const tuzağını kodda görelim."',
           ),
         );
 
@@ -30,7 +33,7 @@ class OrderStateRuleSlide extends FlutterDeckSlideWidget {
         return SlideFrame(
           eyebrow: 'KURAL 2 / 5 · ASYNC CONCURRENCY',
           title: 'Geçersiz async durum derlenemesin',
-          subtitle: '3 gevşek değişken yerine kapalı state makinesi',
+          subtitle: 'Görev 3 tuzağı: eski kart neden yapıştı?',
           act: StoryAct.realNumbers,
           child: FlutterDeckSlideStepsBuilder(
             builder: (context, stepNumber) => LessonPictureBody(

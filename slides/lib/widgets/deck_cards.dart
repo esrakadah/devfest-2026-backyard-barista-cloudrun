@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -16,6 +17,7 @@ class SlideFrame extends StatelessWidget {
     this.subtitle,
     this.accentColor = DeckColors.googleYellow,
     this.showStoryArc = true,
+    this.animateEntrance = true,
     super.key,
   });
 
@@ -36,11 +38,30 @@ class SlideFrame extends StatelessWidget {
   final String? subtitle;
   final Color accentColor;
   final bool showStoryArc;
+  final bool animateEntrance;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = FlutterDeckTheme.of(context).textTheme;
+    final headerRow = Row(
+      children: [
+        if (isKonyaTheme) DeckBadge.crimson(label: eyebrow) else DeckBadge(label: eyebrow, color: accentColor),
+        const Spacer(),
+        if (showStoryArc) StoryArcStrip(current: act),
+      ],
+    );
+    final titleBlock = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(title, style: textTheme.header.copyWith(color: DeckColors.onGround)),
+        if (subtitle != null) ...[
+          const SizedBox(height: _subtitleGap),
+          Text(subtitle!, style: textTheme.bodyLarge.copyWith(color: DeckColors.subtitleAccent)),
+        ],
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         _outerHorizontalPadding,
@@ -51,19 +72,23 @@ class SlideFrame extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              if (isKonyaTheme) DeckBadge.crimson(label: eyebrow) else DeckBadge(label: eyebrow, color: accentColor),
-              const Spacer(),
-              if (showStoryArc) StoryArcStrip(current: act),
-            ],
-          ),
+          if (animateEntrance)
+            DeckReveal(
+              duration: DeckMotion.fast,
+              offset: const Offset(0, -10),
+              child: headerRow,
+            )
+          else
+            headerRow,
           const SizedBox(height: _eyebrowGap),
-          Text(title, style: textTheme.header.copyWith(color: DeckColors.onGround)),
-          if (subtitle != null) ...[
-            const SizedBox(height: _subtitleGap),
-            Text(subtitle!, style: textTheme.bodyLarge.copyWith(color: DeckColors.subtitleAccent)),
-          ],
+          if (animateEntrance)
+            DeckReveal(
+              delay: const Duration(milliseconds: 60),
+              offset: const Offset(0, 16),
+              child: titleBlock,
+            )
+          else
+            titleBlock,
           const SizedBox(height: _bodyGap),
           Expanded(child: child),
         ],
@@ -1255,37 +1280,49 @@ class RoundTimelineBar extends StatelessWidget {
         (isTurkishDeck
             ? 'Toplam $totalMinutes dakikalık 3 adımlı canlı demo: QR kodu okutup telefonunuzdan katılın'
             : '$totalMinutes minutes · fall behind? jump to the next checkpoint, never finish the old round');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final timelineRow = Row(
       children: [
-        Row(
-          children: [
-            for (final round in rounds)
-              Expanded(
-                flex: round.minutes,
-                child: Container(
-                  height: 64,
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  alignment: Alignment.centerLeft,
-                  decoration: BoxDecoration(color: round.color, borderRadius: BorderRadius.circular(14)),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      isTurkishDeck ? '${round.label} · ${round.minutes} DK' : '${round.label} · ${round.minutes} MIN',
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontFamily: DeckFonts.sans,
-                        fontSize: DeckTypeScale.bodyLarge,
-                        fontWeight: FontWeight.w700,
-                        color: DeckColors.navy,
-                      ),
-                    ),
+        for (final round in rounds)
+          Expanded(
+            flex: round.minutes,
+            child: Container(
+              height: 64,
+              margin: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(color: round.color, borderRadius: BorderRadius.circular(14)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  isTurkishDeck ? '${round.label} · ${round.minutes} DK' : '${round.label} · ${round.minutes} MIN',
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontFamily: DeckFonts.sans,
+                    fontSize: DeckTypeScale.bodyLarge,
+                    fontWeight: FontWeight.w700,
+                    color: DeckColors.navy,
                   ),
                 ),
               ),
-          ],
+            ),
+          ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DeckProgressSweep(
+          ratio: 1,
+          delay: const Duration(milliseconds: 140),
+          duration: const Duration(milliseconds: 680),
+          builder: (context, animatedRatio) => ClipRect(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              widthFactor: animatedRatio.clamp(0.0, 1.0),
+              child: timelineRow,
+            ),
+          ),
         ),
         const SizedBox(height: 8),
         Text(

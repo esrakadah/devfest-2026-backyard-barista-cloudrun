@@ -14,10 +14,15 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
             route: '/sealed-order',
             title: '15. Kural 2, kod: Non-const OrderEvaluating',
             speakerNotes: 'SAY\n'
-                '- Buradaki sinsi Dart tuzağı `const` kanonikleştirme: eğer `OrderEvaluating()` sınıfını `const` yapsaydınız, 1. ve 2. sipariş bellekte aynı tekil nesne olurdu ve geç kalan eski cevap `identical()` kontrolünü delip yeni müşteriye yazılırdı.\n'
-                '- Bu yüzden `OrderIdle` sabit olabilir ama `OrderEvaluating()` bilerek `const` değildir: her Servis Et basışı benzersiz bir lease token üretir.\n'
-                '- Dürüst not: `cafe_counter_screen.dart` hâlâ 2.830 satır ve 22 sınıf; dosyayı bölmeden önce state modelini bozulamaz hale getirdik.\n'
-                'NEXT  "Ekran state\'i tamam. Peki arka planda skor PATCH\'leri yarışa girerse?"',
+                '- [1:25] Cafe fişi gibi düşünün. İki masaya da "Sipariş #42" fişi verirseniz ne olur?\n'
+                '- 1. masanın geciken soğuk kahvesi gelir, 2. masanın önüne konur.\n'
+                "- Dart'ta sinsi bir tuzak var. [DURAKSA 2 sn] Linter'a uyup `OrderEvaluating()` sınıfını `const` yaparsanız ne olur?\n"
+                '- `const` canonicalization yüzünden 1. ve 2. sipariş bellekte aynı heap adresini paylaşır.\n'
+                '- Geciken eski Future döndüğünde `identical()` kilidini delip yeni müşteriye yazılır.\n'
+                '- Bu yüzden `OrderIdle` sabit kalır ama `OrderEvaluating()` bilerek `const` değildir. Her basış yeni adres üretir.\n'
+                '- Dürüst not: `cafe_counter_screen.dart` 2.830 satır ve 22 sınıf. Önce state modelini bozulamaz yaptık.\n'
+                '- Pazartesi kuralı: Async kilidi const yapma; her uçuş bellekte kendi benzersiz adresini taşısın.\n'
+                'NEXT  "Ekran state\'ini kurtardık. Peki arka planda hızlı basılan skor istekleri yarışa girerse?"',
           ),
         );
 
@@ -42,11 +47,12 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
                       filePathLabel: 'order_state.dart',
                       accentColor: DeckColors.googleYellow,
                       lines: [
-                        CodeLine('sealed class OrderState {}'),
-                        CodeLine('final class OrderIdle extends OrderState {}'),
-                        CodeLine.comment('// ASLA const yapma: yeni lease'),
+                        CodeLine('sealed class OrderState { const OrderState(); }'),
+                        CodeLine('final class OrderIdle extends OrderState {'),
+                        CodeLine('  const OrderIdle();'),
+                        CodeLine('}'),
                         CodeLine('final class OrderEvaluating extends OrderState {'),
-                        CodeLine.pointAt('  OrderEvaluating(); // her servis yeni adres'),
+                        CodeLine.pointAt('  OrderEvaluating(); // const değil: yeni adres'),
                         CodeLine('}'),
                       ],
                     ),

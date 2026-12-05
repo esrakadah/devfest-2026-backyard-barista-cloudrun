@@ -13,41 +13,42 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
             route: '/five-lessons',
             title: '10. Yeşil teste rağmen 5 canlı sınır',
             speakerNotes: 'SAY\n'
-                '- Az önce oynadığınız oyunda testler yeşilken karşımıza beş canlı soru çıktı.\n'
-                '- Bir: tatlıya tuz attığınızda ya da bir curl isteği geldiğinde kararı kim verir? İki: hızlı ardışık basışta eski kart yeni müşteriye neden yapışır?\n'
-                '- Üç: giriş yoksa skor hilesi nasıl durdurulur? Dört: 850 telefonda rozet neden değişti? Beş: 3.581 çağrının faturası ve Wasm gerçeği.\n'
-                'NEXT  "İlk soruyla başlayalım: Görev 1\'deki tuzu model mi, kod mu yakaladı?"',
+                '- [0:55] Az önce oynadığınız oyunda beş ipucu vardı. Bu pano o beş dedektif ipucunun haritası.\n'
+                "- Bir: Görev 1. Tuzlu Bomba'ya kim karar verir? İki: Görev 3. Hızlı basışta eski kart neden yapışır?\n"
+                '- Üç: liderlik tablosu ortada. Giriş yoksa skor hilesini ne durdurur?\n'
+                "- Dört: Görev 2'deki o rozet. 850 telefonda neden değişti? Beş: Konya yükü, Wi-Fi kesilmesi ve Wasm gerçeği.\n"
+                'NEXT  "İlk ipucuyla açalım: Görev 1\'deki tuzu yapay zeka mı yakaladı, sunucu mu?"',
           ),
         );
 
   static const List<BoundaryItemData> _items = [
     BoundaryItemData(
       number: 1,
-      area: '1 · AI SINIRI',
-      question: 'Tuzlu Bomba + açık proxy: kararı kim verir?',
+      area: 'AI SINIRI',
+      question: 'Görev 1: Tuzlu Bomba kararını kim verir?',
       color: DeckColors.googleRed,
     ),
     BoundaryItemData(
       number: 2,
-      area: '2 · ASYNC DURUM',
+      area: 'ASYNC DURUM',
       question: "Görev 3'te hızlı basışta eski kart neden yapışır?",
       color: DeckColors.googleBlue,
     ),
     BoundaryItemData(
       number: 3,
-      area: '3 · GÜVENLİK',
-      question: "Login yoksa DevTools'tan 99.999 puan nasıl kesilir?",
+      area: 'GÜVENLİK',
+      question: "Giriş yoksa DevTools'tan 99.999 puan nasıl kesilir?",
       color: DeckColors.googleGreen,
     ),
     BoundaryItemData(
       number: 4,
-      area: '4 · DAYANIKLILIK',
+      area: 'DAYANIKLILIK',
       question: "Görev 2'de rozet neden değişti? (850 telefon)",
       color: DeckColors.googleYellow,
     ),
     BoundaryItemData(
       number: 5,
-      area: '5 · EKONOMİ',
+      area: 'EKONOMİ',
       question: '3.581 çağrının faturası ve Wasm gerçeği',
       color: DeckColors.halftoneBlue,
     ),
@@ -58,7 +59,7 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'BUGÜN NE GÖRECEĞİZ',
+          eyebrow: 'AZ ÖNCE OYNADIKLARINIZ',
           title: 'Yeşil teste rağmen 5 canlı sınır',
           act: StoryAct.realNumbers,
           child: BoundaryMapList(items: _items),

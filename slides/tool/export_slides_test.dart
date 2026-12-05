@@ -1,6 +1,6 @@
 // Renders every slide to build/slides/NN_route.png with the real bundled fonts and images.
 //
-// Run from slides/:  flutter test tool/export_slides_test.dart
+// Run from slides/:  fvm flutter test tool/export_slides_test.dart --dart-define=DECK_LANG=tr --dart-define=DECK_CITY=izmir
 // Then (optional):   python3 tool/pngs_to_pdf.py   -> build/slides/backyard_barista_deck.pdf
 //
 // The PNGs and the PDF are the offline backup of the deck: if the stage laptop cannot run
@@ -8,6 +8,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/leaderboard/hall_board.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
@@ -27,25 +28,41 @@ const String _outputDirectory = 'build/slides';
 /// layout. The backup PDF is exported without it: its board says that the table opens live on stage.
 const bool _showsSampleBoard = bool.fromEnvironment('BOARD_SAMPLE');
 
+const List<String> _izmirSampleNames = <String>[
+  'KordonBarista',
+  'BombaUstasi',
+  'Alsancak',
+  'BoyozSever',
+  'Goztepe',
+  'UrlaKahve',
+  'Konak',
+  'Karsiyaka',
+  'Cesme',
+  'Bornova',
+  'Bostanli',
+];
+
+const List<String> _konyaSampleNames = <String>[
+  'tuzlu_kahve',
+  'Mevlana42',
+  'baklavacı',
+  'flutter_kız',
+  'dash_avcısı',
+  'Etli Ekmek',
+  'şekerpare',
+  'gde_fan',
+  'cloud_run',
+  'konyalı',
+  'son_sıra',
+];
+
 final List<HallBoardEntry> _sampleBoard = <HallBoardEntry>[
-  for (final (index, name) in const <String>[
-    'tuzlu_kahve',
-    'Mevlana42',
-    'baklavacı',
-    'flutter_kız',
-    'dash_avcısı',
-    'Etli Ekmek',
-    'şekerpare',
-    'gde_fan',
-    'cloud_run',
-    'konyalı',
-    'son_sıra',
-  ].indexed)
+  for (final (index, name) in (isIzmirDeck ? _izmirSampleNames : _konyaSampleNames).indexed)
     HallBoardEntry(
       name: name,
       score: _sampleTopScore - index * _sampleScoreStep,
       rounds: _sampleTopRounds - index,
-      updatedAt: DateTime.utc(2026, 11, 21, 11, 36, index),
+      updatedAt: DateTime.utc(2026, 12, 5, 11, 36, index),
     ),
 ];
 const int _sampleTopScore = 1850;

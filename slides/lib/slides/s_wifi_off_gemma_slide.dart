@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_cards.dart';
+import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:backyard_barista_deck/widgets/lesson_diagrams.dart';
 import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
@@ -13,10 +14,13 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
             route: '/wifi-off-gemma',
             title: '20. Canlı B planı: Gemma 4 ve 2026 hibrit',
             speakerNotes: 'SAY\n'
-                '- B planı canlı: `OFFLINE_MODE=true` sekmesine geçiyoruz; bulut çağrısı koddan kapalı ama Wi-Fi açık kalıyor, böylece podyum bağlantısı kopmuyor.\n'
-                '- [ALT-TAB: OFFLINE_MODE=true sekmesinde Tuzlu İzmir Bomba gönder -> think: false ile 60 sn yerine ~5-8 sn sonucu göster -> ALT-TAB ile dön]\n'
-                '- Gerçek 2026 ürün haritası: laptoptaki Ollama yalnızca sahne demosu; kullanıcı cihazında LiteRT-LM (E2B/E4B, 0,8-1,5 GB) ya da `@litert-lm/core` WebGPU, sunucuda ise scale-to-zero Cloud Run L4 GPU çalışır.\n'
-                'NEXT  "İşte Konya\'da 850 kişiyi aynı Wi-Fi\'da görünce yakaladığımız sürpriz ve bugünkü oyunun arkasındaki Nginx kuralı:"',
+                '- [2:10] Şimdi bulutu koddan kapatıp B planını canlı çalıştırıyoruz. Podyum bağlantısı kopmasın diye Wi-Fi açık.\n'
+                '- [ALT-TAB] `OFFLINE_MODE=true` sekmesine geç. Tuzlu İzmir Bomba gönder. `gemma4:12b-it-qat` yerelde yanıtlıyor.\n'
+                '- `think: false` sayesinde 60 saniye yerine yaklaşık 5-8 saniyede dönüyor. Ekranda "Yerel Gemma 4" rozetini göster.\n'
+                '- [ALT-TAB ile dön] Şimdi önemli gerçek: laptoptaki Ollama yalnızca sahne demosu için.\n'
+                '- [SAĞA İŞARET ET] 2026 ürün haritası ikiye ayrılır. Telefonda LiteRT-LM (E2B/E4B, 0,8-1,5 GB) veya WebGPU çalışır.\n'
+                '- Sunucuda ise scale-to-zero Cloud Run L4 GPU var.\n'
+                'NEXT  "Peki aynı anda 850 kişi tek salon Wi-Fi\'ından yüklenince ne oldu? Konya\'da bizi şaşırtan keşif:"',
           ),
         );
 
@@ -25,94 +29,133 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'KURAL 4 · CANLI GEMMA 4 + 2026 HİBRİT',
+          eyebrow: 'KURAL 4 / 5 · CANLI GEMMA 4',
           title: 'Canlı B planı: Gemma 4 ve 2026 hibrit',
           act: StoryAct.underTheHood,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                flex: 4,
+                flex: 7,
                 child: DiagramPanel(
-                  label: 'SAHNE DEMOSU · Wİ-Fİ AÇIK',
+                  label: 'B PLANI · BULUT KAPALI',
                   tag: 'CANLI SEKME',
                   accentColor: DeckColors.googleYellow,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: _DemoNode(
-                          step: '1',
-                          title: 'OFFLINE_MODE=true',
-                          detail: 'Bulut kapalı, podyum açık',
-                          color: DeckColors.googleRed,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 100),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '1',
+                            title: 'OFFLINE_MODE=true',
+                            detail: 'Bulut kapalı, podyum açık',
+                            color: DeckColors.googleRed,
+                          ),
                         ),
                       ),
-                      _HorizontalArrow(),
+                      _HorizontalArrow(delay: Duration(milliseconds: 180)),
                       Expanded(
-                        child: _DemoNode(
-                          step: '2',
-                          title: 'gemma4:12b-it-qat',
-                          detail: 'localhost:11434 · think: false',
-                          color: DeckColors.googleYellow,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 240),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '2',
+                            title: 'gemma4:12b-it-qat',
+                            detail: 'localhost:11434 · think: false',
+                            color: DeckColors.googleYellow,
+                          ),
                         ),
                       ),
-                      _HorizontalArrow(),
+                      _HorizontalArrow(delay: Duration(milliseconds: 320)),
                       Expanded(
-                        child: _DemoNode(
-                          step: '3',
-                          title: 'Rozet + 1 yıldız',
-                          detail: '"Yerel Gemma 4 (çevrimdışı)"',
-                          color: DeckColors.googleGreen,
+                        child: DeckReveal(
+                          delay: Duration(milliseconds: 380),
+                          offset: Offset(DeckMotion.slideNudge, 0),
+                          child: _DemoNode(
+                            step: '3',
+                            title: 'Rozet + 1 yıldız',
+                            detail: '"Yerel Gemma 4 (çevrimdışı)"',
+                            color: DeckColors.googleGreen,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: 18),
-              Expanded(
-                flex: 5,
-                child: DiagramPanel(
-                  label: '2026 PROD HARİTASI',
-                  tag: 'HİBRİT ÇIKARIM',
-                  accentColor: DeckColors.googleGreen,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _DeploymentBranchCard(
-                          badge: 'İSTEMCİ · CİHAZ ÜZERİNDE',
-                          title: 'LiteRT-LM & WebGPU',
-                          lines: [
-                            'Mobil: E2B / E4B (0,8-1,5 GB)',
-                            'Web: @litert-lm/core WebGPU',
-                          ],
-                          icon: Icons.phone_android_rounded,
-                          color: DeckColors.googleBlue,
-                        ),
-                      ),
-                      SizedBox(width: 18),
-                      Expanded(
-                        child: _DeploymentBranchCard(
-                          badge: 'SUNUCU · SCALE-TO-ZERO GPU',
-                          title: 'Cloud Run L4 GPU',
-                          lines: [
-                            '24 GB VRAM · vLLM batching',
-                            '~5 sn soğuk açılış süresi',
-                          ],
-                          icon: Icons.memory_rounded,
-                          color: DeckColors.googleGreen,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              SizedBox(height: 16),
+              DeckReveal(
+                delay: Duration(milliseconds: 520),
+                child: _CompactHybridFooter(),
               ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+class _CompactHybridFooter extends StatelessWidget {
+  const _CompactHybridFooter();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: DeckColors.googleGreen.withValues(alpha: 0.55), width: 1.5),
+      ),
+      child: const Row(
+        children: [
+          PillTag(label: '2026 PROD HARİTASI', color: DeckColors.googleGreen, icon: Icons.layers_rounded),
+          SizedBox(width: 20),
+          Expanded(
+            child: Row(
+              children: [
+                Icon(Icons.phone_android_rounded, color: DeckColors.googleBlue, size: 26),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'İstemci: LiteRT-LM (E2B/E4B · 0,8-1,5 GB) & WebGPU',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: 23,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 18),
+          Expanded(
+            child: Row(
+              children: [
+                Icon(Icons.memory_rounded, color: DeckColors.googleGreen, size: 26),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Sunucu: Cloud Run L4 GPU (24 GB · vLLM · ~5 sn)',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: 23,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -166,76 +209,22 @@ class _DemoNode extends StatelessWidget {
 }
 
 class _HorizontalArrow extends StatelessWidget {
-  const _HorizontalArrow();
+  const _HorizontalArrow({required this.delay});
+
+  final Duration delay;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      child: Center(child: Icon(Icons.arrow_forward_rounded, color: DeckColors.googleYellow, size: 32)),
-    );
-  }
-}
-
-class _DeploymentBranchCard extends StatelessWidget {
-  const _DeploymentBranchCard({
-    required this.badge,
-    required this.title,
-    required this.lines,
-    required this.icon,
-    required this.color,
-  });
-
-  final String badge;
-  final String title;
-  final List<String> lines;
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: DeckColors.surfaceElevated,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.55), width: 1.6),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              DeckBadge(label: badge, color: color),
-              const Spacer(),
-              Icon(icon, color: color, size: 34),
-            ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Center(
+        child: DeckReveal(
+          delay: delay,
+          offset: const Offset(12, 0),
+          child: const DeckFlowConnector(
+            color: DeckColors.googleYellow,
           ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: const TextStyle(
-              fontFamily: DeckFonts.sans,
-              fontSize: 34,
-              fontWeight: FontWeight.w700,
-              color: DeckColors.offWhite,
-            ),
-          ),
-          const SizedBox(height: 10),
-          for (final line in lines)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                line,
-                style: const TextStyle(
-                  fontFamily: DeckFonts.mono,
-                  fontSize: 24,
-                  color: DeckColors.offWhite,
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }
