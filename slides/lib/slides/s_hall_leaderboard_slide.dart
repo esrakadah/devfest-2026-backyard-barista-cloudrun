@@ -12,14 +12,14 @@ class HallLeaderboardSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/hall-leaderboard',
-            title: '8. Skor tablosu: kim önde?',
+            title: '7. Skor tablosu: kim önde?',
             steps: _stepCount,
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- [1:00] [STEP 1 · 0:30] Bakın isimler nasıl akıyor, zirve saniyeler içinde değişiyor! [30 sn canlı izle]\n'
-                '- [CLICK -> STEP 2: TABLO DONDU] Süre doldu, tablo dondu. Kapanışta ilk üç sahneye gelecek.\n'
-                '- Telefonlar cebe; sadece iki ipucunu aklınızda tutun: aldığınız jüri rozetini ve hızlı bastığınızda ekranda ne olduğunu.\n'
-                'NEXT  "Tablo kilitli, ödüller sona kaldı. Az önce oynadığınız oyun 112 yeşil testle yayındaydı; şimdi perde arkasında nelerin kırıldığına bakalım."',
+                '- [1:00] [STEP 1 · 0:30] Bakın isimler nasıl akıyor, zirve saniyeler içinde değişiyor. Sağda da az önce söylediğim üç ödülün gerçek fotoğraflarını görüyorsunuz. [30 sn canlı izle]\n'
+                '- [CLICK -> STEP 2: TABLO DONDU] Süremiz doldu, tabloyu burada dondurdum. Kapanışta podyuma geçip bu ilk üçü sahneye çağıracağız.\n'
+                '- Şimdi telefonları bir kenara bırakabiliriz. Aklınızda sadece iki şeyi tutun: ekranınızda hangi jüri rozeti çıktı ve hızlı basınca kartlara ne oldu?\n'
+                'NEXT  "Tablo kilitli, ödüller sona kaldı. Şimdi az önce oynadığınız bu oyunu nasıl kurduğumuza ve gerçek salonda nerelerin kırıldığına bakalım."',
           ),
         );
 

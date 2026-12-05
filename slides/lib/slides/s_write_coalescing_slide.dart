@@ -12,15 +12,14 @@ class WriteCoalescingSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/write-coalescing',
-            title: '16. Kural 2, kod: write coalescing',
+            title: '15. Kural 2, kod: write coalescing',
             speakerNotes: 'SAY\n'
-                "- [1:00] Görev 3'te ikinci bir gizli yarış daha vardı: skor tablosu.\n"
-                '- Bunu bir garson gibi düşünün. Garson mutfağa giderken masadan iki kahve daha istenir.\n'
-                '- Arkadan iki garson daha koşmaz. İlk garson dönünce tek seferde en güncel toplamı götürür.\n'
-                '- Solda `_isSending` ve `_hasUnsentTotals` deseni var. Ağ meşgulken yeni istek atılmaz.\n'
-                '- Yalnızca bayrak kalkar. Uçuş bitince son toplam tek idempotent `:commit` çağrısıyla gider.\n'
-                '- Pazartesi kuralı: Ağ meşgulken istek atma; bayrağı kaldır, uçuş bitince son toplamı yolla.\n'
-                'NEXT  "Kendi ekranımızı ve ağ yarışını kilitledik. Peki ya salondan biri DevTools\'u açıp kendine 99.999 puan yazarsa?"',
+                "- [1:00] Görev 3'te arka planda bir yarış daha vardı: skor tablosu güncellemesi.\n"
+                '- Garson gibi düşünün. Garson mutfağa yürürken masadan iki kahve daha istenirse, arkadan iki garson daha koşmaz. İlk garson işini bitirip döndüğünde en güncel toplamı tek seferde götürür.\n'
+                '- Yazılımda buna write coalescing diyoruz: art arda gelen yazma işlerini kuyruğa dizip sunucuyu boğmak yerine, bekleyen değişiklikleri tek bir güncel gönderimde birleştirmek.\n'
+                '- [SOLA İŞARET ET] Kodda sadece iki boolean var: `_isSending` ve `_hasUnsentTotals`. Ağ zaten meşgulse yeni HTTP isteği açmıyoruz, sadece "gönderilecek yeni veri var" bayrağını kaldırıyoruz.\n'
+                '- [SAĞA İŞARET ET] Mevcut istek bitince bekleyen son toplam tek bir idempotent commit ile gidiyor. Idempotent şu demek: aynı istek ağ aksaklığı yüzünden iki kez gitse bile skoru ikiye katlamaz, sonuç aynı kalır.\n'
+                'NEXT  "Kendi ekranımızı ve skor yazma yarışını kilitledik. Peki ya salondan biri tarayıcıda DevTools\'u açıp kendine 99.999 puan yazmaya kalkarsa?"',
           ),
         );
 

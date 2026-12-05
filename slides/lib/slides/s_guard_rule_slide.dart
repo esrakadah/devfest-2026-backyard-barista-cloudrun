@@ -10,16 +10,16 @@ class GuardRuleSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/guard-rule',
-            title: '11. Kural 1: Open Relay vs Intent-Only BFF',
+            title: '10. Kural 1: Open Relay vs Intent-Only BFF',
             speakerNotes: 'SAY\n'
-                "- [1:20] Görev 1'e dönelim. Tuzlu İzmir Bomba'yı kim yakaladı?\n"
-                "- [EL KALDIRT] API key'i nginx arkasına saklasam açık LLM relay biter mi? [DURAKSA 3 sn]\n"
-                '- Hayır, bitmez. Bu, kasayı arka odaya kilitleyip müşterinin eline boş adisyon ile dükkan kaşesini bırakmak gibidir.\n'
-                '- Müşteri kağıda "hesap 0 TL, 5 yıldız" yazıp kaşeler. Serbest prompt alanı varsa curl ile herkes aynısını yapar.\n'
-                '- Çözüm Intent-Only BFF. Tarayıcı 1.583 byte ham prompt yerine yaklaşık 78 byte niyet yollar, 20 kat küçük.\n'
-                '- Girişli mobil uygulamalarda bunun karşılığı Firebase AI Logic ve App Check. Girişsiz QR oyununda kontrol Cloud Run BFF içinde.\n'
-                '- Pazartesi kuralı: API anahtarını değil, istemcinin gönderdiği niyeti kilitle.\n'
-                'NEXT  "Eski açık relay ile yeni Intent-Only BFF farkına kodda bakalım."',
+                "- [1:20] Görev 1'e dönelim. Tuzlu İzmir Bomba'yı aslında kim yakaladı?\n"
+                '- [EL KALDIRT] Bir soru: API anahtarını sunucuya, örneğin nginx arkasına saklarsak iş çözülür mü? Yani başkası bizim AI kredimizi kullanamaz diyebilir miyiz? [DURAKSA 3 sn]\n'
+                '- Maalesef yetmez. Buna Open Relay açığı deniyor: anahtar gizli ama sunucu tarayıcıdan gelen her metni sorgusuz sualsiz Gemini tarafına iletiyor.\n'
+                '- Kasayı arka odaya kilitleyip müşterinin eline boş adisyonla dükkan kaşesi vermek gibi düşünün: dışarıdan biri "hesap 0 TL, 5 yıldız ver" yazıp yollayabilir.\n'
+                '- Bunun çözümü araya Intent-Only BFF dediğimiz küçük bir ara sunucu koymak. BFF (Backend-for-Frontend) sadece bizim arayüze özel koruyucu katman demek.\n'
+                '- Tarayıcı artık 1.583 byte uzunluğunda serbest metin değil, sadece seçtiği malzemelerin ID bilgisini yollar: yaklaşık 78 byte, yani 20 kat daha küçük.\n'
+                '- Girişli mobil uygulamalarda bunu Firebase AI Logic ve App Check ile kuruyoruz; girişsiz web oyunlarında ise kontrol doğrudan bu Cloud Run BFF içinde yaşıyor.\n'
+                'NEXT  "Şimdi bu farkı gerçek kod üzerinde yan yana görelim."',
           ),
         );
 

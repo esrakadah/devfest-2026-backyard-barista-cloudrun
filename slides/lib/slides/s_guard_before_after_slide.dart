@@ -13,15 +13,14 @@ class GuardBeforeAfterSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/guard-before-after',
-            title: "12. Kural 1, kod: Nginx proxy'den Intent-Only BFF'e",
+            title: "11. Kural 1, kod: Nginx proxy'den Intent-Only BFF'e",
             speakerNotes: 'SAY\n'
-                "- [1:25] [SOLA İŞARET ET] Eski nginx şablonumuz. İstemciden gelen 1.583 byte ham promptu doğrudan Gemini'ye paslıyordu.\n"
-                '- Kural istemcideydi, anahtar config içindeydi. Dışarıdan gelen serbest bir isteği durduracak tek bir kapı yoktu.\n'
-                "- [SAĞA İŞARET ET] Yeni judge_bff.py ise yalnız şehir ve malzeme ID'si alır. Yaklaşık 78 byte.\n"
-                '- Listede olmayan tek bir alan gelirse kapıdan HTTP 400 ile döner.\n'
-                "- Kıdemli mühendis detayı şurada. Gemini tuzlu İzmir Bomba'ya 5 yıldız dönse bile sunucu kuralı HTTP 422 ile keser.\n"
-                '- Yani iş kuralı modelin keyfine değil, sunucudaki deterministik kontrole bağlıdır.\n'
-                'NEXT  "İstek kapısını kilitledik. Peki model boş {} ya da serbest metin dönerse?"',
+                "- [1:25] [SOLA İŞARET ET] Soldaki eski nginx ayarı: tarayıcıdan gelen 1.583 byte metni olduğu gibi Gemini'ye geçiriyordu. Kurallar istemcide kaldığı için dışarıdan gelen serbest bir isteği durduracak kapı yoktu.\n"
+                '- [SAĞA İŞARET ET] Sağdaki `judge_bff.py` ise allowlist kullanıyor, yani sadece izin verdiği `cityId` ve `ingredientIds` alanlarını kabul ediyor. Toplam 78 byte.\n'
+                '- [ORTAYA İŞARET ET] Üç tane net kapımız var. Tanımsız bir alan ya da serbest metin gelirse HTTP 400 ile istek kapıdan dönüyor.\n'
+                '- Format doğru ama içinde tuz varsa HTTP 422 dönüyor. Yani yapay zeka şakasına kanıp 5 yıldız verse bile deterministik sunucu kuralı bunu reddediyor.\n'
+                '- İstek temizse 200 dönüyor. Özetle kararı modelin keyfine değil, sunucudaki koda bağlıyoruz.\n'
+                'NEXT  "Gelen isteği kilitledik. Peki ya bu kez modelin kendisi boş {} ya da beklediğimiz dışında saçma bir metin dönerse?"',
           ),
         );
 

@@ -1,6 +1,7 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
+import 'package:backyard_barista_deck/widgets/deck_cards.dart';
 import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
@@ -10,14 +11,15 @@ class BanaUlasinSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/bana-ulasin',
-            title: isTurkishDeck ? '26. Bana ulaşın' : '16. Find me',
+            title: isTurkishDeck ? '25. Bana ulaşın' : '16. Find me',
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: isTurkishDeck
                 ? 'SAY\n'
-                    '- [7:00] (0:30 kapanış + 6:30 Q&A) Tek cümleyle bitirelim: şakayı model yazsın, kararı kodunuz versin.\n'
-                    '- [SAĞA İŞARET ET] Tüm yazılar, açık kaynak kodlar ve 112 test `esratech.com` QR kodunda.\n'
-                    '- [SOLA İŞARET ET] Tüm linklerim `g.dev/esra` ve `esratech.com` adreslerinde.\n'
-                    '- ${isIzmirDeck ? "Çok teşekkürler İzmir! Şimdi sorularınızı alabilirim." : "Çok teşekkürler Konya! Fuayede görüşürüz, sorularınızı alabilirim."}\n'
+                    '- [7:00] (0:30 kapanış + 6:30 Q&A) Kapanış cümlemizi tekrar bırakıyorum: şakayı model yazsın, kararı kodunuz versin.\n'
+                    '- Bu arada küçük bir itiraf: az önce oynadığınız 60fps oyun Flame ve Lottie animasyonlarıyla yazıldı. Ama sadece oyun değil, 40 dakikadır izlediğiniz bu sunumun kendisi, canlı skor tablosu ve konfetili podyum dahil hepsi flutter_deck ile baştan sona Flutter; PowerPoint ya da Keynote yok!\n'
+                    '- [SAĞA İŞARET ET] Bugünkü slaytlar, açık kaynak kod ve yazılarım `esratech.com` QR kodunda.\n'
+                    '- [SOLA İŞARET ET] Diğer tüm sosyal bağlantılarım için de `g.dev/esra` adresine bakabilirsiniz.\n'
+                    '- ${isIzmirDeck ? "Dinlediğiniz için çok teşekkürler İzmir! Şimdi sorularınızı alabilirim." : "Çok teşekkürler Konya! Fuayede görüşürüz, sorularınızı alabilirim."}\n'
                     'NEXT  "Q&A boyunca bu slaytta kal (demo yedeği gerekirse B tuşu)."'
                 : 'BEAT  Closing.\n'
                     'SAY   "My articles and how to reach me are behind this QR code. Thank you!"\n'
@@ -209,7 +211,10 @@ class _IzmirClosingLayout extends StatelessWidget {
                     subtitle: 'GDE profili ve tüm linkler',
                     color: DeckColors.googleBlue,
                     trailingLogo: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      width: 296,
+                      height: 76,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                       decoration: BoxDecoration(
                         color: const Color(0xFF1F1F1F),
                         borderRadius: BorderRadius.circular(12),
@@ -217,27 +222,35 @@ class _IzmirClosingLayout extends StatelessWidget {
                       ),
                       child: Image.asset(
                         'assets/images/google_builders_hub_logo.png',
-                        height: 32,
+                        width: 260,
                         fit: BoxFit.contain,
                         semanticLabel: 'Google Builders Hub logosu',
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 DeckReveal(
                   delay: const Duration(milliseconds: 330),
                   child: _IzmirLinkCard(
                     url: 'esratech.com',
                     subtitle: 'Yazılar, projeler ve iletişim',
                     color: DeckColors.googleYellow,
-                    trailingLogo: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                    trailingLogo: Container(
+                      width: 296,
+                      height: 76,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1F1F1F),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: DeckColors.outline),
+                      ),
                       child: Image.asset(
-                        'assets/images/gde_2026_card_badge.png',
-                        height: 68,
+                        'assets/images/gde_lockup_dark.png',
+                        width: 260,
                         fit: BoxFit.contain,
-                        semanticLabel: 'Google Developer Experts 2026 Dart-Flutter rozeti',
+                        semanticLabel: 'Google Developer Experts logosu',
                       ),
                     ),
                   ),
@@ -249,7 +262,7 @@ class _IzmirClosingLayout extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Esra Kadah · @esrakadah · Flutter & Dart GDE\nKendi görüşlerim · DevFest İzmir 2026',
+                        'Esra Kadah · @esrakadah · Flutter & Dart GDE\nDevFest İzmir 2026',
                         style: TextStyle(
                           fontFamily: DeckFonts.sans,
                           fontSize: DeckTypeScale.bodyMedium,
@@ -265,6 +278,27 @@ class _IzmirClosingLayout extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: DeckColors.googleBlue,
                         ),
+                      ),
+                      SizedBox(height: 16),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          PillTag(
+                            label: 'Oyun: Flame + Lottie',
+                            color: DeckColors.googleGreen,
+                            icon: Icons.sports_esports_rounded,
+                          ),
+                          PillTag(
+                            label: 'Sunum + Podyum: flutter_deck',
+                            icon: Icons.slideshow_rounded,
+                          ),
+                          PillTag(
+                            label: '100% Flutter Web',
+                            color: DeckColors.googleYellow,
+                            icon: Icons.flutter_dash_rounded,
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -347,7 +381,7 @@ class _IzmirLinkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 22),
       decoration: BoxDecoration(
         color: DeckColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -359,16 +393,21 @@ class _IzmirLinkCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  url,
-                  style: TextStyle(fontFamily: DeckFonts.mono, fontSize: 32, fontWeight: FontWeight.w800, color: color),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    url,
+                    style:
+                        TextStyle(fontFamily: DeckFonts.mono, fontSize: 44, fontWeight: FontWeight.w800, color: color),
+                  ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   subtitle,
                   style: const TextStyle(
                     fontFamily: DeckFonts.sans,
-                    fontSize: DeckTypeScale.bodyMedium,
+                    fontSize: 28,
                     color: DeckColors.mutedText,
                   ),
                 ),

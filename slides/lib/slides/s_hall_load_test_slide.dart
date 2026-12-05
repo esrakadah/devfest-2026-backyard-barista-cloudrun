@@ -12,17 +12,15 @@ class HallLoadTestSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/hall-load-test',
-            title: '21. Kural 4, kanıt: Konya canlı yük testi',
+            title: '20. Kural 4, kanıt: Konya canlı yük testi',
             speakerNotes: 'SAY\n'
-                "- [1:10] Konya'da 850 kişiyi aynı Wi-Fi'da görünce acı bir gerçekle tanıştık.\n"
-                r'- 850 kişi salondan tek dış turnikeyle çıkıyor. `$binary_remote_addr` kurarsan bir kişi değil bütün salon kapıda kalır.'
-                '\n'
-                r'- [SOLA İŞARET ET] Bu yüzden `map "" $gemini_bucket` ile sabit kova kurduk: `10r/s` ve `burst=20`.'
-                '\n'
-                '- Taşan istek `429` alır, devre açılır, telefon anında "Yerel JSON Şeması" rozetine düşer.\n'
-                '- [SAĞA İŞARET ET] Konya kanıtı: 3.581 canlı çağrı, dakikada 341 zirve istek ve 0 sunucu hatası.\n'
-                "- Kural: Salon Wi-Fi tek IP'dir; sabit kova kur, taşanı yerel yedekle karşıla.\n"
-                'NEXT  "Sistem ayakta kaldı. Peki 3.581 çağrının token faturası bizi neden cache tuzağına düşürmedi?"',
+                "- [1:10] Geçen ay Konya'da 850 kişiyle oynarken canlıda çok gerçek bir ağ tuzağıyla tanıştık: NAT tuzağı.\n"
+                '- NAT şu demek: salondaki 850 farklı telefonun her biri farklı IP gibi görünse de, dış internete salonun tek bir ortak modeminden ve tek bir IP adresiyle çıkar.\n'
+                '- Eğer hız sınırını geleneksel şekilde kullanıcı IP adresine göre koyarsanız, 850 kişi tek turnikede sıkışır ve bütün salon birbirini engeller.\n'
+                '- [SOLA İŞARET ET] Biz bu yüzden nginx tarafında tüm salona ortak sabit bir hız kovası kurduk: saniyede 10 istek ve ani patlamalar için 20 esneklik.\n'
+                '- Kovadan taşan istek hızlıca HTTP 429 alıyor, telefon bunu hata olarak göstermek yerine anında "Yerel JSON" yedeğine düşüp oyunu akıcı sürdürüyor.\n'
+                '- [SAĞA İŞARET ET] Sağdaki canlı log sonucu: 3.581 çağrı, dakikada 341 zirve istek ve 0 sunucu hatası.\n'
+                'NEXT  "Sistem kesintisiz ayakta kaldı. Peki bu 3.581 çağrının yapay zeka faturası neden korktuğumuz kadar yüksek gelmedi?"',
           ),
         );
 

@@ -230,7 +230,7 @@ void main() {
   });
 
   if (isTurkishDeck) {
-    testWidgets('PageDown and ArrowRight stay on Slide 26 while B toggles /demo-hiccup and back', (tester) async {
+    testWidgets('PageDown and ArrowRight stay on Slide 25 while B toggles /demo-hiccup and back', (tester) async {
       tester.view.physicalSize = const Size(2560, 1440);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);

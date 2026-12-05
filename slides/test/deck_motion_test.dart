@@ -1,5 +1,7 @@
 import 'package:backyard_barista_deck/widgets/deck_motion.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_deck/flutter_deck.dart';
+import 'package:flutter_deck_web_client/flutter_deck_web_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String _formatTurkishDot(int value) {
@@ -157,5 +159,52 @@ void main() {
       expect(find.text('slide-reduced'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('shouldAnimate is false and DeckReveal renders fully visible on frame 1 in Presenter View', (
+      tester,
+    ) async {
+      late bool shouldAnimate;
+
+      await tester.pumpWidget(
+        FlutterDeckApp(
+          client: FlutterDeckWebClient(),
+          isPresenterView: true,
+          plugins: [
+            _ProbeWrapPlugin(
+              child: Builder(
+                builder: (context) {
+                  shouldAnimate = DeckMotion.shouldAnimate(context);
+                  return const DeckReveal(
+                    delay: Duration(milliseconds: 500),
+                    child: Text('presenter-instant-reveal'),
+                  );
+                },
+              ),
+            ),
+          ],
+          slides: const [SizedBox.shrink()],
+        ),
+      );
+      await tester.pump();
+
+      expect(shouldAnimate, isFalse);
+      final opacityWidget = tester.widget<Opacity>(
+        find.ancestor(
+          of: find.text('presenter-instant-reveal'),
+          matching: find.byType(Opacity),
+        ),
+      );
+      expect(opacityWidget.opacity, 1.0);
+      expect(tester.takeException(), isNull);
+    });
   });
+}
+
+class _ProbeWrapPlugin extends FlutterDeckPlugin {
+  const _ProbeWrapPlugin({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) => MaterialApp(home: Scaffold(body: this.child));
 }

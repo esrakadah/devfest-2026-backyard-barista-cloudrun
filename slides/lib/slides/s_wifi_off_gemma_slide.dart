@@ -12,15 +12,15 @@ class WifiOffGemmaSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/wifi-off-gemma',
-            title: '20. Canlı B planı: Gemma 4 ve 2026 hibrit',
+            title: '19. Canlı B planı: Gemma 4 ve 2026 hibrit',
             speakerNotes: 'SAY\n'
-                '- [2:10] Şimdi bulutu koddan kapatıp B planını canlı çalıştırıyoruz. Podyum bağlantısı kopmasın diye Wi-Fi açık.\n'
-                '- [ALT-TAB] `OFFLINE_MODE=true` sekmesine geç. Tuzlu İzmir Bomba gönder. `gemma4:12b-it-qat` yerelde yanıtlıyor.\n'
-                '- `think: false` sayesinde 60 saniye yerine yaklaşık 5-8 saniyede dönüyor. Ekranda "Yerel Gemma 4" rozetini göster.\n'
-                '- [ALT-TAB ile dön] Şimdi önemli gerçek: laptoptaki Ollama yalnızca sahne demosu için.\n'
-                '- [SAĞA İŞARET ET] 2026 ürün haritası ikiye ayrılır. Telefonda LiteRT-LM (E2B/E4B, 0,8-1,5 GB) veya WebGPU çalışır.\n'
-                '- Sunucuda ise scale-to-zero Cloud Run L4 GPU var.\n'
-                'NEXT  "Peki aynı anda 850 kişi tek salon Wi-Fi\'ından yüklenince ne oldu? Konya\'da bizi şaşırtan keşif:"',
+                '- [2:10] Şimdi bulut bağlantısını koddan kapatıp B planını canlı deneyelim. Podyum tablosu kopmasın diye Wi-Fi açık kalıyor.\n'
+                '- [ALT-TAB] `OFFLINE_MODE=true` çalışan sekmeye geçiyoruz. Tuzlu bir İzmir Bomba yollayalım. Bu kez istek internete hiç çıkmıyor; doğrudan bu bilgisayarın kendi içinde çalışan açık model Gemma 4 yanıt veriyor.\n'
+                '- Küçük bir ayar farkı: `think: false` parametresiyle modelin uzun uzun düşünme adımını kapattık, böylece 60 saniye yerine 5-8 saniyede cevap dönüyor. Bakın altta "Yerel Gemma 4" rozeti çıktı.\n'
+                '- [ALT-TAB ile dön] Peki gerçek bir üründe kullanıcının laptopunda Ollama kurulu olmayacak. 2026 üretim haritası orada ikiye ayrılıyor.\n'
+                '- [ALTA İŞARET ET] İstemci tarafında modeli doğrudan telefonun içinde LiteRT-LM ile veya tarayıcıda WebGPU ile ekran kartını kullanarak çalıştırabiliyoruz.\n'
+                '- Sunucu tarafında ise sadece istek geldikçe ayağa kalkan Cloud Run L4 GPU var; boşta dururken para yazmıyor.\n'
+                'NEXT  "B planımız hazır. Peki aynı anda 850 kişi tek bir salon Wi-Fi ağına bağlanınca bizi nasıl bir sürpriz bekliyordu?"',
           ),
         );
 

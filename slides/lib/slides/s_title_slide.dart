@@ -15,10 +15,10 @@ class TitleSlide extends FlutterDeckSlideWidget {
             speakerNotes: isTurkishDeck
                 ? (isIzmirDeck
                     ? 'SAY\n'
-                        '- [0:40] Merhaba İzmir! [DURAKSA 2 sn] Ben Esra Kadah.\n'
-                        '- 112 yeşil testle canlıya çıktık. Peki 850 kişilik salonda ne kırıldı?\n'
-                        '- Birazdan telefonlarınızla birlikte oynayacağız. Sonra kodu açıp beş canlı kuralı çıkaracağız.\n'
-                        'NEXT  "Önce salonla tek bir hızlı oylama yapalım."'
+                        "- [0:40] Merhaba İzmir! [DURAKSA 2 sn] Ben Esra Kadah, Berlin'den geliyorum.\n"
+                        '- Bugün Flutter ve Gemini ile yazdığımız canlı AI kafe oyununu birlikte açacağız: prototip kolay, asıl mesele üretime çıkınca başlıyor.\n'
+                        '- Birazdan telefonlarınızla sahnede oynayacağız, sonra kodu açıp gerçek trafikten çıkardığım beş mimari dersi konuşacağız.\n'
+                        'NEXT  "Önce yirmi saniye: kim konuşuyor?"'
                     : 'SAY\n'
                         '- Merhaba Konya, hoş geldiniz! Ben Esra Kadah.\n'
                         '- Bugün başlıkta "yap ve canlıya al" yazıyor ama işin sırrı orada bitmiyor: AI araçlarıyla oyunu yazdım, testler yeşildi, yine de canlıda beş gerçek hata buldum.\n'
@@ -84,7 +84,7 @@ class TitleSlide extends FlutterDeckSlideWidget {
                                   icon: Icons.location_on,
                                 ),
                                 DeckBadge(
-                                  label: isIzmirDeck ? '5 ARALIK · KONUŞMA · 40 DK' : '21 KASIM · ANA SALON · 30 DK',
+                                  label: isIzmirDeck ? '5 ARALIK · KONUŞMA' : '21 KASIM · ANA SALON · 30 DK',
                                   icon: Icons.mic,
                                 ),
                               ]
@@ -327,165 +327,209 @@ class _IzmirCoverLayout extends StatelessWidget {
   const _IzmirCoverLayout();
 
   static const double _horizontalPadding = 88;
-  static const double _photoSize = 400;
+  static const double _leftMaxWidth = 740;
+  static const double _columnGap = 340;
+  static const double _photoSize = 440;
   static const double _photoRadius = 40;
-  static const double _badgeHeight = 96;
+  static const double _badgeGap = 20;
+  static const double _bioNameSize = 36;
+  static const double _bioLineGap = 8;
+  static const double _bioTitleSize = 25;
+  static const double _bioCompanySize = 24;
+  static const double _bioPinSize = 22;
+  static const double _bioWebsiteSize = 23;
+  static const double _bioCompanyPinGap = 12;
+  static const double _bioPinTextGap = 4;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const DeckReveal(
-                  offset: Offset(0, -14),
-                  child: Wrap(
-                    spacing: 14,
-                    runSpacing: 12,
-                    children: [
-                      DeckBadge(label: 'DEVFEST İZMİR 2026', color: DeckColors.googleRed, icon: Icons.location_on),
-                      DeckBadge(label: '5 ARALIK · 40 DK', color: DeckColors.googleBlue, icon: Icons.mic),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 28),
-                const DeckReveal(
-                  delay: Duration(milliseconds: 90),
-                  offset: Offset(0, 22),
-                  child: Text(
-                    'Backyard Barista\non Cloud Run',
-                    style: TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      fontSize: 80,
-                      fontWeight: FontWeight.w800,
-                      height: 1.05,
-                      letterSpacing: -1.4,
-                      color: DeckColors.offWhite,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 22),
-                const DeckReveal(
-                  delay: Duration(milliseconds: 180),
-                  child: Text(
-                    '112 yeşil test, 5 canlı üretim sınırı.',
-                    style: TextStyle(
-                      fontFamily: DeckFonts.sans,
-                      fontSize: 34,
-                      fontWeight: FontWeight.w700,
-                      color: DeckColors.googleYellow,
-                      height: 1.3,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 30),
-                DeckProgressSweep(
-                  ratio: 1,
-                  delay: const Duration(milliseconds: 240),
-                  duration: const Duration(milliseconds: 500),
-                  builder: (context, progress) => SizedBox(
-                    width: 160,
-                    height: 3,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Container(
-                        height: 3,
-                        width: 160 * progress,
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              DeckColors.googleBlue,
-                              DeckColors.googleGreen,
-                              DeckColors.googleYellow,
-                              DeckColors.googleRed,
-                            ],
-                          ),
-                        ),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _leftMaxWidth),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const DeckReveal(
+                      offset: Offset(0, -14),
+                      child: Wrap(
+                        spacing: 14,
+                        runSpacing: 12,
+                        children: [
+                          DeckBadge(label: 'DEVFEST İZMİR 2026', color: DeckColors.googleRed, icon: Icons.location_on),
+                          DeckBadge(label: '5 ARALIK', color: DeckColors.googleBlue, icon: Icons.mic),
+                        ],
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                DeckReveal(
-                  delay: const Duration(milliseconds: 320),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Esra Kadah',
+                    const SizedBox(height: 28),
+                    const DeckReveal(
+                      delay: Duration(milliseconds: 90),
+                      offset: Offset(0, 22),
+                      child: Text(
+                        'Backyard Barista\non Cloud Run',
                         style: TextStyle(
                           fontFamily: DeckFonts.sans,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 80,
+                          fontWeight: FontWeight.w800,
+                          height: 1.05,
+                          letterSpacing: -1.4,
                           color: DeckColors.offWhite,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Tech Lead, Senior Flutter & AI Engineer · Antigua Mobile Berlin · esratech.com',
+                    ),
+                    const SizedBox(height: 22),
+                    const DeckReveal(
+                      delay: Duration(milliseconds: 180),
+                      child: Text(
+                        'Flutter ve Gemini ile canlı AI oyunu\nPrototipten üretime 5 mimari ders',
                         style: TextStyle(
                           fontFamily: DeckFonts.sans,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
-                          color: DeckColors.offWhite.withValues(alpha: 0.85),
+                          fontSize: 34,
+                          fontWeight: FontWeight.w700,
+                          color: DeckColors.googleYellow,
+                          height: 1.35,
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Image.asset(
-                            'assets/images/gde_2026_badge.png',
-                            height: _badgeHeight,
-                            semanticLabel: 'Google Developer Experts 2026, Dart-Flutter',
-                          ),
-                          const SizedBox(width: 18),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              'Kendi görüşlerim, Google adına değil',
-                              style: TextStyle(
-                                fontFamily: DeckFonts.sans,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w500,
-                                color: DeckColors.offWhite.withValues(alpha: 0.82),
+                    ),
+                    const SizedBox(height: 30),
+                    DeckProgressSweep(
+                      ratio: 1,
+                      delay: const Duration(milliseconds: 240),
+                      duration: const Duration(milliseconds: 500),
+                      builder: (context, progress) => SizedBox(
+                        width: 160,
+                        height: 3,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            height: 3,
+                            width: 160 * progress,
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  DeckColors.googleBlue,
+                                  DeckColors.googleGreen,
+                                  DeckColors.googleYellow,
+                                  DeckColors.googleRed,
+                                ],
                               ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    DeckReveal(
+                      delay: const Duration(milliseconds: 320),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Esra Kadah',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: _bioNameSize,
+                              fontWeight: FontWeight.w700,
+                              color: DeckColors.offWhite,
+                            ),
+                          ),
+                          const SizedBox(height: _bioLineGap),
+                          Text(
+                            'Tech Lead, Senior Flutter & AI Engineer',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.sans,
+                              fontSize: _bioTitleSize,
+                              fontWeight: FontWeight.w500,
+                              color: DeckColors.offWhite.withValues(alpha: 0.92),
+                            ),
+                          ),
+                          const SizedBox(height: _bioLineGap),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Antigua Mobile',
+                                style: TextStyle(
+                                  fontFamily: DeckFonts.sans,
+                                  fontSize: _bioCompanySize,
+                                  fontWeight: FontWeight.w500,
+                                  color: DeckColors.offWhite.withValues(alpha: 0.85),
+                                ),
+                              ),
+                              const SizedBox(width: _bioCompanyPinGap),
+                              const Icon(Icons.location_on, size: _bioPinSize, color: DeckColors.googleRed),
+                              const SizedBox(width: _bioPinTextGap),
+                              Text(
+                                'Berlin',
+                                style: TextStyle(
+                                  fontFamily: DeckFonts.sans,
+                                  fontSize: _bioCompanySize,
+                                  fontWeight: FontWeight.w500,
+                                  color: DeckColors.offWhite.withValues(alpha: 0.85),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: _bioLineGap),
+                          const Text(
+                            'esratech.com',
+                            style: TextStyle(
+                              fontFamily: DeckFonts.mono,
+                              fontSize: _bioWebsiteSize,
+                              fontWeight: FontWeight.w600,
+                              color: DeckColors.googleBlue,
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 56),
-          DeckReveal(
-            delay: const Duration(milliseconds: 160),
-            initialScale: 0.95,
-            child: Container(
-              width: _photoSize,
-              height: _photoSize,
-              decoration: BoxDecoration(
-                color: DeckColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(_photoRadius),
-                border: Border.all(color: DeckColors.outlineLight, width: 1.5),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                'assets/images/speaker_cover.png',
-                fit: BoxFit.cover,
-                semanticLabel: 'Esra Kadah',
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: _columnGap),
+            DeckReveal(
+              delay: const Duration(milliseconds: 160),
+              initialScale: 0.95,
+              child: SizedBox(
+                width: _photoSize,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: _photoSize,
+                      height: _photoSize,
+                      decoration: BoxDecoration(
+                        color: DeckColors.surfaceElevated,
+                        borderRadius: BorderRadius.circular(_photoRadius),
+                        border: Border.all(color: DeckColors.outlineLight, width: 1.5),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.asset(
+                        'assets/images/speaker_cover.png',
+                        fit: BoxFit.cover,
+                        semanticLabel: 'Esra Kadah',
+                      ),
+                    ),
+                    const SizedBox(height: _badgeGap),
+                    Image.asset(
+                      'assets/images/gde_2026_badge.png',
+                      width: _photoSize,
+                      fit: BoxFit.fitWidth,
+                      semanticLabel: 'Google Developer Experts 2026, Dart-Flutter',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

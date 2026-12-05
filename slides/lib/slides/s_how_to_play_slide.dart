@@ -12,12 +12,12 @@ class HowToPlaySlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/how-to-play',
-            title: '6. Oyun: üç adımda bir tepsi',
+            title: '4. Oyun: üç adımda bir tepsi',
             speakerNotes: 'SAY\n'
-                "- [1:45] Oyun üç adım: raftan tepsiyi diz, Servis Et'e bas, alttaki jüri rozetini oku.\n"
+                "- [0:45] Oyun üç adım: raftan tepsiyi diz, Servis Et'e bas, alttaki jüri rozetini oku.\n"
                 '- Doğru tepsi 100 puan.\n'
-                '- [ALT-TAB] Şimdi canlı sekmede iki hızlı örnek: bir tatlı, bir tuzlu İzmir Bomba. (~1:15 max) [ALT-TAB ile dön]\n'
-                'NEXT  "İki tepsiyi gördünüz. Şimdi QR ile sıra sizde!"',
+                '- Görünüşte çok basit, ama tezgahta tek bir gizli tuzak var.\n'
+                'NEXT  "Raftaki iki kavanoza bakın: sizce hangisi şeker?"',
           ),
         );
 

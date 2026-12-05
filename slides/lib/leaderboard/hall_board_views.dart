@@ -10,10 +10,17 @@ import 'package:flutter/material.dart';
 /// What the hall plays for, best place first.
 @immutable
 class HallPrize {
-  const HallPrize({required this.place, required this.name, required this.icon, required this.color});
+  const HallPrize({
+    required this.place,
+    required this.name,
+    required this.imageAsset,
+    required this.icon,
+    required this.color,
+  });
 
   final int place;
   final String name;
+  final String imageAsset;
   final IconData icon;
   final Color color;
 }
@@ -22,9 +29,27 @@ const Color _silver = Color(0xFFD5DBE3);
 const Color _bronze = Color(0xFFE0A46E);
 
 const List<HallPrize> hallPrizes = <HallPrize>[
-  HallPrize(place: 1, name: 'Dash', icon: Icons.emoji_events_rounded, color: DeckColors.googleYellow),
-  HallPrize(place: 2, name: 'Google Cloud gözlük', icon: Icons.wb_sunny_rounded, color: _silver),
-  HallPrize(place: 3, name: 'Sticker seti', icon: Icons.auto_awesome_mosaic_rounded, color: _bronze),
+  HallPrize(
+    place: 1,
+    name: 'Dash',
+    imageAsset: 'assets/images/prize_1_dash.jpg',
+    icon: Icons.emoji_events_rounded,
+    color: DeckColors.googleYellow,
+  ),
+  HallPrize(
+    place: 2,
+    name: 'Google Cloud gözlüğü',
+    imageAsset: 'assets/images/prize_3_cloud_glasses.jpg',
+    icon: Icons.wb_sunny_rounded,
+    color: _silver,
+  ),
+  HallPrize(
+    place: 3,
+    name: 'Dart tişörtü (M)',
+    imageAsset: 'assets/images/prize_2_dart_tshirt.jpg',
+    icon: Icons.checkroom_rounded,
+    color: _bronze,
+  ),
 ];
 
 Color _placeColor(int place) {
@@ -382,141 +407,103 @@ class _KonyaPrizesPhoto extends StatelessWidget {
   }
 }
 
-/// Izmir stage prize hero card (replaces Konya-badged prize photo with clean Dash + Izmir prizes).
-class _IzmirPrizesHero extends StatelessWidget {
-  const _IzmirPrizesHero({this.showPrizeRows = false});
-
-  final bool showPrizeRows;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: DeckColors.surfaceElevated,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.65), width: 1.8),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: DeckColors.googleYellow.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: DeckColors.googleYellow.withValues(alpha: 0.6)),
-                ),
-                child: const Text(
-                  'DEVFEST İZMİR · İLK 3 ÖDÜL',
-                  style: TextStyle(
-                    fontFamily: DeckFonts.mono,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: DeckColors.googleYellow,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Expanded(
-            flex: showPrizeRows ? 5 : 1,
-            child: Center(
-              child: DeckPulseHalo(
-                color: DeckColors.googleYellow,
-                maxScale: 1.18,
-                active: DeckMotion.ambientEnabled(context),
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white,
-                    border: Border.all(color: DeckColors.googleYellow, width: 3),
-                  ),
-                  child: Image.asset(
-                    'assets/images/dash_original.png',
-                    fit: BoxFit.contain,
-                    semanticLabel: 'DevFest İzmir birincilik ödülü Dash',
-                  ),
-                ),
-              ),
-            ),
-          ),
-          if (showPrizeRows) ...[
-            const SizedBox(height: 12),
-            Expanded(
-              flex: 5,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var index = 0; index < hallPrizes.length; index++) ...[
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: DeckColors.surfaceInset,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: hallPrizes[index].color.withValues(alpha: 0.45)),
-                        ),
-                        child: Row(
-                          children: [
-                            _PrizeVectorIcon(
-                              place: hallPrizes[index].place,
-                              color: hallPrizes[index].color,
-                              size: 32,
-                              fallback: hallPrizes[index].icon,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  '${hallPrizes[index].place}. ${hallPrizes[index].name}',
-                                  style: const TextStyle(
-                                    fontFamily: DeckFonts.sans,
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.w700,
-                                    color: DeckColors.offWhite,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (index < hallPrizes.length - 1) const SizedBox(height: 8),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// The three prizes, one row each, paired with the real prize photo (or Dash hero on Izmir).
-class HallPrizeList extends StatelessWidget {
-  const HallPrizeList({super.key});
-
-  static const double _iconSize = 44;
-  static const double _placeSize = 20;
-  static const double _nameSize = 30;
+/// Vertical stack of the three real prize photos for DevFest Izmir (used on the leaderboard and podium).
+class _IzmirPrizesColumn extends StatelessWidget {
+  const _IzmirPrizesColumn();
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        for (var index = 0; index < hallPrizes.length; index++) ...[
+          Expanded(child: _IzmirPrizePhotoCard(prize: hallPrizes[index])),
+          if (index < hallPrizes.length - 1) const SizedBox(height: 10),
+        ],
+      ],
+    );
+  }
+}
+
+class _IzmirPrizePhotoCard extends StatelessWidget {
+  const _IzmirPrizePhotoCard({required this.prize});
+
+  final HallPrize prize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: prize.color.withValues(alpha: 0.55), width: 1.6),
+      ),
+      child: Row(
+        children: [
+          _PrizePhotoBadge(
+            assetPath: prize.imageAsset,
+            color: prize.color,
+            semanticLabel: prize.name,
+            expandToHeight: true,
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${prize.place}. OLANA',
+                    style: TextStyle(
+                      fontFamily: DeckFonts.mono,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: prize.color,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    prize.name,
+                    style: const TextStyle(
+                      fontFamily: DeckFonts.sans,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w700,
+                      color: DeckColors.offWhite,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The three prizes, one row each, paired with the real prize photos.
+class HallPrizeList extends StatelessWidget {
+  const HallPrizeList({super.key});
+
+  static const double _iconSize = 52;
+  static const double _placeSize = 20;
+  static const double _nameSize = 30;
+
+  @override
+  Widget build(BuildContext context) {
+    if (isIzmirDeck) {
+      return const _IzmirPrizesColumn();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         const Expanded(
           flex: 6,
-          child: isIzmirDeck ? _IzmirPrizesHero() : _KonyaPrizesPhoto(fit: BoxFit.contain),
+          child: _KonyaPrizesPhoto(fit: BoxFit.contain),
         ),
         const SizedBox(height: 10),
         Expanded(
@@ -539,13 +526,17 @@ class HallPrizeList extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       decoration: BoxDecoration(
-        color: isIzmirDeck ? DeckColors.surfaceElevated : Colors.transparent,
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(14),
-        border: isIzmirDeck ? Border.all(color: prize.color.withValues(alpha: 0.45), width: 1.5) : null,
       ),
       child: Row(
         children: [
-          _PrizeVectorIcon(place: prize.place, color: prize.color, size: _iconSize, fallback: prize.icon),
+          _PrizePhotoBadge(
+            assetPath: prize.imageAsset,
+            color: prize.color,
+            size: _iconSize,
+            semanticLabel: prize.name,
+          ),
           const SizedBox(width: 16),
           Expanded(
             child: FittedBox(
@@ -694,7 +685,7 @@ class _WinnersPodiumViewState extends State<WinnersPodiumView> {
                   label: 'HEDİYELER',
                   tag: 'SAHNEDE',
                   accentColor: DeckColors.googleYellow,
-                  child: isIzmirDeck ? _IzmirPrizesHero(showPrizeRows: true) : _KonyaPrizesPhoto(fit: BoxFit.contain),
+                  child: isIzmirDeck ? _IzmirPrizesColumn() : _KonyaPrizesPhoto(fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -895,11 +886,11 @@ class _PodiumStepState extends State<_PodiumStep> with SingleTickerProviderState
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _PrizeVectorIcon(
-                place: prize.place,
+              _PrizePhotoBadge(
+                assetPath: prize.imageAsset,
                 color: prize.color,
                 size: _PodiumStep._prizeIconSize,
-                fallback: prize.icon,
+                semanticLabel: prize.name,
               ),
               const SizedBox(width: 14),
               Flexible(
@@ -924,104 +915,42 @@ class _PodiumStepState extends State<_PodiumStep> with SingleTickerProviderState
   }
 }
 
-class _PrizeVectorIcon extends StatelessWidget {
-  const _PrizeVectorIcon({
-    required this.place,
+class _PrizePhotoBadge extends StatelessWidget {
+  const _PrizePhotoBadge({
+    required this.assetPath,
     required this.color,
-    required this.size,
-    required this.fallback,
+    required this.semanticLabel,
+    this.size,
+    this.expandToHeight = false,
   });
 
-  final int place;
+  final String assetPath;
   final Color color;
-  final double size;
-  final IconData fallback;
+  final String semanticLabel;
+  final double? size;
+  final bool expandToHeight;
 
   @override
   Widget build(BuildContext context) {
-    if (place == 1) {
-      return Container(
-        width: size,
-        height: size,
-        padding: EdgeInsets.all(size * 0.08),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white,
-          border: Border.all(color: color, width: 2),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Image.asset(
-          'assets/images/dash_original.png',
-          fit: BoxFit.contain,
-          semanticLabel: 'Dash',
-        ),
-      );
-    }
-    if (place == 2 || place == 3) {
-      return SizedBox(
-        width: size,
-        height: size,
-        child: CustomPaint(painter: _PrizeGlyphPainter(place: place, color: color)),
-      );
-    }
-    return Icon(fallback, size: size, color: color);
-  }
-}
-
-class _PrizeGlyphPainter extends CustomPainter {
-  const _PrizeGlyphPainter({required this.place, required this.color});
-
-  final int place;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * 0.085
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final fill = Paint()..color = color.withValues(alpha: 0.22);
-
-    if (place == 2) {
-      final leftLens = RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.08, size.height * 0.34, size.width * 0.36, size.height * 0.34),
-        Radius.circular(size.width * 0.12),
-      );
-      final rightLens = RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.56, size.height * 0.34, size.width * 0.36, size.height * 0.34),
-        Radius.circular(size.width * 0.12),
-      );
-      canvas.drawRRect(leftLens, fill);
-      canvas.drawRRect(rightLens, fill);
-      canvas.drawRRect(leftLens, stroke);
-      canvas.drawRRect(rightLens, stroke);
-      canvas.drawLine(
-        Offset(size.width * 0.44, size.height * 0.46),
-        Offset(size.width * 0.56, size.height * 0.46),
-        stroke,
-      );
-      return;
-    }
-
-    // Place 3: layered sticker sheet with folded peel corner.
-    final backCard = RRect.fromRectAndRadius(
-      Rect.fromLTWH(size.width * 0.2, size.height * 0.1, size.width * 0.66, size.height * 0.66),
-      Radius.circular(size.width * 0.12),
+    final badge = Container(
+      width: size,
+      height: size,
+      padding: EdgeInsets.all(expandToHeight ? 6 : (size ?? 56) * 0.06),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(expandToHeight ? 14 : (size ?? 56) * 0.22),
+        border: Border.all(color: color, width: 2),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        assetPath,
+        fit: BoxFit.contain,
+        semanticLabel: semanticLabel,
+      ),
     );
-    final frontCard = RRect.fromRectAndRadius(
-      Rect.fromLTWH(size.width * 0.12, size.height * 0.24, size.width * 0.68, size.height * 0.66),
-      Radius.circular(size.width * 0.12),
-    );
-    canvas.drawRRect(backCard, fill);
-    canvas.drawRRect(backCard, stroke);
-    canvas.drawRRect(frontCard, Paint()..color = DeckColors.surfaceElevated);
-    canvas.drawRRect(frontCard, stroke);
-    canvas.drawCircle(Offset(size.width * 0.46, size.height * 0.57), size.width * 0.13, Paint()..color = color);
+    if (expandToHeight) {
+      return AspectRatio(aspectRatio: 1, child: badge);
+    }
+    return badge;
   }
-
-  @override
-  bool shouldRepaint(covariant _PrizeGlyphPainter oldDelegate) =>
-      oldDelegate.place != place || oldDelegate.color != color;
 }

@@ -10,18 +10,18 @@ class WinnersPodiumSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/winners-podium',
-            title: '25. Podyum: en hızlı üç barista',
+            title: '24. Podyum: en hızlı üç barista',
             steps: _stepCount,
             footer: FlutterDeckFooterConfiguration(showFooter: false),
             speakerNotes: 'SAY\n'
-                '- [2:45] [STEP 1] En hızlı üç baristamız sahneye geliyor! İsminiz ekrana düştüğü an yürümeye başlayın.\n'
-                '- [CLICK 1 -> 3.] Üçüncü sırada sticker seti kazanan...\n'
+                '- [2:45] [STEP 1] En hızlı üç baristamızı sahneye alma zamanı! İsminiz ekrana düştüğü an sahneye doğru yürüyebilirsiniz.\n'
+                '- [CLICK 1 -> 3.] Üçüncü sırada M beden Dart tişörtü kazanan oyuncumuz...\n'
                 '- [DURAKSA 2 sn] Alkışlar üçüncümüz için!\n'
-                '- [CLICK 2 -> 2.] İkinci sırada Google Cloud gözlük kazanan...\n'
+                '- [CLICK 2 -> 2.] İkinci sırada Google Cloud gözlüğü kazanan oyuncumuz...\n'
                 '- [DURAKSA 2 sn] Tebrikler!\n'
-                '- [CLICK 3 -> 1.] Ve birinci sırada Dash kazanan baristamız!\n'
-                '- Konfetiler patlarken üçünüzü de sahneye, toplu fotoğraf için bekliyorum!\n'
-                'NEXT  "Ödüller sahiplerini buldu. Şimdi son söz ve sorularınız."',
+                '- [CLICK 3 -> 1.] Ve birinci sırada Dash oyuncağımızın yeni sahibi!\n'
+                '- Konfetiler patlarken üçünüzü de sahneye, ödüllerinizle toplu fotoğraf çekmeye bekliyorum!\n'
+                'NEXT  "Ödüller sahiplerini buldu. Şimdi kapanış ve sorularınız."',
           ),
         );
 
