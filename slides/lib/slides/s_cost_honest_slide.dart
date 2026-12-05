@@ -12,16 +12,15 @@ class CostHonestSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/cost-honest',
-            title: '22. Kural 5: 322 token vs 4.096 cache eşiği',
+            title: '21. Kural 5: 322 token vs 4.096 cache eşiği',
             speakerNotes: 'SAY\n'
-                '- [1:20] 2026 Gemini modellerinde gizli akıl yürütme tokenları da output fiyatından faturalanır.\n'
-                '- Bu yüzden basit şakada `thinkingLevel: "MINIMAL"` şart. Eski `thinkingBudget` artık HTTP 400 verir.\n'
-                '- Tepsi dizerken 0 token harcıyoruz. Yalnız Servis Et anında ~78 B BFF ile 322 token gidiyor.\n'
-                "- Konya'daki 3.581 çağrının toplamı yaklaşık 1,15 milyon token tuttu.\n"
-                '- [DURAKSA 2 sn] Peki 322 token için neden cache açmadık? Eşik 4.096 token.\n'
-                '- Tek bir İzmir Bomba siparişi için toptancıdan kasa kasa depo kiralamak gibi: maliyeti kurtarmaz.\n'
-                '- Kural: Önce gereksiz çağrıyı kodda kes; 4.096 token altında cache zorlama.\n'
-                'NEXT  "Token faturasını küçülttük. Peki 850 telefonun salonda indireceği Flutter Web paketinde --wasm gerçekten daha mı hafif?"',
+                '- [1:20] Geldik beşinci sınıra: ekonomi ve boyut. Yapay zekada maliyet token üzerinden hesaplanır; token kabaca modelin metni böldüğü küçük kelime parçacıkları demek.\n'
+                '- Önemli bir detay: 2026 modellerinde cevap vermeden önce içinden düşündüğü adımlar (thinking tokenlar) da çıkış faturasına yazılıyor.\n'
+                '- Bu yüzden basit şakalar üreten oyunlarda `thinkingLevel: "MINIMAL"` diyerek gereksiz iç düşünmeyi kapatıyoruz.\n'
+                '- Ayrıca tepsi dizerken 0 token harcıyoruz. Yapay zekayı sadece kullanıcı Servis Et dediğinde bir kez çağırıyoruz, o da toplam 322 token tutuyor. Tüm 3.581 çağrının toplamı yaklaşık 1,15 milyon token etti.\n'
+                '- [ORTAYA İŞARET ET] Peki "sürekli aynı kuralları yolluyoruz, neden context cache (önbellek) açmadık" diye sorabilirsiniz. Çünkü önbelleğin minimum eşiği 4.096 token.\n'
+                '- 322 tokenlik bir istek için önbellek açmaya çalışmak, bir tepsi İzmir Bomba için koca soğuk hava deposu kiralamak gibidir; eşik altında kaldığı için çalışmaz, maliyeti kurtarmaz.\n'
+                'NEXT  "Token faturasını küçülttük. Şimdi 850 telefonun salonda indireceği Flutter Web uygulamasına bakalım: WebAssembly, yani --wasm gerçekten daha mı hafif?"',
           ),
         );
 

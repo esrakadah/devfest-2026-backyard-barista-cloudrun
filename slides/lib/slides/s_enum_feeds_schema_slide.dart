@@ -11,15 +11,14 @@ class EnumFeedsSchemaSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/enum-feeds-schema',
-            title: '13. Kural 1, şema: tek kaynak ve fail-closed parser',
+            title: '12. Kural 1, şema: tek kaynak ve fail-closed parser',
             speakerNotes: 'SAY\n'
-                '- [1:00] Model bazen boş {} ya da "fena değil" diye serbest metin döner. Varsayılan 5 yıldız verirseniz tuzlu Bomba alkışlanır.\n'
-                '- Bunu bir mutfak fişi gibi düşünün. Fişte yalnız üç kutucuk var: Tatlı, Tuzlu, Acı.\n'
-                '- Kenara serbest not karalanırsa o fiş tezgaha girmeden yırtılır.\n'
-                '- Tek kaynak `TasteVerdict.modelJsonValues`. Python BFF bunu `ALLOWED_VERDICTS` ile aynalar.\n'
-                '- `tryParse` fail-closed çalışır: boş JSON gelirse null döner, bahşiş `clamp(0, 50)` içinde kalır.\n'
-                '- Pazartesi kuralı: Modelden String değil kapalı enum oku; boş JSON gelirse varsayma, reddet.\n'
-                'NEXT  "Model cevabını kilitledik. Peki model masumken Görev 3\'te kendi UI state\'imiz nasıl karıştı?"',
+                '- [1:00] Bazen model boş süslü parantez `{}` ya da "eh fena değil" gibi serbest bir metin dönebiliyor. Eğer kodumuz "bir sorun varsa varsayılan 5 yıldız ver" derse, tuzlu Bomba alkışlanır.\n'
+                '- Bunu bir mutfak fişi gibi düşünün. Fişte sadece kapalı bir seçenek listesi, yani enum var: Tatlı, Tuzlu, Acı.\n'
+                '- Garson fişin kenarına serbest not karalarsa o fiş tezgaha girmeden reddedilir. Yazılımda buna fail-closed yaklaşım diyoruz: bozuk veya emin olamadığın veriyi geçirme, reddet.\n'
+                '- Bizde bunu besleyen tek bir kaynak var: Flutter tarafındaki `TasteVerdict.modelJsonValues`. Python BFF de aynı listeyi aynalıyor.\n'
+                '- Gelen JSON boşsa `tryParse` null dönüp duruyor, bahşiş puanını da `clamp(0, 50)` ile sınırlıyoruz.\n'
+                'NEXT  "Model tarafındaki giriş ve çıkışı kilitledik. Şimdi Görev 3\'e dönelim: model tamamen masumken kendi ekranımız nasıl karıştı?"',
           ),
         );
 

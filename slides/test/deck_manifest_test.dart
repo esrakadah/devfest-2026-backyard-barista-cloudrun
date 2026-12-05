@@ -27,14 +27,13 @@ const List<String> expectedWorkshopOrder = [
   '/generate-vs-decide',
 ];
 
-/// Locked running order of the Turkish talk (`--dart-define=DECK_LANG=tr`): 26 main slides + 1 backup slide.
+/// Locked running order of the Turkish talk (`--dart-define=DECK_LANG=tr`): 25 main slides + 1 backup slide.
 const List<String> expectedTalkOrder = [
   '/title',
-  '/sweet-or-salty',
   '/about-me',
-  '/tour-arc',
   '/today-plan',
   '/how-to-play',
+  '/sweet-or-salty',
   '/hall-plays',
   '/hall-leaderboard',
   '/how-it-was-built',
@@ -59,7 +58,7 @@ const List<String> expectedTalkOrder = [
 ];
 
 const List<String> expectedRunningOrder = isTurkishDeck ? expectedTalkOrder : expectedWorkshopOrder;
-const int expectedMainSlideCount = isTurkishDeck ? 26 : 16;
+const int expectedMainSlideCount = isTurkishDeck ? 25 : 16;
 const int expectedBackupSlideCount = isTurkishDeck ? 1 : 2;
 
 void main() {

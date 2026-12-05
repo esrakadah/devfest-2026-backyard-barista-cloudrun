@@ -5,19 +5,19 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Slide 9: how the game was built across four DevFest stages, bridged into the five production limits.
+/// Slide 8: how the game was built, bridged into the five production limits.
 class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
   const HowItWasBuiltSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/how-it-was-built',
-            title: '9. 4 araç, 112 yeşil test',
+            title: '8. Oyun nasıl kuruldu?',
             speakerNotes: 'SAY\n'
-                '- [0:50] Dört araçla kurduk: AI Studio ilk prototipi çıkardı, Antigravity mimariyi ve testleri yazdı.\n'
-                '- Flame ve Flutter sahneyi 60fps kurdu, Cloud Run tek container ile yayına aldı.\n'
-                '- Repoda 105 Dart, 7 Python, toplam 112 test yeşil. [DURAKSA 2 sn]\n'
-                '- Testler yeşil. Peki canlı salon aynı fikirde mi?\n'
-                'NEXT  "Şimdi bu dört katmanda bizi durduran beş soruyu dedektif tahtasına açalım."',
+                '- [0:50] Peki az önce oynadığınız bu oyunu nasıl kurduk? Soldan sağa dört parça var.\n'
+                '- AI Studio ile ilk fikri ve oyun görsellerini çıkardık. Ardından Antigravity ile kodu modüllere bölüp testlerini yazdık.\n'
+                '- Arayüzde Flutter ve oyun motoru Flame ile 60fps sahneyi kurduk. Cloud Run ise hepsini tek paket (container) olarak yayına aldı.\n'
+                '- Yayına çıkarken repodaki 112 testin tamamı yeşildi. Ama şunu hep unutuyoruz: testlerin yeşil olması, yüzlerce kişi aynı anda bağlanınca hiçbir şeyin kırılmayacağı anlamına gelmiyor. [DURAKSA 2 sn]\n'
+                'NEXT  "Şimdi geliştirme ortamında her şey yeşilken, canlı salonda karşımıza çıkan o beş gerçek sınıra bakalım."',
           ),
         );
 
@@ -61,14 +61,14 @@ class HowItWasBuiltSlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'MİMARİ VE DURUM · KÖPRÜ',
-          title: '4 araç, 112 yeşil test',
+          eyebrow: 'ARKA PLAN',
+          title: 'Oyun nasıl kuruldu?',
           act: StoryAct.realNumbers,
           accentColor: DeckColors.halftoneBlue,
           child: BuildPipelineFlow(
             stages: _stages,
             testLabel: '112 / 112 test yeşil',
-            pivotLine: 'Testler yeşil. Canlı salon aynı fikirde mi?',
+            pivotLine: 'Testler yeşil. Peki canlı salon aynı fikirde mi?',
           ),
         );
       },

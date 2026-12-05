@@ -223,6 +223,7 @@ class PillTag extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[
             Icon(icon, size: isTurkishDeck ? 20 : 15, color: color),
@@ -284,6 +285,7 @@ class DeckBadge extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[
             Icon(icon, size: isTurkishDeck ? 20 : 16, color: foreground),

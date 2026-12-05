@@ -12,17 +12,15 @@ class SealedOrderSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/sealed-order',
-            title: '15. Kural 2, kod: Non-const OrderEvaluating',
+            title: '14. Kural 2, kod: Non-const OrderEvaluating',
             speakerNotes: 'SAY\n'
-                '- [1:25] Cafe fişi gibi düşünün. İki masaya da "Sipariş #42" fişi verirseniz ne olur?\n'
-                '- 1. masanın geciken soğuk kahvesi gelir, 2. masanın önüne konur.\n'
-                "- Dart'ta sinsi bir tuzak var. [DURAKSA 2 sn] Linter'a uyup `OrderEvaluating()` sınıfını `const` yaparsanız ne olur?\n"
-                '- `const` canonicalization yüzünden 1. ve 2. sipariş bellekte aynı heap adresini paylaşır.\n'
-                '- Geciken eski Future döndüğünde `identical()` kilidini delip yeni müşteriye yazılır.\n'
-                '- Bu yüzden `OrderIdle` sabit kalır ama `OrderEvaluating()` bilerek `const` değildir. Her basış yeni adres üretir.\n'
-                '- Dürüst not: `cafe_counter_screen.dart` 2.830 satır ve 22 sınıf. Önce state modelini bozulamaz yaptık.\n'
-                '- Pazartesi kuralı: Async kilidi const yapma; her uçuş bellekte kendi benzersiz adresini taşısın.\n'
-                'NEXT  "Ekran state\'ini kurtardık. Peki arka planda hızlı basılan skor istekleri yarışa girerse?"',
+                '- [1:25] Bunu bir kafe adisyonu gibi düşünün. İki farklı masaya da üzerinde sadece "Sipariş" yazan aynı numaralı fişi verirseniz ne olur? 1. masanın geciken kahvesi gelir, 2. masanın önüne konur.\n'
+                "- [SOL ÜSTE İŞARET ET] Şimdi Dart'taki o sinsi tuzağa bakalım: const canonicalization. Nedir bu?\n"
+                "- Dart'ta bir sınıfın kurucusunu `const` yaparsanız, aynı parametrelerle iki nesne yarattığınızda bellek tasarrufu için ikisi tek bir ortak nesneye dönüştürülür. Yani bellekte tek bir kutuyu paylaşırlar.\n"
+                '- Eğer `OrderEvaluating()` kurucusunu `const` yapsaydık, 1. müşteriyle 2. müşterinin değerlendirme nesneleri bellekte birebir aynı adresi alırdı.\n'
+                '- [SAĞ ÜSTE İŞARET ET] Biz cevap döndüğünde `identical()` ile "hala aynı siparişte miyiz" diye bellek adresine bakıyoruz. `identical()` içindeki veriye değil, bellekteki adresin aynı olup olmadığına bakar.\n'
+                '- [ALTA İŞARET ET] `OrderEvaluating()` bilerek `const` değil. Böylece her yeni siparişte bellekte yepyeni, benzersiz bir adres oluşuyor ve geç kalan eski istek otomatik düşüyor.\n'
+                'NEXT  "Ekranın kendi state\'ini böylece kurtardık. Peki arka planda skor tablosuna art arda giden ağ istekleri yarışa girerse ne oluyor?"',
           ),
         );
 

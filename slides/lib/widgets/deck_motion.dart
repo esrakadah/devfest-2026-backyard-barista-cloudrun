@@ -35,11 +35,17 @@ abstract final class DeckMotion {
   /// Matches `HallBoard._isRunningInTest` so repeating loops never stall widget tests.
   static bool get isRunningInTest => WidgetsBinding.instance.runtimeType.toString().contains('Test');
 
-  /// True for finite entrance and step transitions unless reduced motion is requested.
-  static bool shouldAnimate(BuildContext context) => !MediaQuery.disableAnimationsOf(context);
+  /// True for finite entrance and step transitions unless reduced motion is requested
+  /// or the slide is being snapshotted inside Presenter View.
+  static bool shouldAnimate(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return false;
+    final deckProvider = context.dependOnInheritedWidgetOfExactType<FlutterDeckProvider>();
+    if (deckProvider?.flutterDeck.router.isPresenterView ?? false) return false;
+    return true;
+  }
 
-  /// True only for continuous ambient loops outside widget tests and reduced motion.
-  static bool ambientEnabled(BuildContext context) => !isRunningInTest && !MediaQuery.disableAnimationsOf(context);
+  /// True only for continuous ambient loops outside widget tests, Presenter View, and reduced motion.
+  static bool ambientEnabled(BuildContext context) => !isRunningInTest && shouldAnimate(context);
 }
 
 /// Smooth editorial forward glide paired with fade-in and quick outgoing fade.

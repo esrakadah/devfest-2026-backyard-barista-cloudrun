@@ -12,18 +12,18 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/hall-plays',
-            title: "7. QR'ı okut, 3 görevi dene",
+            title: "6. QR'ı okut, 3 görevi dene",
             speakerNotes: 'SAY\n'
-                '- [3:15] [ZAMANLAYICIYI BAŞLAT 3:00] Telefonun sesini kısın, QR kodu okutun, kullanıcı adı yazın.\n'
-                '- [İlk 35 sn tararken anlat] Birinciye Dash, ikinciye Google Cloud gözlük, üçüncüye sticker seti var.\n'
-                '- Görev 1: ${isIzmirDeck ? "İzmir Bomba'ya" : "tatlıya"} tuz atın. Görev 2: altındaki Jüri: rozetini aklınızda tutun.\n'
-                "- Görev 3: hızlıysanız Servis Et'ten hemen sonra Sıradaki Müşteri'ye basın. [Süre bitince Slayt 8]\n"
-                'NEXT  "Bakalım canlı tabloda kim önde."',
+                '- [3:15] [ZAMANLAYICIYI BAŞLAT 3:00] Şimdi sıra sizde! Telefonların sesini kısın, sağdaki QR kodu okutun ve kendinize bir kullanıcı adı yazın.\n'
+                '- [İlk 35 sn tararken anlat] İlk üçe güzel ödüllerimiz var: birinciye Dash, ikinciye Google Cloud gözlüğü, üçüncüye M beden Dart tişörtü. Bu arada sonraki slayttaki fotoğraflarda Dash sadece konu mankenliği yapıyor, Dash oyuncağı sadece birinciye gidiyor!\n'
+                '- Oynarken üç şeye dikkat edin. Bir: ${isIzmirDeck ? "İzmir Bomba'ya" : "tatlıya"} tuz atmayı deneyin. İki: ekranın altındaki "Jüri:" rozetini aklınızda tutun.\n'
+                "- Üç: hızlıysanız Servis Et'e bastıktan hemen sonra sonucu beklemeden Sıradaki Müşteri'ye basın, bakalım ne olacak. [Süre bitince Slayt 7]\n"
+                'NEXT  "Bakalım canlı skor tablosunda kimler öne geçti."',
           ),
         );
 
   static const double _gap = 18;
-  static const double _qrSize = 420;
+  static const double _qrSize = 560;
 
   @override
   FlutterDeckSlide build(BuildContext context) {
@@ -38,6 +38,7 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
+                flex: 11,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -131,19 +132,25 @@ class HallPlaysSlide extends FlutterDeckSlideWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 24),
-              const Center(
-                child: DeckReveal(
-                  delay: Duration(milliseconds: 160),
-                  initialScale: 0.94,
-                  child: QrCodeCard(
-                    assetPath: isIzmirDeck
-                        ? 'assets/images/backyard_barista_cloudrun_qr.png'
-                        : 'assets/images/backyard_barista_konya_qr.png',
-                    caption: isIzmirDeck ? 'Canlı kafeyi oyna' : 'Konya kafesini oyna',
-                    url: isIzmirDeck ? 'backyard-barista-389486729482\n.europe-west3.run.app' : '',
-                    size: _qrSize,
-                    accentColor: DeckColors.googleGreen,
+              const SizedBox(width: 32),
+              const Expanded(
+                flex: 9,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: DeckReveal(
+                      delay: Duration(milliseconds: 160),
+                      initialScale: 0.94,
+                      child: QrCodeCard(
+                        assetPath: isIzmirDeck
+                            ? 'assets/images/backyard_barista_cloudrun_qr.png'
+                            : 'assets/images/backyard_barista_konya_qr.png',
+                        caption: isIzmirDeck ? 'Canlı kafeyi oyna' : 'Konya kafesini oyna',
+                        url: isIzmirDeck ? 'backyard-barista-389486729482\n.europe-west3.run.app' : '',
+                        size: _qrSize,
+                        accentColor: DeckColors.googleGreen,
+                      ),
+                    ),
                   ),
                 ),
               ),

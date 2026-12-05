@@ -5,93 +5,78 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Proportional 40-minute agenda map: 4m opening + 6m live game + 19m tech + 11m podium & Q&A.
+/// Clean three-part agenda: live game, 5 architectural lessons, and podium + Q&A.
 class TodayPlanSlide extends FlutterDeckSlideWidget {
   const TodayPlanSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/today-plan',
-            title: '5. Bugün: kırk dakika',
+            title: '3. Bugün neler yapacağız?',
             speakerNotes: 'SAY\n'
-                '- [0:50] Sözleşmemiz kırk dakika: 4 dakika açılış, 6 dakika canlı oyun, 19 dakika teknik bölüm, 11 dakika kapanış.\n'
-                '- İlk üç oyuncuya ödül var: Dash, Google Cloud gözlük ve sticker seti.\n'
-                '- Teknik bölümde beş canlı kuralı açacağız. Arada laptopta yerel Gemma 4 de canlı çalışacak.\n'
-                '- Sonda 4 dakika podyum ve ödül, 7 dakika da soru-cevap yapacağız.\n'
+                '- [0:40] Bugün üç adımda ilerleyeceğiz: önce birlikte canlı oyun oynayacağız, sonra kodu açıp beş mimari dersi konuşacağız, sonda podyum ve soru-cevap yapacağız.\n'
+                '- Göstereceğim oyun bir localhost demosu değil: geçen ay 850 kişilik salonda aynı anda canlı yüke girdi, 3.581 Gemini çağrısında gerçek sınırları gördük. Teknik bölümde o beş dersi açacağız, arada laptopta yerel Gemma 4 de canlı çalışacak.\n'
+                '- Canlı oyunda ilk üçe ödül var: birinciye Dash, ikinciye Google Cloud gözlüğü, üçüncüye Dart tişörtü.\n'
                 'NEXT  "Hemen oyuna geçelim: sadece üç adım."',
           ),
         );
 
-  static const double _gap = 18;
+  static const double _verticalPadding = 12;
+  static const double _cardGap = 22;
 
   @override
   FlutterDeckSlide build(BuildContext context) {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: 'BUGÜN · 40 DAKİKA',
-          title: 'Üç parça, kırk dakika',
-          subtitle: 'Yapmak kolay. Canlıya alınca ne oluyor?',
+          eyebrow: 'AJANDA',
+          title: 'Bugün neler yapacağız?',
           act: StoryAct.hook,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              RoundTimelineBar(
-                rounds: [
-                  (label: 'AÇILIŞ', minutes: 4, color: DeckColors.halftoneBlue),
-                  (label: '1 · OYUN', minutes: 6, color: DeckColors.googleGreen),
-                  (label: '2 · 5 KURAL + GEMMA', minutes: 19, color: DeckColors.googleYellow),
-                  (label: '3 · PODYUM + S&C', minutes: 11, color: DeckColors.googleBlue),
-                ],
-                captionText: '4 dk açılış + 6 dk canlı oyun + 19 dk 5 kural & Gemma + 11 dk podyum & sorular = 40 dk',
-              ),
-              SizedBox(height: _gap),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: DeckReveal(
-                        delay: Duration(milliseconds: 220),
-                        child: _HorizontalPartStrip(
-                          badge: '1 · 6 DK',
-                          icon: Icons.sports_esports_rounded,
-                          title: 'Canlı oyun',
-                          scope: "2 örnek + 3 dk QR yarışı · İlk 3'e ödül",
-                          accentColor: DeckColors.googleGreen,
-                        ),
-                      ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: _verticalPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: DeckReveal(
+                    delay: Duration(milliseconds: 120),
+                    child: _HorizontalPartStrip(
+                      badge: '01',
+                      icon: Icons.sports_esports_rounded,
+                      title: 'Canlı oyun',
+                      scope: 'Salonda QR ile birlikte oynuyoruz',
+                      accentColor: DeckColors.googleGreen,
                     ),
-                    SizedBox(height: 14),
-                    Expanded(
-                      child: DeckReveal(
-                        delay: Duration(milliseconds: 310),
-                        child: _HorizontalPartStrip(
-                          badge: '2 · 19 DK',
-                          icon: Icons.rule_rounded,
-                          title: 'Beş canlı mimari kural',
-                          scope: 'Kod + yerel Gemma 4',
-                          accentColor: DeckColors.googleYellow,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 14),
-                    Expanded(
-                      child: DeckReveal(
-                        delay: Duration(milliseconds: 400),
-                        child: _HorizontalPartStrip(
-                          badge: '3 · 11 DK',
-                          icon: Icons.emoji_events_rounded,
-                          title: 'Podyum ve S&C',
-                          scope: 'Özet & ödül (4 dk) + Soru-cevap (7 dk)',
-                          accentColor: DeckColors.googleBlue,
-                          trailingPills: ['Dash', 'Gözlük', 'Sticker'],
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+                SizedBox(height: _cardGap),
+                Expanded(
+                  child: DeckReveal(
+                    delay: Duration(milliseconds: 220),
+                    child: _HorizontalPartStrip(
+                      badge: '02',
+                      icon: Icons.architecture_rounded,
+                      title: '5 mimari ders',
+                      scope: 'Gerçek kod + laptopta yerel Gemma 4',
+                      accentColor: DeckColors.googleYellow,
+                    ),
+                  ),
+                ),
+                SizedBox(height: _cardGap),
+                Expanded(
+                  child: DeckReveal(
+                    delay: Duration(milliseconds: 320),
+                    child: _HorizontalPartStrip(
+                      badge: '03',
+                      icon: Icons.emoji_events_rounded,
+                      title: 'Podyum ve Soru-Cevap',
+                      scope: 'Kazananlar, ödüller ve sorularınız',
+                      accentColor: DeckColors.googleBlue,
+                      trailingPills: ['Dash', 'Gözlük', 'Dart Tişörtü'],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -108,6 +93,9 @@ class _HorizontalPartStrip extends StatelessWidget {
     required this.accentColor,
     this.trailingPills = const [],
   });
+
+  static const double _badgeWidth = 96;
+  static const double _titleWidth = 440;
 
   final String badge;
   final IconData icon;
@@ -140,12 +128,12 @@ class _HorizontalPartStrip extends StatelessWidget {
           ),
           const SizedBox(width: 24),
           SizedBox(
-            width: 170,
+            width: _badgeWidth,
             child: DeckBadge(label: badge, color: accentColor),
           ),
           const SizedBox(width: 20),
           SizedBox(
-            width: 390,
+            width: _titleWidth,
             child: Text(
               title,
               style: const TextStyle(

@@ -12,16 +12,15 @@ class ZeroAuthAnticheatSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/zero-auth-anticheat',
-            title: '17. Kural 3: girişsiz anti-cheat',
+            title: '16. Kural 3: girişsiz anti-cheat',
             speakerNotes: 'SAY\n'
-                "- [1:20] [EL KALDIRT] Az önce oynarken içinizden DevTools'u açıp skoru 99.999 yapmayı geçirenler? [DURAKSA 2 sn]\n"
-                '- Konferansta OAuth ekranı koysam katılım yarıya düşerdi. O yüzden giriş sormadık.\n'
-                '- Ama tezgahta fizik kuralı var. Bir kahve en az 3 saniyede pişer.\n'
-                '- 10 saniyede 50 kahve sattım diyen biri kasadan HTTP 403 ile döner.\n'
-                '- [SAĞA İŞARET ET] 59 satırlık `firestore.rules` burada devreye girer. `request.time` sunucu saatini ve sabit `startedAt` çıpasını kontrol eder.\n'
-                '- Hız sınırı `1 tur / 3 sn`, silme ise `allow delete: if false` ile tamamen kapalı.\n'
-                '- Pazartesi kuralı: Giriş yoksa istemci saatine değil, sunucu zamanına ve fizik sınırına güven.\n'
-                'NEXT  "İyi de tarayıcıya silme ve dondurma kapalıysa, ben sahne öncesi tabloyu nasıl sıfırladım?"',
+                "- [1:20] [EL KALDIRT] Aramızda az önce oynarken tarayıcıdan DevTools'u açıp \"şuradan kendime 99.999 puan yazsam\" diye düşünen oldu mu? [DURAKSA 2 sn]\n"
+                '- Sahne oyununda giriş ve şifre ekranı koyarsam katılım yarıya düşer. Buna zero-auth diyoruz: kimseyi giriş ekranında bekletmiyoruz.\n'
+                '- Ama giriş sormuyoruz diye kuralsız değiliz. Tezgahta basit bir fizik kuralı var: bir kahvenin hazırlanıp servis edilmesi en az 3 saniye sürer.\n'
+                '- Biri bana 10 saniyede 50 kahve sattım diyorsa veritabanı kapısında HTTP 403 yer, yani "buna yetkin yok" cevabıyla reddedilir.\n'
+                '- [SAĞA İŞARET ET] Sağdaki 59 satırlık `firestore.rules` bunu doğrudan veritabanı sınırında tutuyor. İstemcinin saatine değil `request.time` ile sunucu saatine ve değişmeyen `startedAt` zamanına bakıyor.\n'
+                '- Saniyede bir turu aşan hıza izin yok, `allow delete: if false` ile tarayıcıdan kayıt silmek de tamamen kapalı.\n'
+                'NEXT  "İyi de tarayıcıya silme tamamen kapalıysa, ben sahne öncesi skor tablosunu nasıl sıfırladım?"',
           ),
         );
 

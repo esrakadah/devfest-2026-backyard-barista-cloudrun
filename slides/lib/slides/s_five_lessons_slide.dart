@@ -5,19 +5,21 @@ import 'package:backyard_barista_deck/widgets/story_arc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
-/// Slide 10: problem-first 5-boundary roadmap tying Slide 07 gameplay directly to Rules 1-5.
+/// Slide 9: problem-first 5-boundary roadmap tying Slide 6 gameplay directly to Rules 1-5.
 class FiveLessonsSlide extends FlutterDeckSlideWidget {
   const FiveLessonsSlide({super.key})
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/five-lessons',
-            title: '10. Yeşil teste rağmen 5 canlı sınır',
+            title: '9. Canlı salonda karşımıza çıkan 5 sınır',
             speakerNotes: 'SAY\n'
-                '- [0:55] Az önce oynadığınız oyunda beş ipucu vardı. Bu pano o beş dedektif ipucunun haritası.\n'
-                "- Bir: Görev 1. Tuzlu Bomba'ya kim karar verir? İki: Görev 3. Hızlı basışta eski kart neden yapışır?\n"
-                '- Üç: liderlik tablosu ortada. Giriş yoksa skor hilesini ne durdurur?\n'
-                "- Dört: Görev 2'deki o rozet. 850 telefonda neden değişti? Beş: Konya yükü, Wi-Fi kesilmesi ve Wasm gerçeği.\n"
-                'NEXT  "İlk ipucuyla açalım: Görev 1\'deki tuzu yapay zeka mı yakaladı, sunucu mu?"',
+                '- [0:55] Az önce oyunda gördüğünüz detaylar aslında gerçek hayattaki beş mimari sorunun birebir karşılığı.\n'
+                "- Birinci sınır AI sınırı: Görev 1'de İzmir Bomba'ya tuz attınız, buna yapay zeka mı karar vermeli kod mu?\n"
+                "- İkinci sınır async durum: Görev 3'te art arda hızlı bastığınızda önceki kart neden yeninin üstüne yapışabiliyor?\n"
+                "- Üçüncü sınır güvenlik: Giriş ekranı koymadan, birisi tarayıcıdan DevTools'u açıp kendine 99.999 puan yazmasın diye ne yapıyoruz?\n"
+                "- Dördüncü sınır dayanıklılık: Görev 2'de neden bazılarınızda Canlı Gemini, bazılarınızda Yerel JSON rozeti çıktı ve yüzlerce telefon aynı Wi-Fi'da yüklenince ne oluyor?\n"
+                '- Beşinci sınır ise ekonomi: Binlerce çağrının token maliyeti ve tarayıcı paketi için WebAssembly gerçekten daha mı hafif?\n'
+                'NEXT  "Hemen ilk sınırla başlayalım: İzmir Bomba\'daki tuzu yapay zeka mı yakalar, kod mu?"',
           ),
         );
 
@@ -60,7 +62,7 @@ class FiveLessonsSlide extends FlutterDeckSlideWidget {
       builder: (context) {
         return const SlideFrame(
           eyebrow: 'AZ ÖNCE OYNADIKLARINIZ',
-          title: 'Yeşil teste rağmen 5 canlı sınır',
+          title: 'Canlı salonda karşımıza çıkan 5 sınır',
           act: StoryAct.realNumbers,
           child: BoundaryMapList(items: _items),
         );

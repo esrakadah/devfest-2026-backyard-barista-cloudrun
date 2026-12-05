@@ -12,14 +12,14 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/sweet-or-salty',
-            title: isTurkishDeck ? '2. Açılış: hangisi şeker?' : '2. Cold Open: Hangisi şeker?',
+            title: isTurkishDeck ? '5. Oyunun sürprizi: hangisi şeker?' : '2. Cold Open: Hangisi şeker?',
             speakerNotes: isTurkishDeck
                 ? 'SAY\n'
-                    '- [1:00] [EL KALDIRT] Hızlı oylama: A kavanozu şeker diyenler? Peki B diyenler? [DURAKSA 3 sn]\n'
-                    '- Doğru cevap: A şeker, B tuz. [SAĞA İŞARET ET]\n'
-                    '- Oyunun fikri bu: ${isIzmirDeck ? "İzmir Bomba'ya" : "baklavaya"} gizlice tuz atılıyor. Arayüz uyarmıyor.\n'
-                    '- Peki bu tuzu kim yakalayacak: yapay zeka mı, yoksa kodunuz mu? Cevabı birlikte bulacağız.\n'
-                    'NEXT  "Bu soruyu cebe atalım. Yirmi saniye: kim konuşuyor?"'
+                    '- [1:00] İşte az önce gördüğünüz tezgahta küçük bir sürpriz var: raftaki iki kavanoz neredeyse aynı, arayüz de uyarmıyor.\n'
+                    '- Hızlı el oylaması: A şeker diyenler? B diyenler?\n'
+                    '- Doğru cevap A şeker, B tuz. ${isIzmirDeck ? "İzmir Bomba" : "Baklava"} siparişine gizlice tuz atarsanız bunu kim yakalayacak: yapay zeka mı, yoksa kod mu?\n'
+                    '- [ALT-TAB] Şimdi canlı sekmede iki hızlı örnek: bir tatlı, bir tuzlu ${isIzmirDeck ? "İzmir Bomba" : "baklava"}. (~1:15 max) [ALT-TAB ile dön]\n'
+                    'NEXT  "İki tepsiyi gördünüz. Şimdi sıra sizde, ilk göreviniz tam da bu tuzu atmak! QR geliyor."'
                 : 'BEAT  [02:00 - 03:30] Soğuk açılış ve salon oylaması. Oyunun tüm fikrini tek bir resimle ver; henüz hiçbir teknoloji adı söyleme.\n'
                     'SAY   "Başlamadan önce küçük bir oylama. Ekrandaki iki kavanozdan biri şeker, biri tuz. A şeker diyenler el kaldırsın. Şimdi B diyenler. Eller nasıl dağıldı, bakalım. Doğru cevap: A şeker, B tuz. İşte bugünkü oyunun bütün fikri bu: iki kavanoz neredeyse aynı ve arayüz hiçbir uyarı vermiyor. Peki tatlıya tuz atıldığını kim fark edecek? Gemini. Sipariş servis edildiği anda yapılandırılmış bir JSON kararı dönüyor: ya beş yıldız ya da şehre özel, bir yıldızlı iğneli bir yorum. Bu oturumun sonunda sizin kafenizin jürisi de bunu her seferinde bilecek."\n'
                     'HOLD  Her oylamadan sonra elleri saymak için 3 saniye bekle. Cevabı söylerken sağdaki iki müşteri yüzünü işaret et (yanlış kavanoz 1 yıldız, doğru kavanoz 5 yıldız).\n'
@@ -39,11 +39,11 @@ class SweetOrSaltySlide extends FlutterDeckSlideWidget {
     return FlutterDeckSlide.blank(
       builder: (context) {
         return const SlideFrame(
-          eyebrow: isTurkishDeck ? 'SALON OYLAMASI · ELLER YUKARI' : 'AUDIENCE POLL · HANDS UP',
+          eyebrow: isTurkishDeck ? 'OYUNUN SÜRPRİZİ · SALON OYLAMASI' : 'AUDIENCE POLL · HANDS UP',
           title: isTurkishDeck ? 'Hangisi şeker?' : 'Hangisi şeker? Which jar is the sugar?',
-          act: StoryAct.hook,
+          act: isTurkishDeck ? StoryAct.tools : StoryAct.hook,
           subtitle: isTurkishDeck
-              ? 'Biri tuz. Arayüz uyarmıyor.'
+              ? 'Tepsideki tuzak: biri tuz, arayüz uyarmıyor.'
               : 'One of them is salt. The screen will not warn you. Gemini will.',
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,

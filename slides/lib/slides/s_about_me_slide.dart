@@ -11,12 +11,16 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/about-me',
-            title: '3. Merhaba, ben Esra',
+            title: '2. Merhaba, ben Esra',
             speakerNotes: 'SAY\n'
-                "- [0:30] Berlin'de Antigua Mobile'da Tech Lead'im. Flutter ve Dart alanında Google Developer Expert'im.\n"
-                '- Flutter Design Patterns kitabının yazarlarındanım. Berlin ve global Flutter topluluklarını yürütüyorum.\n'
-                '- Bugün anlattıklarım kendi mühendislik deneyimlerim, Google adına konuşmuyorum.\n'
-                'NEXT  "Peki bu oyun neden beş şehir gezdi?"',
+                "- [0:40] Merhaba, ben Esra. Berlin'de Antigua Mobile'da Tech Lead olarak çalışıyorum, aynı zamanda Flutter ve Dart alanında Google Developer Expert'im.\n"
+                "- [SOLA İŞARET ET] Solda gördüğünüz gibi toplulukla sahnede olmayı çok seviyorum: Fluttercon'lar, Google I/O Connect Berlin ve Mountain View'daki Google I/O'dan kareler var.\n"
+                '- [SAĞA İŞARET ET] Sağda ise ortak yazarlarından olduğum Flutter Design Patterns and Best Practices kitabını ve yürüttüğüm toplulukları görüyorsunuz:\n'
+                "- Flutter Berlin: Berlin'deki Flutter geliştiricileriyle düzenli buluşmalar yaptığımız topluluk.\n"
+                '- GDG Cloud Berlin: buradaki DevFest gibi Google Developer Groups çatısı altındaki bulut topluluğumuz.\n'
+                '- Flutteristas: kadınlar ve non-binary geliştiriciler için kurduğumuz global Flutter topluluğu.\n'
+                '- Flutter Community AI Circle: Flutter ve yapay zeka kesişiminde içerik ve etkinlik ürettiğimiz topluluk.\n'
+                'NEXT  "Şimdi gelelim bugüne: kırk dakikada birlikte ne yapacağız?"',
           ),
         );
 
@@ -68,32 +72,35 @@ class AboutMeSlide extends FlutterDeckSlideWidget {
                 ),
               ),
               SizedBox(height: _gap),
-              Row(
-                children: [
-                  Expanded(
-                    flex: _shortFactFlex,
-                    child: DeckReveal(
-                      delay: Duration(milliseconds: 260),
-                      child: _FactChip(label: 'GOOGLE DEVELOPER EXPERT', value: 'Flutter ve Dart'),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      flex: _shortFactFlex,
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 260),
+                        child: _GdeBadgeChip(),
+                      ),
                     ),
-                  ),
-                  SizedBox(width: _gap),
-                  Expanded(
-                    flex: _shortFactFlex,
-                    child: DeckReveal(
-                      delay: Duration(milliseconds: 330),
-                      child: _FactChip(label: 'TECH LEAD', value: 'Antigua Mobile, Berlin'),
+                    SizedBox(width: _gap),
+                    Expanded(
+                      flex: _shortFactFlex,
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 330),
+                        child: _FactChip(label: 'TECH LEAD', value: 'Antigua Mobile, Berlin'),
+                      ),
                     ),
-                  ),
-                  SizedBox(width: _gap),
-                  Expanded(
-                    flex: _bookFactFlex,
-                    child: DeckReveal(
-                      delay: Duration(milliseconds: 400),
-                      child: _FactChip(label: 'KİTAP', value: 'Flutter Design Patterns and Best Practices'),
+                    SizedBox(width: _gap),
+                    Expanded(
+                      flex: _bookFactFlex,
+                      child: DeckReveal(
+                        delay: Duration(milliseconds: 400),
+                        child: _FactChip(label: 'KİTAP', value: 'Flutter Design Patterns and Best Practices'),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -140,6 +147,36 @@ class _PhotoCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _GdeBadgeChip extends StatelessWidget {
+  const _GdeBadgeChip();
+
+  static const double _paddingHorizontal = 16;
+  static const double _paddingVertical = 10;
+  static const double _radius = 16;
+  static const double _borderOpacity = 0.6;
+  static const double _badgeHeight = 56;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: _paddingHorizontal, vertical: _paddingVertical),
+      decoration: BoxDecoration(
+        color: DeckColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(_radius),
+        border: Border.all(color: DeckColors.googleYellow.withValues(alpha: _borderOpacity), width: 1.5),
+      ),
+      child: Center(
+        child: Image.asset(
+          'assets/images/gde_lockup_dark.png',
+          height: _badgeHeight,
+          fit: BoxFit.contain,
+          semanticLabel: 'Google Developer Experts',
+        ),
+      ),
     );
   }
 }

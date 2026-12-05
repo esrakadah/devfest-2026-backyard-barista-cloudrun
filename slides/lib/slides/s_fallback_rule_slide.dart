@@ -13,17 +13,15 @@ class FallbackRuleSlide extends FlutterDeckSlideWidget {
       : super(
           configuration: const FlutterDeckSlideConfiguration(
             route: '/fallback-rule',
-            title: '19. Kural 4: Tipli hata + 30 sn Circuit Breaker',
+            title: '18. Kural 4: Tipli hata + 30 sn Circuit Breaker',
             speakerNotes: 'SAY\n'
-                '- [1:20] [EL KALDIRT] Görev 2\'de rozetini aklında tutanlar: kimde "Canlı Gemini" yazdı, kimde "Yerel JSON Şeması" çıktı?\n'
-                '- [DURAKSA 2 sn] Eski kod tüm hataları `null` yapıp yutuyordu. Oysa her hata aynı şeye benzemez.\n'
-                '- Espresso makinesi arızalanınca 850 kez aynı tuşa basmazsın. 30 saniye şalteri indirip hazır demliğe geçersin.\n'
-                '- Ama müşteri kahveye tuz attı diye makineyi kapatmazsın!\n'
-                '- [SOLA İŞARET ET] `sealed JudgeAttemptResult` 7 dalda hatayı ayırır. `429` ve `8 sn` timeout devreyi açar.\n'
-                '- [SAĞA İŞARET ET] 3. istek `0 ms` içinde B veya C planına atlar. 30 sn sonra `HALF-OPEN` tek probe atar.\n'
-                '- Kritik ayrım: `422` tuz guard reddi iş kuralıdır, devreyi ASLA açmaz.\n'
-                "- Kural: Hataları null'a gömme; yalnız altyapı arızasında şalteri indir, iş kuralında indirme.\n"
-                'NEXT  "Şalter indiğinde devreye giren B planı gerçekten canlı çalışıyor mu? Şimdi burada, bu laptopta görelim."',
+                "- [1:20] [EL KALDIRT] Şimdi Görev 2'de aklınızda tuttuğunuz rozetlere bakalım: kimde \"Canlı Gemini\" yazdı, kimde \"Yerel JSON\" çıktı? [DURAKSA 2 sn]\n"
+                '- Eski kodumuz her hatayı tek bir `null` değerine gömüp yutuyordu. Oysa her hata aynı şey değildir.\n'
+                '- Espresso makinesi arızalanınca 850 kez aynı tuşa basmaya devam etmezsiniz; 30 saniye şalteri indirip hazır demliğe geçersiniz. Yazılımda buna Circuit Breaker, yani devre kesici diyoruz, evdeki sigorta mantığı.\n'
+                '- [SOLA İŞARET ET] `sealed JudgeAttemptResult` hatayı 7 tipe ayırır. HTTP 429 ("çok fazla istek attın, biraz dur") ve 8 saniye timeout ("cevap zamanında gelmedi") gelirse şalter atar.\n'
+                '- [SAĞA İŞARET ET] Şalter atınca sonraki istekler buluta hiç gitmez, 0 milisaniyede B veya C planına geçer. 30 saniye sonra `HALF-OPEN` konumunda tek bir test isteği yollar; bulut düzeldiyse geri açılır.\n'
+                '- Ama önemli bir ayrım var: müşteri kahveye tuz attı diye makinenin sigortasını kapatmazsınız. Yani HTTP 422 tuz reddi iş kuralıdır, devreyi asla açmaz.\n'
+                'NEXT  "Peki şalter indiğinde devreye giren B planı gerçekten canlı çalışıyor mu? Şimdi burada, bu laptopta görelim."',
           ),
         );
 

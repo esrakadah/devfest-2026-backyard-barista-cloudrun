@@ -88,27 +88,27 @@ const List<PresenterSection> workshopPresenterSections = [
 /// and the backup slide.
 const List<PresenterSection> talkPresenterSections = [
   PresenterSection(icon: Icons.title, label: '1. Başlık', route: '/title'),
-  PresenterSection(icon: Icons.how_to_vote, label: '2. Açılış: hangisi şeker?', route: '/sweet-or-salty'),
-  PresenterSection(icon: Icons.person, label: '3. Merhaba, ben Esra', route: '/about-me'),
-  PresenterSection(icon: Icons.route, label: '4. Beş durak, beş canlı sınır', route: '/tour-arc'),
-  PresenterSection(icon: Icons.timer, label: '5. Bugün: kırk dakika', route: '/today-plan'),
-  PresenterSection(icon: Icons.qr_code_2, label: '7. Salon oynuyor (QR)', route: '/hall-plays', highlighted: true),
-  PresenterSection(icon: Icons.leaderboard, label: '8. Skor tablosu', route: '/hall-leaderboard'),
-  PresenterSection(icon: Icons.auto_awesome, label: '9. 4 araç, 112 yeşil test', route: '/how-it-was-built'),
-  PresenterSection(icon: Icons.security, label: '11. Kural 1: Intent-Only BFF', route: '/guard-rule'),
-  PresenterSection(icon: Icons.sync_lock, label: '14. Kural 2: kilitsiz async', route: '/order-state-rule'),
-  PresenterSection(icon: Icons.shield, label: '17. Kural 3: girişsiz anti-cheat', route: '/zero-auth-anticheat'),
-  PresenterSection(icon: Icons.bolt, label: '19. Kural 4: Circuit Breaker', route: '/fallback-rule'),
+  PresenterSection(icon: Icons.person, label: '2. Merhaba, ben Esra', route: '/about-me'),
+  PresenterSection(icon: Icons.timer, label: '3. Bugün neler yapacağız?', route: '/today-plan'),
+  PresenterSection(icon: Icons.sports_esports, label: '4. Oyun: üç adımda bir tepsi', route: '/how-to-play'),
+  PresenterSection(icon: Icons.how_to_vote, label: '5. Oyunun sürprizi: hangisi şeker?', route: '/sweet-or-salty'),
+  PresenterSection(icon: Icons.qr_code_2, label: '6. Salon oynuyor (QR)', route: '/hall-plays', highlighted: true),
+  PresenterSection(icon: Icons.leaderboard, label: '7. Skor tablosu', route: '/hall-leaderboard'),
+  PresenterSection(icon: Icons.auto_awesome, label: '8. Oyun nasıl kuruldu?', route: '/how-it-was-built'),
+  PresenterSection(icon: Icons.security, label: '10. Kural 1: Intent-Only BFF', route: '/guard-rule'),
+  PresenterSection(icon: Icons.sync_lock, label: '13. Kural 2: kilitsiz async', route: '/order-state-rule'),
+  PresenterSection(icon: Icons.shield, label: '16. Kural 3: girişsiz anti-cheat', route: '/zero-auth-anticheat'),
+  PresenterSection(icon: Icons.bolt, label: '18. Kural 4: Circuit Breaker', route: '/fallback-rule'),
   PresenterSection(
     icon: Icons.laptop_mac,
-    label: '20. Canlı: Gemma 4 ve 2026 hibrit',
+    label: '19. Canlı: Gemma 4 ve 2026 hibrit',
     route: '/wifi-off-gemma',
     highlighted: true,
   ),
-  PresenterSection(icon: Icons.payments, label: '22. Kural 5: 2026 token ve Wasm', route: '/cost-honest'),
-  PresenterSection(icon: Icons.layers, label: '24. Özet: beş mimari sınır', route: '/lesson-recap'),
-  PresenterSection(icon: Icons.emoji_events, label: '25. Podyum', route: '/winners-podium', highlighted: true),
-  PresenterSection(icon: Icons.celebration, label: '26. Bana ulaşın ve sorular', route: '/bana-ulasin'),
+  PresenterSection(icon: Icons.payments, label: '21. Kural 5: 2026 token ve Wasm', route: '/cost-honest'),
+  PresenterSection(icon: Icons.layers, label: '23. Özet: beş mimari sınır', route: '/lesson-recap'),
+  PresenterSection(icon: Icons.emoji_events, label: '24. Podyum', route: '/winners-podium', highlighted: true),
+  PresenterSection(icon: Icons.celebration, label: '25. Bana ulaşın ve sorular', route: '/bana-ulasin'),
   PresenterSection(
     icon: Icons.wifi_tethering_error,
     label: 'Demo aksadı (çevrimdışı yedek)',
@@ -129,6 +129,9 @@ class PresenterMenuPlugin extends FlutterDeckPlugin {
   static int? _lastReturnSlideNumber;
   FlutterDeck? _flutterDeck;
   bool _isHelpDialogOpen = false;
+
+  /// Whether the Stage Navigator dialog is currently open.
+  bool get isHelpDialogOpen => _isHelpDialogOpen;
 
   /// Toggles between `/demo-hiccup` and the slide the speaker came from.
   static void toggleBackupSlide(FlutterDeck deck) {
@@ -166,7 +169,8 @@ class PresenterMenuPlugin extends FlutterDeckPlugin {
     return _TalkControlsWrapper(plugin: this, deck: deck, child: child);
   }
 
-  Future<void> _openHelpDialog(BuildContext context, FlutterDeck deck) async {
+  /// Opens the Stage Navigator & keyboard shortcuts modal for [deck].
+  Future<void> openHelpDialog(BuildContext context, FlutterDeck deck) async {
     _isHelpDialogOpen = true;
     try {
       await showDialog<void>(
@@ -187,7 +191,7 @@ class PresenterMenuPlugin extends FlutterDeckPlugin {
         icon: const Icon(Icons.navigation, color: DeckColors.googleYellow),
         onPressed: () {
           final deck = context.flutterDeck;
-          unawaited(_openHelpDialog(context, deck));
+          unawaited(openHelpDialog(context, deck));
         },
       ),
     ];

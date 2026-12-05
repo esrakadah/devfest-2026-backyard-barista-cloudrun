@@ -32,7 +32,6 @@ import 'package:backyard_barista_deck/slides/s_sealed_order_slide.dart';
 import 'package:backyard_barista_deck/slides/s_sweet_or_salty_slide.dart';
 import 'package:backyard_barista_deck/slides/s_title_slide.dart';
 import 'package:backyard_barista_deck/slides/s_today_plan_slide.dart';
-import 'package:backyard_barista_deck/slides/s_tour_arc_slide.dart';
 import 'package:backyard_barista_deck/slides/s_wasm_benchmark_slide.dart';
 import 'package:backyard_barista_deck/slides/s_wifi_off_gemma_slide.dart';
 import 'package:backyard_barista_deck/slides/s_winner_podium_closing_slide.dart';
@@ -111,11 +110,10 @@ const List<FlutterDeckSlideWidget> workshopMainSlides = [
 /// recap, podium, and Q&A.
 const List<FlutterDeckSlideWidget> talkMainSlides = [
   TitleSlide(),
-  SweetOrSaltySlide(),
   AboutMeSlide(),
-  TourArcSlide(),
   TodayPlanSlide(),
   HowToPlaySlide(),
+  SweetOrSaltySlide(),
   HallPlaysSlide(),
   HallLeaderboardSlide(),
   HowItWasBuiltSlide(),

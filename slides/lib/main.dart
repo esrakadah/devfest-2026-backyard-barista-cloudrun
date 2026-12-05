@@ -1,5 +1,6 @@
 import 'package:backyard_barista_deck/deck_language.dart';
 import 'package:backyard_barista_deck/plugins/presenter_menu_plugin.dart';
+import 'package:backyard_barista_deck/plugins/resizable_presenter_view.dart';
 import 'package:backyard_barista_deck/slides/slides.dart';
 import 'package:backyard_barista_deck/theme.dart';
 import 'package:backyard_barista_deck/widgets/deck_backdrop.dart';
@@ -27,12 +28,16 @@ void main() {
 final _presenterClient = FlutterDeckWebClient();
 
 class BackyardBaristaDeckApp extends StatelessWidget {
-  const BackyardBaristaDeckApp({super.key});
+  const BackyardBaristaDeckApp({super.key, this.isPresenterView, this.slidePreviewRenderer});
+
+  final bool? isPresenterView;
+  final SlidePreviewRenderer? slidePreviewRenderer;
 
   @override
   Widget build(BuildContext context) {
     return FlutterDeckApp(
       client: _presenterClient,
+      isPresenterView: isPresenterView,
       configuration: FlutterDeckConfiguration(
         slideSize: DeckCanvas.slideSize,
         transition: const FlutterDeckTransition.custom(transitionBuilder: DeckSlideTransitionBuilder()),
@@ -44,7 +49,7 @@ class BackyardBaristaDeckApp extends StatelessWidget {
         footer: const FlutterDeckFooterConfiguration(showSlideNumbers: true, showSocialHandle: true),
         // Presentation clickers (e.g. Baseus) send PageDown and PageUp rather than arrow keys.
         // In the Turkish deck, PresenterMenuPlugin owns nextSlide + B across both main and Presenter View,
-        // so PageDown stops cleanly on Slide 26 and tap gestures cannot spill into /demo-hiccup.
+        // so PageDown stops cleanly on Slide 25 and tap gestures cannot spill into /demo-hiccup.
         controls: const FlutterDeckControlsConfiguration(
           gestures: isTurkishDeck ? FlutterDeckGesturesConfiguration.disabled() : FlutterDeckGesturesConfiguration(),
           shortcuts: FlutterDeckShortcutsConfiguration(
@@ -61,10 +66,13 @@ class BackyardBaristaDeckApp extends StatelessWidget {
       speakerInfo: const FlutterDeckSpeakerInfo(
         name: 'Esra Kadah',
         description: 'Google Developer Expert, Flutter & Dart · Tech Lead, Senior Flutter & AI Engineer',
-        socialHandle: '@esrakadah',
+        socialHandle: '@esratech',
         imagePath: 'assets/images/esra.png',
       ),
-      plugins: [PresenterMenuPlugin()],
+      plugins: [
+        ResizablePresenterPlugin(slidePreviewRenderer: slidePreviewRenderer),
+        PresenterMenuPlugin(),
+      ],
       slides: deckSlides,
     );
   }
